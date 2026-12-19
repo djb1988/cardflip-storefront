@@ -6,131 +6,157 @@
 <title>Cardflip — Your pet. Your family. In the photos that never happened.</title>
 <meta name="description" content="Photorealistic AI photos of your own pet and family in impossible moments. Checked by a person, delivered by email within 24 hours. First photo $2.99, free sample first.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#f4633a; --red:#ff9f1c; --yellow:#ffc53d; --green:#2e9e5b;
-    --ink:#33261e; --muted:#8a7968; --line:#f0e2d0; --soft:#fff6ea;
-    --radius:20px;
+    --bg:#0b0b0c; --bg2:#101012; --panel:#141416; --panel2:#19191c;
+    --line:#232327; --line2:#2e2e33;
+    --ink:#f4f4f5; --muted:#a1a1aa; --faint:#71717a;
+    --accent:#f4633a; --accent-dark:#d94f27;
+    --green:#3fb96f; --amber:#e8a33d;
+    --radius:18px;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    color:var(--ink); background:#fffbf3; line-height:1.55; font-size:17px;
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.55; font-size:17px;
     -webkit-font-smoothing:antialiased;
   }
   img{max-width:100%; display:block;}
-  a{color:var(--blue);}
-  .wrap{max-width:1060px; margin:0 auto; padding:0 20px;}
+  a{color:var(--accent);}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px;}
+  h1,h2{font-family:"Inter Tight","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;}
 
   /* Christmas banner */
   .xmas{
-    background:linear-gradient(90deg,#188038,#1a73e8);
-    color:#fff; text-align:center; padding:10px 16px; font-weight:600; font-size:15px;
+    border-bottom:1px solid var(--line); background:var(--bg2);
+    color:var(--muted); text-align:center; padding:9px 16px; font-size:14px; font-weight:500;
   }
-  .xmas strong{color:#ffe082;}
+  .xmas strong{color:var(--ink);}
 
-  /* Header */
-  header{border-bottom:1px solid var(--line); background:#fffbf3; position:sticky; top:0; z-index:20;}
-  .header-in{display:flex; align-items:center; justify-content:space-between; padding:12px 0;}
-  .logo{font-size:26px; font-weight:800; letter-spacing:-.5px; text-decoration:none;}
-  .logo .c1{color:var(--blue);} .logo .c2{color:var(--red);} .logo .c3{color:var(--yellow);} .logo .c4{color:var(--blue);} .logo .c5{color:var(--green);} .logo .c6{color:var(--red);} .logo .c7{color:var(--blue);} .logo .c8{color:var(--yellow);}
-  .logo span{color:var(--ink);}
-  nav a{color:var(--muted); text-decoration:none; font-size:15px; margin-left:18px;}
+  /* Header — minimal top bar */
+  header{border-bottom:1px solid var(--line); background:rgba(11,11,12,.92); position:sticky; top:0; z-index:20; backdrop-filter:blur(10px);}
+  .header-in{display:flex; align-items:center; justify-content:space-between; padding:13px 0;}
+  .logo{font-family:"Inter Tight",sans-serif; font-size:22px; font-weight:800; letter-spacing:-.6px; text-decoration:none; color:var(--ink);}
+  .logo i{font-style:normal; color:var(--accent);}
+  nav a{color:var(--muted); text-decoration:none; font-size:14.5px; font-weight:500; margin-left:20px;}
   nav a:hover{color:var(--ink);}
-  @media(max-width:640px){ nav{display:none;} }
+  @media(max-width:720px){ nav{display:none;} }
 
   /* Buttons */
   .btn{
-    display:inline-block; text-decoration:none; font-weight:700; border-radius:999px;
-    padding:13px 26px; font-size:16px; border:2px solid transparent; cursor:pointer;
-    transition:transform .08s ease, box-shadow .08s ease; text-align:center;
+    display:inline-block; text-decoration:none; font-weight:600; border-radius:999px;
+    padding:13px 26px; font-size:16px; border:1px solid transparent; cursor:pointer;
+    transition:transform .08s ease, background .12s ease, border-color .12s ease; text-align:center;
+    font-family:inherit;
   }
   .btn:active{transform:scale(.98);}
-  h1,h2,.logo{font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;}
-  .btn-primary{background:var(--blue); color:#fff; box-shadow:0 2px 8px rgba(244,99,58,.35);}
-  .btn-primary:hover{background:#d94f27;}
-  .btn-green{background:var(--green); color:#fff;}
-  .btn-green:hover{background:#146c2e;}
-  .btn-ghost{background:#fff; color:var(--blue); border-color:var(--line);}
-  .btn-ghost:hover{border-color:var(--blue);}
+  .btn-primary{background:var(--accent); color:#fff;}
+  .btn-primary:hover{background:var(--accent-dark);}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line2);}
+  .btn-ghost:hover{border-color:var(--muted);}
   .btn-small{padding:9px 18px; font-size:14px;}
 
   /* Hero */
-  .hero{padding:44px 20px 30px; text-align:center; background:linear-gradient(180deg,#ffefd6,#fffbf3); border-radius:0 0 28px 28px;}
-  .hero h1{font-size:clamp(30px,6vw,52px); line-height:1.12; letter-spacing:-1px; font-weight:800; max-width:820px; margin:0 auto 14px;}
-  .hero .sub{font-size:clamp(17px,2.6vw,21px); color:var(--ink); max-width:680px; margin:0 auto 8px; font-weight:600;}
-  .hero .tagline{color:var(--muted); font-size:16px; margin-bottom:22px;}
-  .hero-img{max-width:760px; margin:26px auto 0; border-radius:var(--radius); overflow:hidden; box-shadow:0 10px 34px rgba(0,0,0,.14);}
-  .demo-cap{font-size:13px; color:var(--muted); margin-top:8px;}
-  .hero .cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:22px;}
-  .trust-row{display:flex; gap:8px 22px; justify-content:center; flex-wrap:wrap; margin-top:20px; color:var(--muted); font-size:14px;}
-  .trust-row span::before{content:"✓ "; color:var(--green); font-weight:700;}
+  .hero{padding:64px 20px 8px; text-align:center;}
+  .hero h1{font-size:clamp(42px,7.6vw,84px); line-height:1.02; letter-spacing:-2.2px; font-weight:800; max-width:900px; margin:0 auto 20px;}
+  .hero .sub{font-size:clamp(17px,2.4vw,20px); color:#d4d4d8; max-width:700px; margin:0 auto 10px; font-weight:500;}
+  .hero .tagline{color:var(--muted); font-size:16px; max-width:720px; margin:0 auto;}
+  .hero .cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:28px;}
+  .trust-row{display:flex; gap:8px 24px; justify-content:center; flex-wrap:wrap; margin-top:22px; color:var(--muted); font-size:14px;}
+  .trust-row span::before{content:"✓ "; color:var(--accent); font-weight:700;}
+
+  /* Mosaic hero grid */
+  .mosaic{max-width:1120px; margin:44px auto 0; padding:0 20px;}
+  .mosaic-grid{display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:138px; grid-auto-flow:dense; gap:10px;}
+  .tile{position:relative; border-radius:14px; overflow:hidden; background:var(--panel);}
+  .tile img{width:100%; height:100%; object-fit:cover; transition:transform .35s ease;}
+  .tile:hover img{transform:scale(1.04);}
+  .tile .chip{
+    position:absolute; left:10px; bottom:10px; font-size:12px; font-weight:600; color:#fff;
+    background:rgba(10,10,11,.68); border:1px solid rgba(255,255,255,.14);
+    padding:4px 10px; border-radius:999px; backdrop-filter:blur(6px);
+  }
+  .t-wide{grid-column:span 2;} .t-tall{grid-row:span 2;} .t-big{grid-column:span 2; grid-row:span 2;}
+  @media(max-width:720px){
+    .mosaic-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:112px;}
+  }
+  .demo-cap{font-size:13px; color:var(--faint); margin-top:12px; text-align:center;}
 
   /* Sections */
-  section{padding:46px 0;}
-  section.alt{background:var(--soft);}
-  h2{font-size:clamp(24px,4.4vw,36px); letter-spacing:-.5px; font-weight:800; text-align:center; margin-bottom:10px;}
-  .section-sub{text-align:center; color:var(--muted); max-width:640px; margin:0 auto 30px;}
-  .badge{display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; letter-spacing:.3px; text-transform:uppercase;}
-  .badge-live{background:#e6f4ea; color:var(--green);}
-  .badge-hand{background:#fef7e0; color:#b06000;}
-  .badge-ai{background:#e8f0fe; color:var(--blue);}
+  section{padding:58px 0;}
+  section.alt{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  h2{font-size:clamp(28px,4.6vw,42px); letter-spacing:-1.2px; font-weight:800; text-align:center; margin-bottom:10px;}
+  .section-sub{text-align:center; color:var(--muted); max-width:660px; margin:0 auto 32px;}
+  .badge{display:inline-block; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:999px; letter-spacing:.3px; text-transform:uppercase; vertical-align:middle;}
+  .badge-live{background:rgba(63,185,111,.14); color:var(--green); border:1px solid rgba(63,185,111,.35);}
+  .badge-hand{background:rgba(232,163,61,.12); color:var(--amber); border:1px solid rgba(232,163,61,.35);}
 
-  /* Demo grid */
-  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px;}
-  .card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column;}
+  /* Demo grid — dark cards */
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column;}
   .card img{aspect-ratio:4/3; object-fit:cover; width:100%;}
-  .card-body{padding:16px 18px 20px; display:flex; flex-direction:column; gap:8px; flex:1;}
-  .card h3{font-size:19px; font-weight:700;}
+  .card-body{padding:18px 20px 22px; display:flex; flex-direction:column; gap:8px; flex:1;}
+  .card h3{font-size:19px; font-weight:700; letter-spacing:-.3px;}
   .card p{color:var(--muted); font-size:15px; flex:1;}
-  .card .cap{font-size:12px; color:var(--muted);}
+  .card .cap{font-size:12px; color:var(--faint); flex:none;}
   .card .btn{align-self:flex-start;}
 
   /* Feature split */
-  .split{display:grid; grid-template-columns:1fr; gap:26px; align-items:center;}
+  .split{display:grid; grid-template-columns:1fr; gap:28px; align-items:center;}
   @media(min-width:820px){ .split{grid-template-columns:1.05fr 1fr;} }
-  .split .photos{display:grid; gap:14px;}
-  .split .photos figure{border-radius:var(--radius); overflow:hidden; box-shadow:0 6px 22px rgba(0,0,0,.12);}
+  .split .photos{display:grid; gap:12px;}
+  .split .photos figure{border-radius:var(--radius); overflow:hidden; border:1px solid var(--line);}
   .split h2{text-align:left;}
   .split .section-sub{text-align:left; margin:0 0 16px;}
-  .split p{margin-bottom:14px;}
-  .quote-line{font-size:19px; font-weight:700; color:var(--ink); border-left:4px solid var(--yellow); padding-left:14px; margin:18px 0;}
+  .split p{margin-bottom:14px; color:#d4d4d8;}
+  .quote-line{font-size:19px; font-weight:700; color:var(--ink); border-left:3px solid var(--accent); padding-left:14px; margin:18px 0;}
 
   /* Steps */
-  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px;}
-  .step{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:22px;}
-  .step .num{width:38px; height:38px; border-radius:50%; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-size:18px;}
-  .step:nth-child(1) .num{background:var(--blue);} .step:nth-child(2) .num{background:var(--red);} .step:nth-child(3) .num{background:var(--green);}
-  .step h3{font-size:17px; margin-bottom:6px;}
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px;}
+  .step .num{width:34px; height:34px; border-radius:50%; border:1.5px solid var(--accent); color:var(--accent); font-weight:700; display:flex; align-items:center; justify-content:center; margin-bottom:14px; font-size:16px;}
+  .step h3{font-size:17px; margin-bottom:6px; letter-spacing:-.2px;}
   .step p{color:var(--muted); font-size:15px;}
+  .step p em{color:var(--faint);}
 
-  /* Pricing */
-  .pricing{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;}
-  .price-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:22px; text-align:center; display:flex; flex-direction:column; gap:8px;}
-  .price-card .amount{font-size:34px; font-weight:800; letter-spacing:-.5px;}
-  .price-card .per{color:var(--muted); font-size:14px;}
+  /* Pricing — pill bar + dark cards */
+  .pillbar{
+    display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center;
+    background:var(--panel); border:1px solid var(--line); border-radius:999px;
+    padding:10px 12px; max-width:880px; margin:0 auto 26px;
+  }
+  .pillbar .plabel{font-size:13px; font-weight:600; color:var(--faint); text-transform:uppercase; letter-spacing:.6px; padding:0 6px;}
+  .pill{font-size:14px; font-weight:600; color:var(--ink); background:var(--panel2); border:1px solid var(--line2); border-radius:999px; padding:7px 14px; white-space:nowrap;}
+  .pill b{color:var(--accent); font-weight:700;}
+  .pill.hero-pill{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .pill.hero-pill b{color:#fff;}
+  @media(max-width:720px){ .pillbar{border-radius:22px;} }
+  .pricing{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;}
+  .price-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px; text-align:center; display:flex; flex-direction:column; gap:8px;}
+  .price-card .amount{font-family:"Inter Tight",sans-serif; font-size:36px; font-weight:800; letter-spacing:-1px;}
+  .price-card .per{color:var(--faint); font-size:14px;}
   .price-card p{color:var(--muted); font-size:14px; flex:1;}
-  .price-note{text-align:center; color:var(--muted); font-size:14px; margin-top:18px;}
+  .price-note{text-align:center; color:var(--faint); font-size:14px; margin-top:20px;}
 
   /* FAQ */
   .faq{max-width:760px; margin:0 auto;}
-  details{border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px; background:#fff;}
-  summary{font-weight:700; cursor:pointer; font-size:16px;}
+  details{border:1px solid var(--line); border-radius:12px; padding:15px 19px; margin-bottom:10px; background:var(--panel);}
+  summary{font-weight:600; cursor:pointer; font-size:16px;}
   details p{color:var(--muted); margin-top:8px; font-size:15px;}
-  .honesty{max-width:760px; margin:26px auto 0; background:#e6f4ea; border-radius:var(--radius); padding:22px 24px;}
+  .honesty{max-width:760px; margin:26px auto 0; background:#101a12; border:1px solid #1f3524; border-radius:var(--radius); padding:22px 24px;}
   .honesty h3{margin-bottom:8px; font-size:17px;}
-  .honesty p{font-size:15px; color:#1e4620;}
+  .honesty p{font-size:15px; color:#b9d4be;}
 
   /* Footer */
-  footer{border-top:1px solid var(--line); padding:30px 0 40px; text-align:center; color:var(--muted); font-size:14px;}
+  footer{border-top:1px solid var(--line); padding:32px 0 42px; text-align:center; color:var(--muted); font-size:14px;}
   footer .f-tag{font-weight:700; color:var(--ink); margin-bottom:6px;}
 
   /* Modal */
-  .modal-backdrop{position:fixed; inset:0; background:rgba(32,33,36,.55); display:none; align-items:center; justify-content:center; z-index:50; padding:16px;}
+  .modal-backdrop{position:fixed; inset:0; background:rgba(0,0,0,.72); display:none; align-items:center; justify-content:center; z-index:50; padding:16px;}
   .modal-backdrop.open{display:flex;}
-  .modal{background:#fff; border-radius:var(--radius); max-width:480px; width:100%; padding:28px; position:relative; max-height:90vh; overflow:auto;}
+  .modal{background:var(--panel); border:1px solid var(--line2); color:var(--ink); border-radius:var(--radius); max-width:480px; width:100%; padding:28px; position:relative; max-height:90vh; overflow:auto;}
   .modal h3{font-size:21px; margin-bottom:6px;}
   .modal .m-sub{color:var(--muted); font-size:15px; margin-bottom:16px;}
   .modal ol{margin:0 0 16px 20px;}
@@ -142,11 +168,11 @@
 </head>
 <body>
 
-<div class="xmas">🎄 <strong>Christmas photos:</strong> order by <strong>Dec 23</strong> — delivered by email within 24 hours.</div>
+<div class="xmas"><strong>Christmas photos:</strong> order by <strong>Dec 23</strong> — delivered by email within 24 hours.</div>
 
 <header>
   <div class="wrap header-in">
-    <a class="logo" href="#"><span class="c1">C</span><span class="c2">a</span><span class="c3">r</span><span class="c4">d</span><span class="c5">f</span><span class="c6">l</span><span class="c7">i</span><span class="c8">p</span></a>
+    <a class="logo" href="#">Cardflip<i>.</i></a>
     <nav>
       <a href="#pets">Pet Scenes</a>
       <a href="#generations">Generations</a>
@@ -167,10 +193,6 @@
     <button class="btn btn-primary" data-sample="Pet Scenes">Get my free sample</button>
     <a class="btn btn-ghost" href="https://buy.stripe.com/6oU3co80kdpm1uMeR39ws0a">Get your first photo — $2.99</a>
   </div>
-  <figure class="hero-img">
-    <img src="franklin-pug.webp" alt="Benjamin Franklin gently scrunching a pug's face, both looking at the camera" fetchpriority="high">
-  </figure>
-  <p class="demo-cap">Your pet. Their moment in history. — AI-generated demo photo.</p>
   <div class="trust-row">
     <span>Free sample first</span>
     <span>Checked by a person</span>
@@ -179,14 +201,57 @@
   </div>
 </div>
 
+<!-- MOSAIC -->
+<div class="mosaic">
+  <div class="mosaic-grid">
+    <figure class="tile t-big">
+      <img src="tile-franklin.webp" alt="Benjamin Franklin gently scrunching a pug's face, both looking at the camera" fetchpriority="high">
+      <span class="chip">Your pet. Their moment in history.</span>
+    </figure>
+    <figure class="tile t-wide">
+      <img src="tile-wedding-ringbearer.webp" alt="A golden retriever as ring bearer at a wedding" loading="lazy">
+      <span class="chip">The ring bearer</span>
+    </figure>
+    <figure class="tile">
+      <img src="tile-moon-beagle.webp" alt="A beagle in a bubble helmet beside an astronaut on the Moon" loading="lazy">
+      <span class="chip">First beagle on the Moon</span>
+    </figure>
+    <figure class="tile">
+      <img src="tile-lincoln-corgi.webp" alt="Abraham Lincoln scrunching a corgi's face" loading="lazy">
+      <span class="chip">Lincoln &amp; the corgi</span>
+    </figure>
+    <figure class="tile t-wide">
+      <img src="tile-whole-pack.webp" alt="Every pet a family has ever loved, together in one photo" loading="lazy">
+      <span class="chip">Every pet you ever loved</span>
+    </figure>
+    <figure class="tile">
+      <img src="tile-einstein-cat.webp" alt="A tabby cat with Albert Einstein" loading="lazy">
+      <span class="chip">Einstein &amp; the cat</span>
+    </figure>
+    <figure class="tile">
+      <img src="tile-graduation-bulldog.webp" alt="An English bulldog in graduation cap and gown" loading="lazy">
+      <span class="chip">Graduation day</span>
+    </figure>
+    <figure class="tile t-wide">
+      <img src="tile-big-family-dog.webp" alt="A whole family portrait with the dog as a full member" loading="lazy">
+      <span class="chip">The whole family — dog included</span>
+    </figure>
+    <figure class="tile t-wide">
+      <img src="tile-young-old.webp" alt="An old golden retriever asleep beside his puppy self" loading="lazy">
+      <span class="chip">Young &amp; old</span>
+    </figure>
+  </div>
+  <p class="demo-cap">AI-generated demo photos, made from a single pet or family photo.</p>
+</div>
+
 <!-- 2. PET SCENES -->
-<section id="pets" class="alt">
+<section id="pets">
   <div class="wrap">
     <h2>Pet Scenes</h2>
     <p class="section-sub">Your pet — still here, or gone but never forgotten — placed in a scene that could never happen, made to look like a real photograph. <span class="badge badge-hand">Checked by a person</span></p>
     <div class="grid">
       <article class="card">
-        <img src="demo-pug-caesar.jpeg" alt="A pug sitting beside Julius Caesar" loading="lazy">
+        <img src="pet-pugustus.webp" alt="A pug sitting beside Julius Caesar" loading="lazy">
         <div class="card-body">
           <h3>Pugustus</h3>
           <p>Julius Caesar conquered Rome. His pug conquered the sofa. Your pet, in history.</p>
@@ -195,7 +260,7 @@
         </div>
       </article>
       <article class="card">
-        <img src="demo-bulldog-pharaoh.jpeg" alt="An English bulldog as an ancient Egyptian pharaoh" loading="lazy">
+        <img src="pet-pharaoh.webp" alt="An English bulldog as an ancient Egyptian pharaoh" loading="lazy">
         <div class="card-body">
           <h3>Pharaoh of the Treats</h3>
           <p>The real ruler of ancient Egypt. He demanded three meals a day and refused to walk in the heat.</p>
@@ -204,7 +269,7 @@
         </div>
       </article>
       <article class="card">
-        <img src="demo-cat-knighted.jpeg" alt="A tabby cat being knighted by a queen" loading="lazy">
+        <img src="pet-knighted.webp" alt="A tabby cat being knighted by a queen" loading="lazy">
         <div class="card-body">
           <h3>Sir Meowsalot</h3>
           <p>Knighted for absolutely no reason. For exceptional bravery against a cardboard box.</p>
@@ -213,7 +278,7 @@
         </div>
       </article>
       <article class="card">
-        <img src="demo-chef-dog.jpeg" alt="A golden retriever working as a chef in a kitchen" loading="lazy">
+        <img src="pet-chef.webp" alt="A golden retriever working as a chef in a kitchen" loading="lazy">
         <div class="card-body">
           <h3>Chef Good Boy</h3>
           <p>Chef. Food critic. Entire customer base. Unfortunately, the chef ate every single order.</p>
@@ -222,7 +287,7 @@
         </div>
       </article>
       <article class="card">
-        <img src="demo-royal-yorkie.jpeg" alt="A Yorkshire terrier in royal attire" loading="lazy">
+        <img src="pet-royal.webp" alt="A Yorkshire terrier in royal attire" loading="lazy">
         <div class="card-body">
           <h3>His Royal Fluffiness</h3>
           <p>Inherited the throne. Still eats off the floor. His Royal Highness has requested another chicken nugget.</p>
@@ -231,7 +296,7 @@
         </div>
       </article>
       <article class="card">
-        <img src="demo-golden-young-old.jpeg" alt="An old golden retriever asleep beside his puppy self" loading="lazy">
+        <img src="tile-young-old.webp" alt="An old golden retriever asleep beside his puppy self" loading="lazy">
         <div class="card-body">
           <h3>Young &amp; Old</h3>
           <p>What if your old dog could nap beside his puppy self? The photo you wish you'd taken, all those years ago.</p>
@@ -244,12 +309,12 @@
 </section>
 
 <!-- 3. GENERATIONS / FAMILY -->
-<section id="generations">
+<section id="generations" class="alt">
   <div class="wrap split">
     <div class="photos">
-      <figure><img src="demo-family-portrait.jpeg" alt="A whole-family portrait composed from separate photos, grandparents and dog included" loading="lazy"></figure>
-      <figure><img src="demo-family-sofa-dog.jpeg" alt="An old dog asleep on the family sofa under a crochet blanket" loading="lazy"></figure>
-      <p class="demo-cap">AI-generated demo photos.</p>
+      <figure><img src="gen-portrait.webp" alt="A whole-family portrait composed from separate photos, grandparents and dog included" loading="lazy"></figure>
+      <figure><img src="gen-sofa.webp" alt="An old dog asleep on the family sofa under a crochet blanket" loading="lazy"></figure>
+      <p class="demo-cap" style="text-align:left;">AI-generated demo photos.</p>
     </div>
     <div>
       <h2>Generations — the family photo that never happened</h2>
@@ -259,7 +324,7 @@
       <p><strong>Whole Family Portrait:</strong> send a photo of each family member — including the one photo you have of Grandfather — and we compose the whole family into a single portrait, as if it had been taken. <strong>Your pet counts as family:</strong> still here, or gone but never forgotten.</p>
       <p>Christmas photos, wedding photos, graduations, a new baby meeting the pet who came before — the occasions where someone is missing are exactly the photos we make. Every composite is made with AI tools, checked by a person, and labeled AI-generated. We never claim the moment really happened — it's the photo you wish you'd taken.</p>
       <div class="cta-row" style="display:flex; gap:12px; flex-wrap:wrap; margin-top:6px;">
-        <a class="btn btn-green" href="https://buy.stripe.com/aFa28keoIcli5L28sF9ws0b">Start a Generations photo — $2.99</a>
+        <a class="btn btn-primary" href="https://buy.stripe.com/aFa28keoIcli5L28sF9ws0b">Start a Generations photo — $2.99</a>
         <button class="btn btn-ghost" data-sample="Generations">Get a free sample first</button>
       </div>
     </div>
@@ -267,12 +332,12 @@
 </section>
 
 <!-- 4. CROP OUT AN EX -->
-<section id="ex" class="alt">
+<section id="ex">
   <div class="wrap">
     <h2>Crop Out an Ex</h2>
     <p class="section-sub">The inverse of Generations: instead of adding someone in, we take someone out. <span class="badge badge-hand">Checked by a person</span></p>
     <div style="max-width:680px; margin:0 auto; text-align:center;">
-      <p style="margin-bottom:14px;">Send us the photo and tell us who goes. We remove them realistically — the background filled in seamlessly, so it looks like they were never there. One favorite photo, or a whole-timeline cleanup.</p>
+      <p style="margin-bottom:14px; color:#d4d4d8;">Send us the photo and tell us who goes. We remove them realistically — the background filled in seamlessly, so it looks like they were never there. One favorite photo, or a whole-timeline cleanup.</p>
       <p style="margin-bottom:22px; color:var(--muted);">How it works: place the order below, then email us the photo at <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a> with your order confirmation and tell us who to remove. Your cleaned-up photo comes back by email within 24 hours.</p>
       <a class="btn btn-primary" href="https://buy.stripe.com/5kQfZabcwgBya1i7oB9ws0c">Order removal — $2.99 first photo</a>
     </div>
@@ -280,18 +345,18 @@
 </section>
 
 <!-- 5. CAR & BOAT FLEX -->
-<section id="tools">
+<section id="tools" class="alt">
   <div class="wrap">
     <h2>Car &amp; Boat Flex — our original live tools</h2>
     <p class="section-sub">The tools that started Cardflip. Self-serve, right in your browser: drop in a photo of your car or boat and get an epic poster scene. <span class="badge badge-live">Live now</span></p>
     <div class="steps" style="max-width:760px; margin:0 auto;">
       <div class="step" style="text-align:center;">
-        <h3>🚗 Car Flex</h3>
+        <h3>Car Flex</h3>
         <p>Your car, composited into a dramatic poster scene in your browser. Your first poster preview is free.</p>
         <p style="margin-top:14px;"><a class="btn btn-ghost btn-small" href="https://getcardflip.com/ride">Make yours free</a></p>
       </div>
       <div class="step" style="text-align:center;">
-        <h3>⛵ Boat Flex</h3>
+        <h3>Boat Flex</h3>
         <p>Your boat, same treatment — open water, big sky, poster-worthy. Your first poster preview is free.</p>
         <p style="margin-top:14px;"><a class="btn btn-ghost btn-small" href="https://getcardflip.com/ride">Make yours free</a></p>
       </div>
@@ -306,32 +371,32 @@
     <p class="section-sub">Real things people ask us for. Start with a free sample of any of them — you'll see it before you pay anything.</p>
     <div class="steps">
       <div class="step">
-        <div class="num">♥</div>
+        <div class="num">1</div>
         <h3>Add your dog to your wedding photo</h3>
         <p>He was part of the family on the day — now he's in the picture too, bow tie and all. <em>Pet Scenes</em></p>
       </div>
       <div class="step">
-        <div class="num">★</div>
+        <div class="num">2</div>
         <h3>Put your pet in a moment from history</h3>
         <p>Benjamin Franklin. The Moon landing. A royal court. One photo of your pet is all it takes. <em>Pet Scenes</em></p>
       </div>
       <div class="step">
-        <div class="num">♥</div>
+        <div class="num">3</div>
         <h3>Bring the whole family together</h3>
         <p>Grandparents, kids, the baby, and the dog — one warm portrait, made from your separate photos. <em>Generations</em></p>
       </div>
       <div class="step">
-        <div class="num">★</div>
+        <div class="num">4</div>
         <h3>Every pet you ever loved, in one photo</h3>
         <p>The whole pack, together at last — the puppy from childhood beside the dog on your rug today. <em>Generations</em></p>
       </div>
       <div class="step">
-        <div class="num">♥</div>
+        <div class="num">5</div>
         <h3>Your baby's firsts — with the pet</h3>
         <p>First Christmas, first birthday: the dog who waited by the crib, right there in the photo. <em>Pet Scenes</em></p>
       </div>
       <div class="step">
-        <div class="num">★</div>
+        <div class="num">6</div>
         <h3>Take someone out of the photo</h3>
         <p>An ex, a stranger, a photobomb — removed, with the background filled in like they were never there. <em>Crop Out an Ex</em></p>
       </div>
@@ -369,6 +434,17 @@
   <div class="wrap">
     <h2>Pricing</h2>
     <p class="section-sub">Free sample first. Launch price: first photo $2.99 (regular $4.99), then $7.99. Extra pets or people +$2.99 each. Clearly labeled AI-generated, checked by a person, emailed within 24 hours.</p>
+    <div class="pillbar">
+      <span class="plabel">Photos</span>
+      <span class="pill hero-pill">First photo <b>$2.99</b> launch · reg. $4.99</span>
+      <span class="pill">Additional photos <b>$7.99</b></span>
+      <span class="pill">Extra pet or person <b>+$2.99</b></span>
+      <span class="pill">Rush <b>+$6.99</b></span>
+      <span class="plabel">Car &amp; Boat</span>
+      <span class="pill">HD Poster <b>99¢</b></span>
+      <span class="pill">Plan <b>$2.49/mo</b></span>
+      <span class="pill">Plan <b>$14.99/yr</b></span>
+    </div>
     <div class="pricing">
       <div class="price-card">
         <div class="amount">$2.99</div>
@@ -468,7 +544,7 @@
       <a class="btn btn-primary btn-small" href="mailto:contact@getcardflip.com?subject=Free%20Cardflip%20sample">Email us your photo</a>
       <button class="btn btn-ghost btn-small" id="modalDone">Done</button>
     </div>
-    <p class="demo-cap" style="margin-top:14px;">Free sample • AI-generated • Delivered by email within 24 hours</p>
+    <p class="demo-cap" style="margin-top:14px; text-align:left;">Free sample • AI-generated • Delivered by email within 24 hours</p>
   </div>
 </div>
 
