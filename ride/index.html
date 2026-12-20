@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car &amp; Boat Flex — Poster Scenes for Your Ride | Cardflip</title>
+<meta name="description" content="Car Flex and Boat Flex by Cardflip: turn a photo of your car or boat into an epic poster scene. First preview free, HD poster 99¢, plans from $2.49/mo.">
+<link rel="canonical" href="https://getcardflip.com/ride/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --bg2:#f8f9fa; --panel:#ffffff; --panel2:#f1f3f4;
+    --line:#e8eaed; --line2:#dadce0;
+    --ink:#202124; --muted:#5f6368; --faint:#80868b;
+    --accent:#f4633a; --accent-dark:#d94f27;
+    --green:#188038; --amber:#b06000;
+    --radius:20px;
+    --shadow:0 1px 3px rgba(60,64,67,.10), 0 10px 30px rgba(60,64,67,.07);
+    --shadow-sm:0 1px 2px rgba(60,64,67,.08), 0 4px 14px rgba(60,64,67,.05);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.55; font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);}
+  ::selection{background:#fde8e2;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px;}
+  h1,h2{font-family:"Inter Tight","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; text-wrap:balance;}
+
+  /* Header — same as homepage */
+  header{border-bottom:1px solid var(--line); background:rgba(255,255,255,.92); position:sticky; top:0; z-index:20; backdrop-filter:blur(10px);}
+  .header-in{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px 0;}
+  .logo{font-family:"Inter Tight",sans-serif; font-size:22px; font-weight:800; letter-spacing:-.6px; text-decoration:none; color:var(--ink); white-space:nowrap;}
+  .logo i{font-style:normal; color:var(--accent);}
+  nav{display:flex; align-items:center; flex-wrap:nowrap; min-width:0;}
+  nav a{color:var(--muted); text-decoration:none; font-size:14.5px; font-weight:500; margin-left:20px; white-space:nowrap;}
+  nav a:hover{color:var(--ink);}
+  @media(max-width:920px){ nav a{margin-left:13px; font-size:13.5px;} .logo{font-size:20px;} }
+  @media(max-width:720px){ nav{display:none;} }
+
+  /* Buttons */
+  .btn{
+    display:inline-block; text-decoration:none; font-weight:600; border-radius:999px;
+    padding:13px 26px; font-size:16px; border:1px solid transparent; cursor:pointer;
+    transition:transform .08s ease, background .12s ease, border-color .12s ease; text-align:center;
+    font-family:inherit;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--accent); color:#fff; box-shadow:0 1px 2px rgba(60,64,67,.25);}
+  .btn-primary:hover{background:var(--accent-dark);}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line2);}
+  .btn-ghost:hover{border-color:var(--muted);}
+  .btn-small{padding:9px 18px; font-size:14px;}
+
+  /* Hero */
+  .hero{padding:76px 20px 8px; text-align:center;}
+  .hero h1{font-size:clamp(38px,6.4vw,68px); line-height:1.04; letter-spacing:-1.8px; font-weight:800; max-width:820px; margin:0 auto 18px;}
+  .hero .sub{font-size:clamp(17px,2.4vw,20px); color:#3c4043; max-width:660px; margin:0 auto 10px; font-weight:500;}
+  .hero .tagline{color:var(--muted); font-size:16px; max-width:680px; margin:0 auto;}
+  .trust-row{display:flex; gap:8px 24px; justify-content:center; flex-wrap:wrap; margin-top:22px; color:var(--muted); font-size:14px;}
+  .trust-row span::before{content:"✓ "; color:var(--accent); font-weight:700;}
+
+  /* Sections */
+  section{padding:72px 0;}
+  section.alt{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  h2{font-size:clamp(28px,4.6vw,42px); letter-spacing:-1.2px; font-weight:800; text-align:center; margin-bottom:10px;}
+  .section-sub{text-align:center; color:var(--muted); max-width:660px; margin:0 auto 32px;}
+  .badge{display:inline-block; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:999px; letter-spacing:.3px; text-transform:uppercase; vertical-align:middle;}
+  .badge-live{background:rgba(24,128,56,.10); color:#137333; border:1px solid rgba(24,128,56,.30);}
+
+  /* Tool cards */
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; max-width:880px; margin:0 auto;}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:30px 28px; display:flex; flex-direction:column; gap:10px; box-shadow:var(--shadow-sm); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
+  .card:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--line2);}
+  .card .mark{width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"Inter Tight",sans-serif; font-size:22px; font-weight:800; color:#fff; margin-bottom:4px;}
+  .mark-car{background:#1a73e8;} .mark-boat{background:#188038;}
+  .card h3{font-size:22px; font-weight:700; letter-spacing:-.3px;}
+  .card p{color:var(--muted); font-size:15.5px; flex:1;}
+  .card .btn{align-self:flex-start;}
+
+  /* Steps */
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow-sm);}
+  .step .num{width:34px; height:34px; border-radius:50%; border:1.5px solid var(--accent); color:var(--accent); font-weight:700; display:flex; align-items:center; justify-content:center; margin-bottom:14px; font-size:16px;}
+  .step h3{font-size:17px; margin-bottom:6px; letter-spacing:-.2px;}
+  .step p{color:var(--muted); font-size:15px;}
+
+  /* Pricing */
+  .pillbar{
+    display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center;
+    background:var(--panel); border:1px solid var(--line); border-radius:999px;
+    padding:10px 12px; max-width:880px; margin:0 auto 26px; box-shadow:var(--shadow-sm);
+  }
+  .pillbar .plabel{font-size:13px; font-weight:600; color:var(--faint); text-transform:uppercase; letter-spacing:.6px; padding:0 6px;}
+  .pill{font-size:14px; font-weight:600; color:var(--ink); background:var(--panel2); border:1px solid var(--line2); border-radius:999px; padding:7px 14px; white-space:nowrap;}
+  .pill b{color:var(--accent); font-weight:700;}
+  .pill.hero-pill{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .pill.hero-pill b{color:#fff;}
+  @media(max-width:720px){ .pillbar{border-radius:22px;} }
+  .pricing{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; max-width:880px; margin:0 auto;}
+  .price-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px; text-align:center; display:flex; flex-direction:column; gap:8px; box-shadow:var(--shadow-sm); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
+  .price-card:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--line2);}
+  .price-card .amount{font-family:"Inter Tight",sans-serif; font-size:36px; font-weight:800; letter-spacing:-1px;}
+  .price-card .per{color:var(--faint); font-size:14px;}
+  .price-card p{color:var(--muted); font-size:14px; flex:1;}
+  .price-note{text-align:center; color:var(--faint); font-size:14px; margin-top:20px;}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line); padding:32px 0 42px; text-align:center; color:var(--muted); font-size:14px;}
+  footer .f-tag{font-weight:700; color:var(--ink); margin-bottom:6px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="https://getcardflip.com/">Cardflip<i>.</i></a>
+    <nav>
+      <a href="https://getcardflip.com/#pets">Pet Scenes</a>
+      <a href="https://getcardflip.com/#generations">Generations</a>
+      <a href="https://getcardflip.com/#ex">Crop Out an Ex</a>
+      <a href="https://getcardflip.com/ride/">Car &amp; Boat</a>
+      <a href="https://getcardflip.com/#pricing">Pricing</a>
+      <a href="https://getcardflip.com/#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="wrap hero">
+  <h1>Your ride, in a scene it deserves.</h1>
+  <p class="sub">Car Flex and Boat Flex are the tools that started Cardflip: send us one photo of your car or boat, and we place it in a dramatic, poster-worthy scene. Your first poster preview is free.</p>
+  <p class="tagline">Epic backdrops, real pride of ownership. Made with AI tools from your own photo, checked by a person, and emailed back to you.</p>
+  <div class="trust-row">
+    <span>First preview free</span>
+    <span>Checked by a person</span>
+    <span>HD poster just 99¢</span>
+    <span>Honestly labeled AI-generated</span>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<section>
+  <div class="wrap">
+    <h2>Pick your flex</h2>
+    <p class="section-sub">Two tools, one idea: your machine, in a moment bigger than the driveway. <span class="badge badge-live">Live now</span></p>
+    <div class="grid">
+      <article class="card">
+        <div class="mark mark-car" aria-hidden="true">C</div>
+        <h3>Car Flex</h3>
+        <p>Your car — daily driver, project car, or the one that got away — composited into a dramatic poster scene: mountain switchbacks, neon city nights, desert highways at golden hour.</p>
+        <a class="btn btn-primary btn-small" href="mailto:contact@getcardflip.com?subject=Free%20Car%20Flex%20preview">Make mine free</a>
+      </article>
+      <article class="card">
+        <div class="mark mark-boat" aria-hidden="true">B</div>
+        <h3>Boat Flex</h3>
+        <p>Your boat, same treatment — open water, big sky, poster-worthy. Center consoles, sailboats, and weekend pontoons all welcome. If it floats, it flexes.</p>
+        <a class="btn btn-primary btn-small" href="mailto:contact@getcardflip.com?subject=Free%20Boat%20Flex%20preview">Make mine free</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="alt">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="section-sub">Three steps, no account, no app to install.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Email us your photo</h3>
+        <p>Tap "Make mine free" above and attach one good photo of your car or boat to the email. Side profile shots work best.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>We make your poster</h3>
+        <p>We composite your ride into an epic scene with AI tools — matching light, reflections, and perspective — and a person checks it before it goes out.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Preview free, go HD for 99¢</h3>
+        <p>Your preview arrives by email, free. Love it? Unlock the full-resolution HD poster for 99¢, or grab a plan for ongoing HD access.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="section-sub">Start free. The full-resolution poster is less than a dollar.</p>
+    <div class="pillbar">
+      <span class="plabel">Car &amp; Boat</span>
+      <span class="pill hero-pill">First preview <b>Free</b></span>
+      <span class="pill">HD Poster <b>99¢</b></span>
+      <span class="pill">Plan <b>$2.49/mo</b></span>
+      <span class="pill">Plan <b>$14.99/yr</b></span>
+    </div>
+    <div class="pricing">
+      <div class="price-card">
+        <div class="amount">99¢</div>
+        <div class="per">Single HD Poster, one-time</div>
+        <p>The full-resolution version of your Car Flex or Boat Flex poster — print it, frame it, post it.</p>
+        <a class="btn btn-primary btn-small" href="https://buy.stripe.com/eVqdR2eoIfxu3CUbER9ws02">HD Poster — 99¢</a>
+      </div>
+      <div class="price-card">
+        <div class="amount">$2.49<span style="font-size:17px;">/mo</span></div>
+        <div class="per">Cardflip plan, monthly</div>
+        <p>Ongoing HD access for Car &amp; Boat Flex posters, per tool.</p>
+        <a class="btn btn-ghost btn-small" href="https://buy.stripe.com/eVqeV6bcwadaa1i10d9ws00">Monthly — $2.49/mo</a>
+      </div>
+      <div class="price-card">
+        <div class="amount">$14.99<span style="font-size:17px;">/yr</span></div>
+        <div class="per">Cardflip plan, yearly</div>
+        <p>A full year of HD access for Car &amp; Boat Flex posters, for less than seven monthly payments.</p>
+        <a class="btn btn-ghost btn-small" href="https://buy.stripe.com/3cI00c6Wg2KIddu7oB9ws01">Yearly — $14.99/yr</a>
+      </div>
+    </div>
+    <p class="price-note">Prices are per tool (Car Flex or Boat Flex). Posters are AI-generated scenes made from your photo and labeled as such. Questions? <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <p class="f-tag">Cardflip — Realistic photos. Impossible moments. Priceless memories.</p>
+    <p><a href="https://getcardflip.com/">getcardflip.com</a> · Contact: <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a></p>
+    <p>AI-generated photos, checked by a person. Delivered by email within 24 hours.</p>
+    <p><a href="https://getcardflip.com/terms.html">Terms</a> · <a href="https://getcardflip.com/privacy.html">Privacy</a> · <a href="https://getcardflip.com/refund.html">Refund</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
