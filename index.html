@@ -60,6 +60,7 @@
   .mix .ins{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;}
   .mix figcaption{font-size:14.5px;font-weight:700;margin-top:6px;}
   .mix .plus{font-size:30px;font-weight:800;color:var(--accent);line-height:1;margin-bottom:26px;}
+  .mix .ins img{display:block;width:100%;height:auto;border-radius:14px;}
   .mix .arrow{font-size:28px;font-weight:800;color:var(--accent);line-height:1;margin:6px 0 8px;}
   .mix .out{position:relative;}
   .mix .out img{width:100%;height:auto;border-radius:14px;}
@@ -107,16 +108,15 @@
 <div class="wrap hero">
   <h1>Put your pet in any photo.</h1>
   <p class="sub">Your pet and any photo you took, together in one picture. Try it free right now.</p>
-  <!-- HERO. When picture 1 (the odd-eyed dog at the beach) passes: put the two real source photos in place of the
-       two button.slot elements, and the finished picture in place of hero-family.webp. Keep the captions and the tag. -->
+  <!-- HERO. Two real free-to-use photos (CC0, WordPress Photo Directory 1046af53d9 and 47469edc99) and the picture AI made from them. -->
   <div class="mix">
     <div class="ins">
-      <figure><button class="slot" type="button" data-start="hero_pet"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="14" cy="21" rx="3.4" ry="4.6"/><ellipse cx="21" cy="12.5" rx="3.4" ry="4.8"/><ellipse cx="30" cy="12.5" rx="3.4" ry="4.8"/><ellipse cx="37" cy="21" rx="3.4" ry="4.6"/><path d="M25.5 23c-5.5 0-10.5 6-10.5 10.500 0 3 2.300 4.500 5 4.500 2.200 0 3.500-1 5.500-1s3.300 1 5.500 1c2.700 0 5-1.500 5-4.500C36 29 31 23 25.500 23z"/></svg></button><figcaption>Your pet</figcaption></figure>
+      <figure><img src="hero-cat.webp" width="400" height="235" alt="Real photo of a calico cat with green eyes and a freckled pink nose"><figcaption>Your pet</figcaption></figure>
       <span class="plus" aria-hidden="true">+</span>
-      <figure><button class="slot" type="button" data-start="hero_scene"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="3"/><circle cx="16" cy="19" r="3.500"/><path d="M7 35l11-10 8 7 7-8 8 9"/></svg></button><figcaption>Any photo you took</figcaption></figure>
+      <figure><img src="hero-sofa.webp" width="400" height="235" alt="Real photo of an empty striped sofa behind a vase of white flowers"><figcaption>Any photo you took</figcaption></figure>
     </div>
     <div class="arrow" aria-hidden="true">↓</div>
-    <figure class="out"><img src="hero-family.webp" width="760" height="586" fetchpriority="high" alt="Example of a family photo on a lawn with a golden retriever sitting front and center"><span class="tag">AI-made example</span><figcaption>Everyone in one picture</figcaption></figure>
+    <figure class="out"><img src="hero-cat-sofa.webp" width="1140" height="879" fetchpriority="high" alt="AI-made example of the same calico cat sitting on the same striped sofa beside the flowers"><span class="tag">AI-made example, demo pet</span><figcaption>Together in one picture</figcaption></figure>
   </div>
   <a class="btn btn-primary" href="/add-pet-to-photo/" data-start="hero_try">Try it free with your pet</a>
   <p class="fine">A quick cutout in seconds. Your photo stays on your device.</p>
