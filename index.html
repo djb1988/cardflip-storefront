@@ -99,7 +99,7 @@
        swap hero-example.webp for hero-after.webp, and keep both captions and the "AI-made example" tag. -->
   <div class="pair">
     <figure>
-      <div class="frame"><button class="slot" type="button" data-start="hero_slot"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15h8l3-5h14l3 5h8v25H6z"/><circle cx="24" cy="26" r="8"/></svg>Any clear photo of your pet</button></div>
+      <div class="frame"><button class="slot" type="button" data-start="hero_slot"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15h8l3-5h14l3 5h8v25H6z"/><circle cx="24" cy="26" r="8"/></svg>Tap to add a clear photo of your pet</button></div>
       <figcaption>Your photo</figcaption>
     </figure>
     <div class="arrow" aria-hidden="true">→</div>
@@ -109,7 +109,7 @@
       <figcaption>Your pet’s portrait</figcaption>
     </figure>
   </div>
-  <p class="sub">We use AI to turn it into a royal, painted or funny portrait, and a person checks it. You see a free preview before you pay.</p>
+  <p class="sub">We use AI to make it royal, painted or funny, and a person checks it. The preview is free. If you love it, the finished digital file is $2.99.</p>
   <a class="btn btn-primary" href="#preview" data-start="hero_button">Get my free preview</a>
   <p class="fine">No card needed. Your preview arrives by email within 24 hours.</p>
 </div>
@@ -199,7 +199,7 @@
   document.querySelectorAll('[data-start]').forEach(function(el){
     el.addEventListener('click',function(){
       track('preview_start',{place:el.getAttribute('data-start')});
-      if(el.tagName==='BUTTON'){ document.getElementById('preview').scrollIntoView({behavior:'smooth'}); }
+      if(el.tagName==='BUTTON'){ document.getElementById('preview').scrollIntoView(); document.getElementById('photo').click(); }
     });
   });
   document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(a){ a.addEventListener('click',function(){ track('checkout_click',{link:a.href}); }); });
