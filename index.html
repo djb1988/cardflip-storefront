@@ -151,10 +151,13 @@
       <div><label for="photo">A photo of your pet</label>
         <input id="photo" type="file" name="photo" accept="image/jpeg,image/png" required>
         <p class="hint">A clear photo with the face toward the camera works best.</p></div>
+      <div><label for="scene">A photo to put them in (optional)</label>
+        <input id="scene" type="file" name="scene_photo" accept="image/jpeg,image/png">
+        <p class="hint">Your vacation, your family, your living room. Use one you took or have permission to use. No celebrities or cartoon characters.</p></div>
       <div><label for="pet">Your pet’s name</label><input id="pet" type="text" name="pet_name" maxlength="60" required></div>
       <div><label for="style">Style</label>
         <select id="style" name="style">
-          <option>Royal portrait</option><option>Watercolor</option><option>Oil painting</option><option>Funny scene (surprise me)</option>
+          <option>Royal portrait</option><option>Put my pet in my photo</option><option>Watercolor</option><option>Oil painting</option><option>Funny scene (surprise me)</option>
         </select></div>
       <div><label for="email">Where should we send it?</label><input id="email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required></div>
       <label class="check"><input type="checkbox" name="ok_to_show" value="Yes, Cardflip may show my pet photo and portrait on its website, Etsy shop and social pages"><span>Optional: Cardflip may show my pet’s photo and portrait on its website, Etsy shop and social pages. Your preview is free either way, and you can change your mind any time by email.</span></label>
@@ -204,21 +207,28 @@
   });
   document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(a){ a.addEventListener('click',function(){ track('checkout_click',{link:a.href}); }); });
   // Shrink big phone photos in the browser, so they fit the form's 10 MB limit.
-  var form=document.getElementById('previewForm'), input=document.getElementById('photo'), msg=document.getElementById('formMsg'), send=document.getElementById('send'), busy=null;
-  input.addEventListener('change',function(){
-    msg.textContent=''; var f=input.files[0]; if(!f||f.size<3e6){ return; }
-    busy=(async function(){
+  var form=document.getElementById('previewForm'), input=document.getElementById('photo'), scene=document.getElementById('scene'), msg=document.getElementById('formMsg'), send=document.getElementById('send'), busy=null;
+  function shrink(el,name){
+    msg.textContent=''; var f=el.files[0]; if(!f||f.size<3e6){ return; }
+    var job=(async function(){
       try{
         var bmp=await createImageBitmap(f), k=Math.min(1,2600/Math.max(bmp.width,bmp.height)), c=document.createElement('canvas');
         c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k); c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
         var blob=await new Promise(function(r){ c.toBlob(r,'image/jpeg',.9); }), dt=new DataTransfer();
-        dt.items.add(new File([blob],'pet-photo.jpg',{type:'image/jpeg'})); input.files=dt.files;
+        dt.items.add(new File([blob],name,{type:'image/jpeg'})); el.files=dt.files;
       }catch(e){}
     })();
+    busy=Promise.all([busy,job]);
+  }
+  input.addEventListener('change',function(){ shrink(input,'pet-photo.jpg'); });
+  scene.addEventListener('change',function(){
+    shrink(scene,'scene-photo.jpg');
+    if(scene.files[0]){ document.getElementById('style').value='Put my pet in my photo'; }
   });
   form.addEventListener('submit',async function(e){
     e.preventDefault(); send.disabled=true; send.textContent='Sending your photo…'; if(busy){ await busy; }
-    if(input.files[0]&&input.files[0].size>9.5e6){ msg.textContent='That photo is too large to send here. Please pick a smaller one, or email it to contact@getcardflip.com.'; send.disabled=false; send.textContent='Send my photo'; return; }
+    if(document.getElementById('style').value==='Put my pet in my photo'&&!scene.files[0]){ msg.textContent='Please add the photo you want your pet in, or pick another style.'; send.disabled=false; send.textContent='Send my photo'; return; }
+    if((input.files[0]?input.files[0].size:0)+(scene.files[0]?scene.files[0].size:0)>9.5e6){ msg.textContent='Those photos are too large to send here. Please pick smaller ones, or email them to contact@getcardflip.com.'; send.disabled=false; send.textContent='Send my photo'; return; }
     track('preview_submit'); form.submit();
   });
   window.addEventListener('pageshow',function(){ send.disabled=false; send.textContent='Send my photo'; });
