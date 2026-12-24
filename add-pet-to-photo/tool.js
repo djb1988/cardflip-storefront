@@ -86,6 +86,14 @@
     cover:[['The snack issue','“I’ve eaten twice. They don’t know.”','10 spots to nap before noon'],['The couch issue','Whose side is it? Mine.','How to look innocent in one second'],['The big walk issue','That squirrel: the full story','Sticks we loved this year']],
     wanted:[['For stealing one (1) sock','and showing no regret'],['For eating the sandwich','while looking right at us'],['For taking the whole bed','night after night'],['For stealing hearts','in broad daylight']]
   };
+  /* A link such as ?r=3,10,25 opens the card with those three resolutions. */
+  var IDEAS=window.PET_IDEAS||[], Q=new URLSearchParams(location.search), chosen=(Q.get('r')||'').split(',').filter(function(v,i,a){ return /^\d{1,3}$/.test(v)&&IDEAS[+v]&&a.indexOf(v)===i; }).slice(0,3).map(function(v){ return IDEAS[+v][1]; });
+  if(chosen.length){ LINES.resolutions.unshift(chosen); }
+  function newLines(){
+    if(scene!=='resolutions'||IDEAS.length<9||pick<LINES.resolutions.length-1){ pick++; return; }
+    var kind=Math.random()<.6?'d':'c', from=IDEAS.filter(function(i){ return i[0]==='a'||i[0]===kind; }), out=[]; while(out.length<3){ var t=from.splice(Math.random()*from.length|0,1)[0][1]; out.push(t); }
+    LINES.resolutions.push(out); pick=LINES.resolutions.length-1;
+  }
   function line(k){ return LINES[k][pick%LINES[k].length]; }
   function petName(){ return ($('name').value.trim()||$('name').placeholder); }
   function fit(t,max,weight,px,fam){ do{ g.font=weight+' '+px+'px '+(fam||FONT); if(g.measureText(t).width<=max){ break; } px-=2; }while(px>16); return px; }
@@ -113,6 +121,14 @@
       var nm=petName().toUpperCase(), px=fit(nm,W-110,900,300); g.fillStyle='#fff'; g.textAlign='center'; g.fillText(nm,W/2,90+px*.74);
     }, front:function(){
       g.fillStyle='#202124'; g.fillRect(0,H*.8,W,H*.2); var l=line('cover'); text(l[0],64,H*.8+92,W-128,800,76,'#ffcf4a','left'); text(l[1],64,H*.8+150,W-128,600,40,'#fff','left'); text(l[2],64,H*.8+204,W-128,600,40,'#fff','left');
+    }},
+    /* For rescues: the animal's own photo, cut out and otherwise unchanged. */
+    adopt:{at:[.5,.80,.56], back:function(){
+      g.fillStyle='#0f4c5c'; g.fillRect(0,0,W,H); g.fillStyle='#ffcf4a'; g.beginPath(); g.arc(W/2,H*.62,430,0,7); g.fill();
+      text('My 2027 resolution:',W/2,112,W-160,600,54,'#ffffff'); text('Find my person',W/2,232,W-120,900,124,'#ffffff');
+    }, front:function(){
+      var nm=$('name').value.trim()||(isSample?'Biscuit':''), about=$('about').value.trim()||(isSample?'Three years old. Excellent napper.':''), how=$('how').value.trim()||'Message us to meet me';
+      g.fillStyle='#fffaf0'; g.fillRect(0,H*.8,W,H*.2); text(nm?nm+' is looking for a home':'I’m looking for a home',56,H*.8+82,W-112,800,66,'#0f4c5c','left'); if(about){ text(about,56,H*.8+136,W-112,500,40,'#202124','left'); } text(how,56,H*.8+(about?190:146),W-112,700,42,'#b93a16','left');
     }},
     wanted:{at:[.5,.735,.45], back:function(){
       var b=g.createRadialGradient(W/2,H/2,200,W/2,H/2,900); b.addColorStop(0,'#ecd9ae'); b.addColorStop(1,'#c39f62'); g.fillStyle=b; g.fillRect(0,0,W,H);
@@ -152,7 +168,7 @@
       }
     }
     if(card&&card.front){ card.front(); }
-    var px=Math.max(15,Math.round(Math.min(cv.width,cv.height)*.024)), t='AI cutout · made free at getcardflip.com'; g.font='600 '+px+'px '+FONT; var tw=g.measureText(t).width;
+    var px=Math.max(15,Math.round(Math.min(cv.width,cv.height)*.024)), t=(isSample?'AI-made example':scene==='adopt'?'Cut out from a photo':'AI cutout')+' · made free at getcardflip.com'; g.font='600 '+px+'px '+FONT; var tw=g.measureText(t).width;
     g.fillStyle='rgba(20,20,20,.62)'; g.beginPath(); g.roundRect(cv.width-tw-px*2.2,cv.height-px*2.5,tw+px*1.5,px*1.8,px*.9); g.fill(); g.fillStyle='#fff'; g.textAlign='left'; g.textBaseline='middle'; g.fillText(t,cv.width-tw-px*1.45,cv.height-px*1.57); g.textBaseline='alphabetic';
   }
 
@@ -194,13 +210,13 @@
   }
   async function petPicked(){ var f=$('petFile').files[0]; if(!f){ return; } $('msg').textContent=''; warm(); busy('Opening your photo…'); var c=await open(f,1400); $('petFile').value=''; if(!c){ busy(''); return; } await setPet(c); }
   $('petFile').addEventListener('change',petPicked);
-  function choose(s){ scene=s; if(boxing){ boxing=false; setBoxing(false); } document.querySelectorAll('[data-scene]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.scene===s)); }); $('nameBox').hidden=$('lines').hidden=s==='own'; $('realHead').textContent=s==='own'?'Want it to look like they were really there?':'Now see them in a real photo of yours'; match(); if(pet){ place(); } draw(); }
+  function choose(s){ scene=s; if(boxing){ boxing=false; setBoxing(false); } document.querySelectorAll('[data-scene]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.scene===s)); }); $('nameBox').hidden=s==='own'; $('lines').hidden=s==='own'||s==='adopt'; $('adoptBox').hidden=s!=='adopt'; $('real').hidden=s==='adopt'; $('nameLab').textContent=s==='adopt'?'Their name':'Your pet’s name'; $('realHead').textContent=s==='own'?'Want it to look like they were really there?':'Now see them in a real photo of yours'; match(); if(pet){ place(); } draw(); }
   document.querySelectorAll('[data-scene]').forEach(function(b){ b.addEventListener('click',function(){ if(b.dataset.scene==='own'){ $('sceneFile').click(); return; } track('try_scene',{scene:b.dataset.scene}); choose(b.dataset.scene); }); });
   $('sceneFile').addEventListener('change',async function(){ var f=this.files[0]; this.value=''; if(!f){ return; } $('msg').textContent=''; var c=await open(f,1600); if(!c){ return; } own=c; track('try_scene',{scene:'own'}); choose('own'); });
-  $('name').addEventListener('input',draw);
+  ['name','about','how'].forEach(function(i){ $(i).addEventListener('input',draw); });
   $('size').addEventListener('input',function(){ size=this.value/100; draw(); });
   $('flip').addEventListener('click',function(){ flip=!flip; draw(); });
-  $('lines').addEventListener('click',function(){ pick++; draw(); });
+  $('lines').addEventListener('click',function(){ newLines(); draw(); });
   function setErase(on){ erasing=on; $('erase').setAttribute('aria-pressed',String(on)); $('erase').textContent=on?'Done erasing':'Erase leftovers'; $('undo').hidden=!erased.length; cv.classList.toggle('erasing',on||boxing); hint(); }
   $('erase').addEventListener('click',function(){ if(pet){ if(boxing){ setBoxing(false); } setErase(!erasing); } });
   $('undo').addEventListener('click',function(){ var c=erased.pop(); if(c){ pet.c=c; outline(); match(); draw(); } $('undo').hidden=!erased.length; });
@@ -224,14 +240,14 @@
   function fileName(){ return (petName().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'my-pet')+'-cardflip.jpg'; }
   $('save').addEventListener('click',async function(){ var u=URL.createObjectURL(await blob()), a=document.createElement('a'); a.href=u; a.download=fileName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); track('try_save',{scene:scene,sample:isSample}); });
   try{ if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.jpg',{type:'image/jpeg'})]})){ $('share').hidden=false; } }catch(e){}
-  $('share').addEventListener('click',async function(){ var f=new File([await blob()],fileName(),{type:'image/jpeg'}); try{ await navigator.share({files:[f],text:'Made free at getcardflip.com/try'}); track('try_share',{scene:scene,sample:isSample}); }catch(e){} });
+  $('share').addEventListener('click',async function(){ var f=new File([await blob()],fileName(),{type:'image/jpeg'}); try{ await navigator.share({files:[f],text:scene==='adopt'?'':scene==='resolutions'?'My pet’s 2027 resolutions. Make yours free: getcardflip.com/try':'Made free at getcardflip.com/try'}); track('try_share',{scene:scene,sample:isSample}); }catch(e){} });
   $('toPreview').addEventListener('click',function(){ track('try_to_preview',{scene:scene,sample:isSample}); });
 
   /* Fetch the cutout engine early, so it's ready by the time a photo is picked. */
   window.addEventListener('load',function(){ if(!(navigator.connection&&navigator.connection.saveData)){ setTimeout(warm,800); } });
 
   /* ---------- start with the example ---------- */
-  draw();
+  if(Q.get('card')==='adopt'){ choose('adopt'); track('try_open',{card:'adopt'}); } else { draw(); if(chosen.length){ track('try_open',{card:'ideas'}); } }
   if($('petFile').files.length){ petPicked(); }
   if(document.fonts&&document.fonts.load){ Promise.all(['900','800','700','600','500'].map(function(w){ return document.fonts.load(w+' 40px "Inter Tight"'); })).then(draw,function(){}); }
   loadImage('sample-cut.webp').then(function(i){ if(pet||job){ return; } var c=toCanvas(i,1200); pet={c:c,grounded:true}; outline(); match(); place(); draw(); cv.classList.add('live'); hint(); },function(){});

@@ -106,11 +106,17 @@
           <button type="button" data-scene="employee" aria-pressed="false">Employee of the month</button>
           <button type="button" data-scene="cover" aria-pressed="false">Magazine cover</button>
           <button type="button" data-scene="wanted" aria-pressed="false">Wanted poster</button>
+          <button class="wide" type="button" data-scene="adopt" aria-pressed="false">Looking for a home (for rescues)</button>
         </div>
         <input class="vh" id="sceneFile" type="file" accept="image/jpeg,image/png,image/webp" tabindex="-1" aria-label="The photo to put your pet in">
       </div>
 
-      <div id="nameBox"><label for="name">Your pet’s name</label><input id="name" type="text" maxlength="18" autocomplete="off" placeholder="Biscuit"></div>
+      <div id="nameBox"><label for="name" id="nameLab">Your pet’s name</label><input id="name" type="text" maxlength="18" autocomplete="off" placeholder="Biscuit"></div>
+
+      <div id="adoptBox" hidden>
+        <label for="about">One true thing about them</label><input id="about" type="text" maxlength="52" autocomplete="off" placeholder="Three years old. Excellent napper.">
+        <label for="how" style="margin-top:14px;">How to meet them</label><input id="how" type="text" maxlength="46" autocomplete="off" placeholder="Message us to meet me">
+      </div>
 
       <div class="tools"><label for="size">Size</label><input id="size" type="range" min="20" max="180" value="100">
         <div class="row" style="margin-top:8px;">
@@ -123,7 +129,7 @@
 
       <div class="row"><button class="btn btn-primary" id="share" type="button" hidden>Share it</button><button class="btn btn-quiet" id="save" type="button">Save the picture</button></div>
 
-      <div class="real">
+      <div class="real" id="real">
         <h2 id="realHead">Want it to look like they were really there?</h2>
         <p class="muted">This is the quick version. Send us the same photos and we make the real one with AI: the light, the shadows and the size all matched, and checked by a person. You see a free preview first. If you love it, it’s $2.99.</p>
         <a class="btn btn-primary" id="toPreview" href="/?from=tool#preview">Get my free preview</a>
@@ -137,6 +143,7 @@
     <details><summary>What does it cost?</summary><p>Nothing, and there’s no sign-up. The finished picture we make for you is the part you can buy, for $2.99, and only after you’ve seen a free preview.</p></details>
     <details><summary>It kept a person or the chair. What now?</summary><p>Tap “Draw a box around your pet” and drag over just your pet. For small bits, tap “Erase leftovers” and rub over them. A photo with the whole pet against a plain background works best.</p></details>
     <details><summary>Which photos can I use?</summary><p>Ones you took or have permission to use. Please ask people before you share a picture they’re in.</p></details>
+    <p style="margin-top:22px;">Stuck for words? <a href="/pet-new-years-resolutions/">Pick from 42 pet New Year’s resolutions</a>. Work with a rescue? <a href="/for-rescues/">Make free adoption cards</a>.</p>
   </section>
 </main>
 <footer>
@@ -146,6 +153,7 @@
     <p><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a> · <a href="/add-pet-to-photo/engine/LICENSES.txt">Open-source parts</a></p>
   </div>
 </footer>
-<script src="tool.js?v=4"></script>
+<script src="ideas.js?v=1"></script>
+<script src="tool.js?v=5"></script>
 </body>
 </html>
