@@ -199,6 +199,9 @@
   $('share').addEventListener('click',async function(){ var f=new File([await blob()],fileName(),{type:'image/jpeg'}); try{ await navigator.share({files:[f],text:'Made free at getcardflip.com/try'}); track('try_share',{scene:scene,sample:isSample}); }catch(e){} });
   $('toPreview').addEventListener('click',function(){ track('try_to_preview',{scene:scene,sample:isSample}); });
 
+  /* Fetch the cutout engine early, so it's ready by the time a photo is picked. */
+  window.addEventListener('load',function(){ if(!(navigator.connection&&navigator.connection.saveData)){ setTimeout(warm,800); } });
+
   /* ---------- start with the example ---------- */
   draw();
   if(document.fonts&&document.fonts.load){ Promise.all(['900','800','700','600','500'].map(function(w){ return document.fonts.load(w+' 40px "Inter Tight"'); })).then(draw,function(){}); }
