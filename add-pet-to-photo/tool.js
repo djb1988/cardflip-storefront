@@ -6,14 +6,19 @@
   var pet=null, isSample=true, scene='resolutions', own=null, flip=false, size=1, pos=null, erasing=false, erased=[], pick=0, job=0;
 
   /* ---------- the cutout, in a worker on this device ---------- */
-  var worker=null, waiting={}, n=0;
+  var worker=null, waiting={}, n=0, loaded=0, isReady=false;
   function engine(){
     if(worker){ return worker; }
     worker=new Worker('engine/worker.js');
-    worker.onmessage=function(e){ var w=waiting[e.data.id]; if(!w){ return; } delete waiting[e.data.id]; if(e.data.error){ w[1](new Error(e.data.error)); } else { w[0](e.data); } };
-    worker.onerror=function(){ var all=waiting; waiting={}; worker=null; Object.keys(all).forEach(function(k){ all[k][1](new Error('worker')); }); };
+    worker.onmessage=function(e){
+      if(e.data.progress!=null){ loaded=e.data.progress; tick(); return; } if(e.data.ready){ isReady=true; tick(); return; }
+      var w=waiting[e.data.id]; if(!w){ return; } delete waiting[e.data.id]; if(e.data.error){ w[1](new Error(e.data.error)); } else { w[0](e.data); } };
+    worker.onerror=function(){ var all=waiting; waiting={}; worker=null; isReady=false; Object.keys(all).forEach(function(k){ all[k][1](new Error('worker')); }); };
     return worker;
   }
+  /* What the visitor sees while the parts download: a moving bar, never a dead button. */
+  function tick(){ if(!cutting){ return; } var t=isReady?'Cutting out your pet…':loaded>=100?'Almost ready…':'Getting the cutout tool ready… '+loaded+'%'; $('busyText').textContent=t; $('bar').hidden=isReady||loaded>=100; $('bar').firstElementChild.style.width=loaded+'%'; }
+  var cutting=false;
   function warm(){ try{ engine().postMessage({}); }catch(e){} }
   function canvas(w,h){ var c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h)); return c; }
   function loadImage(src){ return new Promise(function(ok,no){ var i=new Image(); i.onload=function(){ ok(i); }; i.onerror=no; i.src=src; }); }
@@ -152,44 +157,66 @@
 
   /* ---------- controls ---------- */
   function busy(t){ $('busy').hidden=!t; if(t){ $('busyText').textContent=t; } }
-  function hint(){ $('hint').textContent=erasing?'Rub over anything that isn’t your pet.':isSample?'That’s our example dog (AI-made). Now try yours.':'Drag your pet to move them.'; }
-  async function setPet(src,sample){
-    var mine=++job; $('msg').textContent=''; busy('Cutting out your pet…');
+  function hint(){ $('hint').textContent=boxing?'Drag a box around your pet.':erasing?'Rub over anything that isn’t your pet.':isSample?'That’s our example dog (AI-made). Now try yours.':'Drag your pet to move them.'; }
+  var source=null, boxing=false, drag=null;
+  async function setPet(src,part){
+    var mine=++job; $('msg').textContent=''; setBoxing(false); if(!part){ source=src; } busy('Cutting out your pet…'); cutting=true; tick();
     try{
-      var slow=setTimeout(function(){ if(mine===job){ $('busyText').textContent='Still working. The first time takes a little longer…'; } },6000), p;
-      try{ p=await cut(src); } finally { clearTimeout(slow); }
+      var p=await cut(part||src);
       if(mine!==job){ return; }
-      if(!p){ $('msg').textContent='We couldn’t find a pet in that photo. Try one with the whole pet in view.'; track('try_no_pet'); return; }
-      pet=p; isSample=!!sample; erased=[]; setErase(false); outline(); match(); place(); draw(); cv.classList.add('live'); if(!sample){ track('try_pet_photo'); }
-    }catch(e){ if(mine===job){ $('msg').textContent='The cutout didn’t work in this browser. Try another one, or send us the photos and we’ll make it for you.'; if(!sample){ track('try_error'); } } }
-    finally{ if(mine===job){ busy(''); hint(); } }
+      if(!p){ $('msg').textContent='We couldn’t find a pet there. Try a photo with the whole pet in view, or draw a box around them.'; $('choose').hidden=false; track('try_no_pet'); return; }
+      pet=p; isSample=false; erased=[]; setErase(false); outline(); match(); place(); draw(); cv.classList.add('live'); $('choose').hidden=false; track(part?'try_box':'try_pet_photo');
+    }catch(e){ if(mine===job){
+      var net=e&&e.message==='download'; if(!net){ worker&&worker.terminate(); worker=null; isReady=false; }
+      $('msg').textContent=net?'The connection dropped while we were getting ready. Check it, then pick your photo again.':'The cutout didn’t work in this browser. Try another one, or email us the photos and we’ll make it for you.'; track('try_error',{kind:net?'download':'engine'}); } }
+    finally{ if(mine===job){ cutting=false; busy(''); hint(); } }
   }
-  $('pick').addEventListener('click',function(){ warm(); $('petFile').click(); });
-  $('petFile').addEventListener('change',async function(){ var f=this.files[0]; this.value=''; if(!f){ return; } busy('Opening your photo…'); try{ var c=await fileToCanvas(f,1400); }catch(e){ busy(''); $('msg').textContent='We couldn’t open that file. Please pick a JPG or PNG photo.'; return; } await setPet(c,false); });
-  function choose(s){ scene=s; document.querySelectorAll('[data-scene]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.scene===s)); }); $('nameBox').hidden=$('lines').hidden=s==='own'; $('realHead').textContent=s==='own'?'Want it to look like they were really there?':'Now see them in a real photo of yours'; match(); if(pet){ place(); } draw(); }
+  /* Draw a box around the pet, for photos with people, two pets or a busy room. */
+  function setBoxing(on){ boxing=on&&!!source; drag=null; $('choose').textContent=boxing?'Cancel':'Wrong part? Draw a box around your pet'; cv.classList.toggle('erasing',boxing||erasing); if(boxing){ setErase(false); drawSource(); } else { draw(); } hint(); }
+  function drawSource(){
+    var w=source.width,h=source.height; cv.width=w; cv.height=h; g.drawImage(source,0,0); g.fillStyle='rgba(0,0,0,.42)'; g.fillRect(0,0,w,h);
+    if(drag){ var x=Math.min(drag.a.x,drag.b.x),y=Math.min(drag.a.y,drag.b.y),bw=Math.abs(drag.a.x-drag.b.x),bh=Math.abs(drag.a.y-drag.b.y); if(bw>2&&bh>2){ g.drawImage(source,x,y,bw,bh,x,y,bw,bh); g.strokeStyle='#fff'; g.lineWidth=Math.max(3,w*.006); g.strokeRect(x,y,bw,bh); } }
+  }
+  function useBox(){
+    var d=drag; drag=null; if(!d){ return; } var w=source.width,h=source.height, x=Math.max(0,Math.min(d.a.x,d.b.x)),y=Math.max(0,Math.min(d.a.y,d.b.y)), x2=Math.min(w,Math.max(d.a.x,d.b.x)),y2=Math.min(h,Math.max(d.a.y,d.b.y));
+    if(x2-x<w*.06||y2-y<h*.06){ drawSource(); return; }
+    var c=canvas(x2-x,y2-y); c.getContext('2d').drawImage(source,-x,-y); setPet(source,c);
+  }
+  $('choose').addEventListener('click',function(){ setBoxing(!boxing); if(boxing){ cv.scrollIntoView({block:'center',behavior:'smooth'}); } });
+  $('pick').addEventListener('click',warm);
+  $('pick').addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); warm(); $('petFile').click(); } });
+  async function open(f,max){
+    try{ return await fileToCanvas(f,max); }catch(e){}
+    var head=''; try{ head=String.fromCharCode.apply(null,new Uint8Array(await f.slice(4,12).arrayBuffer())); }catch(e){}
+    $('msg').textContent=/^ftyp(hei|hev|mif|msf)/.test(head)||/\.hei[cf]$/i.test(f.name)?'That photo is in the HEIC format, which this browser can’t open. A screenshot of it works, or open this page on the iPhone that took it.':'We couldn’t open that file. Please pick a JPG or PNG photo.';
+    track('try_bad_file'); return null;
+  }
+  async function petPicked(){ var f=$('petFile').files[0]; if(!f){ return; } $('msg').textContent=''; warm(); busy('Opening your photo…'); var c=await open(f,1400); $('petFile').value=''; if(!c){ busy(''); return; } await setPet(c); }
+  $('petFile').addEventListener('change',petPicked);
+  function choose(s){ scene=s; if(boxing){ boxing=false; setBoxing(false); } document.querySelectorAll('[data-scene]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.scene===s)); }); $('nameBox').hidden=$('lines').hidden=s==='own'; $('realHead').textContent=s==='own'?'Want it to look like they were really there?':'Now see them in a real photo of yours'; match(); if(pet){ place(); } draw(); }
   document.querySelectorAll('[data-scene]').forEach(function(b){ b.addEventListener('click',function(){ if(b.dataset.scene==='own'){ $('sceneFile').click(); return; } track('try_scene',{scene:b.dataset.scene}); choose(b.dataset.scene); }); });
-  $('sceneFile').addEventListener('change',async function(){ var f=this.files[0]; this.value=''; if(!f){ return; } $('msg').textContent=''; try{ own=await fileToCanvas(f,1600); }catch(e){ $('msg').textContent='We couldn’t open that file. Please pick a JPG or PNG photo.'; return; } track('try_scene',{scene:'own'}); choose('own'); });
+  $('sceneFile').addEventListener('change',async function(){ var f=this.files[0]; this.value=''; if(!f){ return; } $('msg').textContent=''; var c=await open(f,1600); if(!c){ return; } own=c; track('try_scene',{scene:'own'}); choose('own'); });
   $('name').addEventListener('input',draw);
   $('size').addEventListener('input',function(){ size=this.value/100; draw(); });
   $('flip').addEventListener('click',function(){ flip=!flip; draw(); });
   $('lines').addEventListener('click',function(){ pick++; draw(); });
-  function setErase(on){ erasing=on; $('erase').setAttribute('aria-pressed',String(on)); $('erase').textContent=on?'Done erasing':'Erase leftovers'; $('undo').hidden=!erased.length; cv.classList.toggle('erasing',on); hint(); }
-  $('erase').addEventListener('click',function(){ if(pet){ setErase(!erasing); } });
+  function setErase(on){ erasing=on; $('erase').setAttribute('aria-pressed',String(on)); $('erase').textContent=on?'Done erasing':'Erase leftovers'; $('undo').hidden=!erased.length; cv.classList.toggle('erasing',on||boxing); hint(); }
+  $('erase').addEventListener('click',function(){ if(pet){ if(boxing){ setBoxing(false); } setErase(!erasing); } });
   $('undo').addEventListener('click',function(){ var c=erased.pop(); if(c){ pet.c=c; outline(); match(); draw(); } $('undo').hidden=!erased.length; });
 
   var pts={}, start=null, last=null;
   function at(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*cv.width, y:(e.clientY-r.top)/r.height*cv.height}; }
   function rub(p,q){ var b=box(), k=pet.c.width/b.w, c=pet.c.getContext('2d'); function m(o){ var x=(o.x-b.x)*k; return [flip?pet.c.width-x:x,(o.y-b.y)*k]; } var a=m(p), z=m(q); c.save(); c.globalCompositeOperation='destination-out'; c.lineCap='round'; c.lineWidth=cv.width*.05*k; c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(z[0]+.01,z[1]); c.stroke(); c.restore(); if(pet.show&&pet.show!==pet.c){ var o=pet.show.getContext('2d'); o.save(); o.globalCompositeOperation='destination-in'; o.drawImage(pet.c,0,0); o.restore(); } }
-  cv.addEventListener('pointerdown',function(e){ if(!pet){ return; } cv.setPointerCapture(e.pointerId); pts[e.pointerId]=last=at(e);
+  cv.addEventListener('pointerdown',function(e){ if(boxing){ cv.setPointerCapture(e.pointerId); var o=at(e); drag={a:o,b:o}; return; } if(!pet){ return; } cv.setPointerCapture(e.pointerId); pts[e.pointerId]=last=at(e);
     if(erasing){ var c=canvas(pet.c.width,pet.c.height); c.getContext('2d').drawImage(pet.c,0,0); erased.push(c); if(erased.length>4){ erased.shift(); } rub(last,last); draw(); return; }
     var ids=Object.keys(pts); start={p:at(e),x:pos.x,y:pos.y,size:size,d:ids.length===2?Math.hypot(pts[ids[0]].x-pts[ids[1]].x,pts[ids[0]].y-pts[ids[1]].y):0}; });
-  cv.addEventListener('pointermove',function(e){ if(!pts[e.pointerId]||!pet){ return; } var p=at(e); pts[e.pointerId]=p;
+  cv.addEventListener('pointermove',function(e){ if(boxing){ if(drag){ drag.b=at(e); drawSource(); } return; } if(!pts[e.pointerId]||!pet){ return; } var p=at(e); pts[e.pointerId]=p;
     if(erasing){ rub(last,p); last=p; draw(); return; } if(!start){ return; }
     var ids=Object.keys(pts);
     if(ids.length>1){ var d=Math.hypot(pts[ids[0]].x-pts[ids[1]].x,pts[ids[0]].y-pts[ids[1]].y); if(start.d){ size=Math.min(1.8,Math.max(.2,start.size*d/start.d)); $('size').value=size*100; } }
     else { pos.x=Math.min(1.1,Math.max(-.1,start.x+(p.x-start.p.x)/cv.width)); pos.y=Math.min(1.35,Math.max(.1,start.y+(p.y-start.p.y)/cv.height)); }
     draw(); });
-  function up(e){ if(!pts[e.pointerId]){ return; } delete pts[e.pointerId]; start=null; if(erasing&&pet){ outline(); draw(); $('undo').hidden=!erased.length; } }
+  function up(e){ if(boxing){ useBox(); return; } if(!pts[e.pointerId]){ return; } delete pts[e.pointerId]; start=null; if(erasing&&pet){ outline(); draw(); $('undo').hidden=!erased.length; } }
   cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
 
   function blob(){ return new Promise(function(ok){ cv.toBlob(ok,'image/jpeg',.92); }); }
@@ -204,6 +231,7 @@
 
   /* ---------- start with the example ---------- */
   draw();
+  if($('petFile').files.length){ petPicked(); }
   if(document.fonts&&document.fonts.load){ Promise.all(['900','800','700','600','500'].map(function(w){ return document.fonts.load(w+' 40px "Inter Tight"'); })).then(draw,function(){}); }
   loadImage('sample-cut.webp').then(function(i){ if(pet||job){ return; } var c=toCanvas(i,1200); pet={c:c,grounded:true}; outline(); match(); place(); draw(); cv.classList.add('live'); hint(); },function(){});
 })();
