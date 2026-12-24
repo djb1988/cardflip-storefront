@@ -9,7 +9,7 @@
   var worker=null, waiting={}, n=0, loaded=0, isReady=false;
   function engine(){
     if(worker){ return worker; }
-    worker=new Worker('engine/worker.js');
+    worker=new Worker('engine/worker.js?v=4');
     worker.onmessage=function(e){
       if(e.data.progress!=null){ loaded=e.data.progress; tick(); return; } if(e.data.ready){ isReady=true; tick(); return; }
       var w=waiting[e.data.id]; if(!w){ return; } delete waiting[e.data.id]; if(e.data.error){ w[1](new Error(e.data.error)); } else { w[0](e.data); } };
@@ -126,6 +126,7 @@
   /* ---------- drawing ---------- */
   function place(){
     var a=scene==='own'?[.5,pet&&!pet.grounded?1:.96,.5]:CARDS[scene].at; pos={x:a[0],y:(scene!=='own'&&pet&&!pet.grounded&&a[1]>.9)?1:a[1]}; size=1; $('size').value=100; flip=false;
+    if(scene!=='own'&&pet){ if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } var b=box(), over=b.x+b.w-(W-22); if(over>0){ pos.x-=over/W; } }
   }
   function box(){
     var base=(scene==='own'?.42:CARDS[scene].at[2]), h=cv.height*base, w=h*pet.c.width/pet.c.height, max=cv.width*(scene==='own'?.7:scene==='resolutions'?.66:scene==='wanted'||scene==='employee'?.62:.94); if(w>max){ h*=max/w; w=max; }
