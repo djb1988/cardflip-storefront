@@ -1,0 +1,206 @@
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+  function track(n,p){ if(window.gtag){ gtag('event',n,p||{}); } }
+  var cv=$('cv'), g=cv.getContext('2d'), FONT='"Inter Tight",Inter,Arial,sans-serif';
+  var pet=null, isSample=true, scene='resolutions', own=null, flip=false, size=1, pos=null, erasing=false, erased=[], pick=0, job=0;
+
+  /* ---------- the cutout, in a worker on this device ---------- */
+  var worker=null, waiting={}, n=0;
+  function engine(){
+    if(worker){ return worker; }
+    worker=new Worker('engine/worker.js');
+    worker.onmessage=function(e){ var w=waiting[e.data.id]; if(!w){ return; } delete waiting[e.data.id]; if(e.data.error){ w[1](new Error(e.data.error)); } else { w[0](e.data); } };
+    worker.onerror=function(){ var all=waiting; waiting={}; worker=null; Object.keys(all).forEach(function(k){ all[k][1](new Error('worker')); }); };
+    return worker;
+  }
+  function warm(){ try{ engine().postMessage({}); }catch(e){} }
+  function canvas(w,h){ var c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h)); return c; }
+  function loadImage(src){ return new Promise(function(ok,no){ var i=new Image(); i.onload=function(){ ok(i); }; i.onerror=no; i.src=src; }); }
+  async function fileToCanvas(file,max){
+    var url=URL.createObjectURL(file);
+    try{ return toCanvas(await loadImage(url),max); } finally { URL.revokeObjectURL(url); }
+  }
+  function toCanvas(img,max){
+    var w=img.naturalWidth||img.width, h=img.naturalHeight||img.height, k=Math.min(1,max/Math.max(w,h)), c=canvas(w*k,h*k), x=c.getContext('2d');
+    x.imageSmoothingQuality='high'; x.drawImage(img,0,0,c.width,c.height); return c;
+  }
+  /* Keep the biggest shape (and anything nearly as big), drop haze and specks. */
+  function clean(m){
+    var S=320, N=S*S, lab=new Int32Array(N), sizes=[0], q=new Int32Array(N), i, id=0;
+    for(i=0;i<N;i++){
+      if(m[i]<.5||lab[i]){ continue; }
+      id++; var a=0,b=0; q[b++]=i; lab[i]=id;
+      while(a<b){ var p=q[a++], px=p%S; [px?p-1:-1, px<S-1?p+1:-1, p-S, p+S].forEach(function(t){ if(t>=0&&t<N&&!lab[t]&&m[t]>=.5){ lab[t]=id; q[b++]=t; } }); }
+      sizes.push(b);
+    }
+    var big=Math.max.apply(null,sizes); if(big<N*.01){ return null; }
+    var keep=new Uint8Array(N), R=4;
+    for(i=0;i<N;i++){ if(lab[i]&&sizes[lab[i]]>=big*.3){ var y=i/S|0, x=i%S; for(var dy=-R;dy<=R;dy++){ for(var dx=-R;dx<=R;dx++){ var yy=y+dy, xx=x+dx; if(yy>=0&&yy<S&&xx>=0&&xx<S){ keep[yy*S+xx]=1; } } } } }
+    for(i=0;i<N;i++){ var v=keep[i]?(m[i]-.2)/.6:0; v=v<0?0:v>1?1:v; m[i]=v*v*(3-2*v); }
+    return m;
+  }
+  async function cut(src){
+    var s=canvas(320,320), sx=s.getContext('2d',{willReadFrequently:true}); sx.imageSmoothingQuality='high'; sx.fillStyle='#fff'; sx.fillRect(0,0,320,320); sx.drawImage(src,0,0,320,320);
+    var px=sx.getImageData(0,0,320,320).data, id=++n;
+    var r=await new Promise(function(ok,no){ waiting[id]=[ok,no]; engine().postMessage({id:id,px:px}); });
+    var m=clean(r.mask); if(!m){ return null; }
+    var mc=canvas(320,320), mx=mc.getContext('2d'), d=mx.createImageData(320,320), i, x0=320,y0=320,x1=0,y1=0;
+    for(i=0;i<m.length;i++){ d.data[i*4+3]=m[i]*255; if(m[i]>.15){ var x=i%320,y=i/320|0; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } }
+    mx.putImageData(d,0,0);
+    var full=canvas(src.width,src.height), f=full.getContext('2d'); f.imageSmoothingQuality='high';
+    f.drawImage(mc,0,0,full.width,full.height); f.globalCompositeOperation='source-in'; f.drawImage(src,0,0);
+    var kx=src.width/320, ky=src.height/320, out=canvas((x1-x0+1)*kx,(y1-y0+1)*ky);
+    out.getContext('2d').drawImage(full,-x0*kx,-y0*ky);
+    return {c:out, grounded:y1<317, sideCut:x0<2||x1>317};
+  }
+
+  /* ---------- finishing touches ---------- */
+  function mean(c,x,y,w,h){
+    var t=canvas(24,24), q=t.getContext('2d',{willReadFrequently:true}); q.drawImage(c,x,y,w,h,0,0,24,24);
+    var d=q.getImageData(0,0,24,24).data, r=[0,0,0], a=0; for(var i=0;i<d.length;i+=4){ var k=d[i+3]/255; a+=k; r[0]+=d[i]*k; r[1]+=d[i+1]*k; r[2]+=d[i+2]*k; }
+    return a?r.map(function(v){ return v/a; }):[128,128,128];
+  }
+  /* Nudge the pet's brightness and color toward the photo's, so it sits in better. */
+  function match(){
+    if(!pet){ return; }
+    if(scene!=='own'||!own){ pet.show=pet.c; return; }
+    var a=mean(pet.c,0,0,pet.c.width,pet.c.height), b=mean(own,0,0,own.width,own.height), k=[0,1,2].map(function(i){ var v=1+.32*(b[i]/Math.max(20,a[i])-1); return Math.min(1.25,Math.max(.72,v)); });
+    var c=canvas(pet.c.width,pet.c.height), x=c.getContext('2d'); x.drawImage(pet.c,0,0);
+    var d=x.getImageData(0,0,c.width,c.height), p=d.data; for(var i=0;i<p.length;i+=4){ p[i]*=k[0]; p[i+1]*=k[1]; p[i+2]*=k[2]; } x.putImageData(d,0,0); pet.show=c;
+  }
+  function outline(){
+    if(!pet){ return; }
+    var c=pet.c, w=canvas(c.width,c.height), x=w.getContext('2d'); x.drawImage(c,0,0); x.globalCompositeOperation='source-in'; x.fillStyle='#fff'; x.fillRect(0,0,w.width,w.height); pet.white=w;
+  }
+
+  /* ---------- the four cards ---------- */
+  var LINES={
+    resolutions:[['Nap in more places','Act like I was never fed','Answer to my name. Sometimes.'],['Forgive the vacuum','Supervise every meal','Take up more of the bed'],['Bark at fewer leaves. Maybe.','Never miss a snack','Be told I’m good, daily'],['Stare until it works','Sit on the clean laundry','Greet everyone like a celebrity']],
+    employee:[['For outstanding work in','watching the front door'],['For never once missing','a dropped piece of cheese'],['For leading every meeting','from somebody’s lap'],['For excellence in','napping under pressure']],
+    cover:[['The snack issue','“I’ve eaten twice. They don’t know.”','10 spots to nap before noon'],['The couch issue','Whose side is it? Mine.','How to look innocent in one second'],['The big walk issue','That squirrel: the full story','Sticks we loved this year']],
+    wanted:[['For stealing one (1) sock','and showing no regret'],['For eating the sandwich','while looking right at us'],['For taking the whole bed','night after night'],['For stealing hearts','in broad daylight']]
+  };
+  function line(k){ return LINES[k][pick%LINES[k].length]; }
+  function petName(){ return ($('name').value.trim()||$('name').placeholder); }
+  function fit(t,max,weight,px,fam){ do{ g.font=weight+' '+px+'px '+(fam||FONT); if(g.measureText(t).width<=max){ break; } px-=2; }while(px>16); return px; }
+  function text(t,x,y,max,weight,px,color,align,fam){ px=fit(t,max,weight,px,fam); g.fillStyle=color; g.textAlign=align||'center'; g.textBaseline='alphabetic'; g.fillText(t,x,y); return px; }
+  function wrap(t,max,weight,px){ g.font=weight+' '+px+'px '+FONT; var out=[],cur=''; t.split(' ').forEach(function(w){ var u=cur?cur+' '+w:w; if(g.measureText(u).width>max&&cur){ out.push(cur); cur=w; } else { cur=u; } }); out.push(cur); return out; }
+  var W=1080,H=1350, SERIF='Georgia,"Times New Roman",serif';
+  var CARDS={
+    resolutions:{at:[.70,.965,.60], back:function(){
+      g.fillStyle='#17325c'; g.fillRect(0,0,W,H);
+      var c=['#ffcf4a','#ff7d5c','#7fd1c1','#ffffff'], r=7; for(var i=0;i<90;i++){ r=(r*9301+49297)%233280; var x=r/233280*W; r=(r*9301+49297)%233280; var y=r/233280*H; g.fillStyle=c[i%4]; g.globalAlpha=.75; g.save(); g.translate(x,y); g.rotate(i); g.fillRect(-9,-4,18,8); g.restore(); } g.globalAlpha=1;
+      g.fillStyle='#fffaf0'; g.beginPath(); g.roundRect(60,60,W-120,560,28); g.fill();
+      text(petName()+'’s 2027 resolutions',W/2,158,W-200,800,68,'#17325c');
+      var y=250; line('resolutions').forEach(function(t,i){ g.fillStyle='#d9481f'; g.beginPath(); g.arc(142,y-14,30,0,7); g.fill(); text(String(i+1),142,y,50,800,38,'#fff'); wrap(t,W-340,600,46).forEach(function(s){ text(s,200,y+2,W-300,600,46,'#202124','left'); y+=56; }); y+=52; });
+    }},
+    employee:{at:[.5,.775,.50], back:function(){
+      g.fillStyle='#efe6d6'; g.fillRect(0,0,W,H); g.strokeStyle='#a9803a'; g.lineWidth=22; g.strokeRect(38,38,W-76,H-76); g.lineWidth=4; g.strokeRect(68,68,W-136,H-136);
+      text('EMPLOYEE',W/2,205,W-240,900,128,'#1d3b36'); text('OF THE MONTH',W/2,285,W-240,700,62,'#a9803a');
+      g.fillStyle='#8fb8b0'; g.fillRect(190,330,W-380,H*.775-330); g.strokeStyle='#fff'; g.lineWidth=14; g.strokeRect(190,330,W-380,H*.775-330);
+    }, front:function(){
+      g.fillStyle='#1d3b36'; g.beginPath(); g.roundRect(230,H*.775-12,W-460,112,14); g.fill(); text(petName(),W/2,H*.775+68,W-520,800,74,'#fff');
+      var l=line('employee'); text(l[0],W/2,1204,W-240,500,42,'#1d3b36'); text(l[1],W/2,1256,W-240,700,44,'#1d3b36');
+    }},
+    cover:{at:[.5,.80,.62], back:function(){
+      var b=g.createLinearGradient(0,0,0,H*.8); b.addColorStop(0,'#ff8a5c'); b.addColorStop(1,'#f4c95d'); g.fillStyle=b; g.fillRect(0,0,W,H);
+      var nm=petName().toUpperCase(), px=fit(nm,W-110,900,300); g.fillStyle='#fff'; g.textAlign='center'; g.fillText(nm,W/2,90+px*.74);
+    }, front:function(){
+      g.fillStyle='#202124'; g.fillRect(0,H*.8,W,H*.2); var l=line('cover'); text(l[0],64,H*.8+92,W-128,800,76,'#ffcf4a','left'); text(l[1],64,H*.8+150,W-128,600,40,'#fff','left'); text(l[2],64,H*.8+204,W-128,600,40,'#fff','left');
+    }},
+    wanted:{at:[.5,.735,.45], back:function(){
+      var b=g.createRadialGradient(W/2,H/2,200,W/2,H/2,900); b.addColorStop(0,'#ecd9ae'); b.addColorStop(1,'#c39f62'); g.fillStyle=b; g.fillRect(0,0,W,H);
+      g.strokeStyle='#4a3216'; g.lineWidth=8; g.strokeRect(46,46,W-92,H-92);
+      text('WANTED',W/2,240,W-200,700,200,'#3b2710','center',SERIF); g.fillStyle='#d8bf8a'; g.fillRect(170,300,W-340,H*.735-300); g.lineWidth=5; g.strokeRect(170,300,W-340,H*.735-300);
+    }, front:function(){
+      text(petName(),W/2,1092,W-220,700,96,'#3b2710','center',SERIF); var l=line('wanted'); text(l[0],W/2,1156,W-200,400,46,'#3b2710','center',SERIF); text(l[1],W/2,1208,W-200,400,46,'#3b2710','center',SERIF); text('Reward: treats',W/2,1272,W-300,700,44,'#8a2b13','center',SERIF);
+    }}
+  };
+
+  /* ---------- drawing ---------- */
+  function place(){
+    var a=scene==='own'?[.5,pet&&!pet.grounded?1:.96,.5]:CARDS[scene].at; pos={x:a[0],y:(scene!=='own'&&pet&&!pet.grounded&&a[1]>.9)?1:a[1]}; size=1; $('size').value=100; flip=false;
+  }
+  function box(){
+    var base=(scene==='own'?.42:CARDS[scene].at[2]), h=cv.height*base, w=h*pet.c.width/pet.c.height, max=cv.width*(scene==='own'?.7:scene==='resolutions'?.66:scene==='wanted'||scene==='employee'?.62:.94); if(w>max){ h*=max/w; w=max; }
+    w*=size; h*=size; return {x:pos.x*cv.width-w/2, y:pos.y*cv.height-h, w:w, h:h};
+  }
+  function drawPet(im,b,dx,dy){ g.save(); g.translate(b.x+b.w/2+(dx||0),b.y+(dy||0)); if(flip){ g.scale(-1,1); } g.drawImage(im,-b.w/2,0,b.w,b.h); g.restore(); }
+  function draw(){
+    var isOwn=scene==='own'&&own;
+    var w=isOwn?own.width:W, h=isOwn?own.height:H; if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; }
+    g.imageSmoothingQuality='high'; g.globalAlpha=1;
+    var card=isOwn?null:CARDS[scene];
+    if(isOwn){ g.drawImage(own,0,0); } else { card.back(); }
+    if(pet){
+      var b=box();
+      if(isOwn){
+        if(pet.grounded){ g.save(); g.translate(b.x+b.w/2,b.y+b.h*.985); g.scale(1,.13); var s=g.createRadialGradient(0,0,0,0,0,b.w*.52); s.addColorStop(0,'rgba(0,0,0,.5)'); s.addColorStop(.6,'rgba(0,0,0,.28)'); s.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=s; g.fillRect(-b.w,-b.w,b.w*2,b.w*2); g.restore(); }
+        drawPet(pet.show||pet.c,b);
+      } else {
+        g.save();
+        if(scene==='employee'){ g.beginPath(); g.rect(197,0,W-394,H*.775); g.clip(); } if(scene==='wanted'){ g.beginPath(); g.rect(172,0,W-344,H*.735); g.clip(); }
+        for(var i=0;i<24;i++){ drawPet(pet.white,b,Math.cos(i*Math.PI/12)*9,Math.sin(i*Math.PI/12)*9); }
+        drawPet(pet.c,b); g.restore();
+      }
+    }
+    if(card&&card.front){ card.front(); }
+    var px=Math.max(15,Math.round(Math.min(cv.width,cv.height)*.024)), t='AI cutout · made free at getcardflip.com'; g.font='600 '+px+'px '+FONT; var tw=g.measureText(t).width;
+    g.fillStyle='rgba(20,20,20,.62)'; g.beginPath(); g.roundRect(cv.width-tw-px*2.2,cv.height-px*2.5,tw+px*1.5,px*1.8,px*.9); g.fill(); g.fillStyle='#fff'; g.textAlign='left'; g.textBaseline='middle'; g.fillText(t,cv.width-tw-px*1.45,cv.height-px*1.57); g.textBaseline='alphabetic';
+  }
+
+  /* ---------- controls ---------- */
+  function busy(t){ $('busy').hidden=!t; if(t){ $('busyText').textContent=t; } }
+  function hint(){ $('hint').textContent=erasing?'Rub over anything that isn’t your pet.':isSample?'That’s our example dog (AI-made). Now try yours.':'Drag your pet to move them.'; }
+  async function setPet(src,sample){
+    var mine=++job; $('msg').textContent=''; busy('Cutting out your pet…');
+    try{
+      var slow=setTimeout(function(){ if(mine===job){ $('busyText').textContent='Still working. The first time takes a little longer…'; } },6000), p;
+      try{ p=await cut(src); } finally { clearTimeout(slow); }
+      if(mine!==job){ return; }
+      if(!p){ $('msg').textContent='We couldn’t find a pet in that photo. Try one with the whole pet in view.'; track('try_no_pet'); return; }
+      pet=p; isSample=!!sample; erased=[]; setErase(false); outline(); match(); place(); draw(); cv.classList.add('live'); if(!sample){ track('try_pet_photo'); }
+    }catch(e){ if(mine===job){ $('msg').textContent='The cutout didn’t work in this browser. Try another one, or send us the photos and we’ll make it for you.'; if(!sample){ track('try_error'); } } }
+    finally{ if(mine===job){ busy(''); hint(); } }
+  }
+  $('pick').addEventListener('click',function(){ warm(); $('petFile').click(); });
+  $('petFile').addEventListener('change',async function(){ var f=this.files[0]; this.value=''; if(!f){ return; } busy('Opening your photo…'); try{ var c=await fileToCanvas(f,1400); }catch(e){ busy(''); $('msg').textContent='We couldn’t open that file. Please pick a JPG or PNG photo.'; return; } await setPet(c,false); });
+  function choose(s){ scene=s; document.querySelectorAll('[data-scene]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.scene===s)); }); $('nameBox').hidden=$('lines').hidden=s==='own'; $('realHead').textContent=s==='own'?'Want it to look like they were really there?':'Now see them in a real photo of yours'; match(); if(pet){ place(); } draw(); }
+  document.querySelectorAll('[data-scene]').forEach(function(b){ b.addEventListener('click',function(){ if(b.dataset.scene==='own'){ $('sceneFile').click(); return; } track('try_scene',{scene:b.dataset.scene}); choose(b.dataset.scene); }); });
+  $('sceneFile').addEventListener('change',async function(){ var f=this.files[0]; this.value=''; if(!f){ return; } $('msg').textContent=''; try{ own=await fileToCanvas(f,1600); }catch(e){ $('msg').textContent='We couldn’t open that file. Please pick a JPG or PNG photo.'; return; } track('try_scene',{scene:'own'}); choose('own'); });
+  $('name').addEventListener('input',draw);
+  $('size').addEventListener('input',function(){ size=this.value/100; draw(); });
+  $('flip').addEventListener('click',function(){ flip=!flip; draw(); });
+  $('lines').addEventListener('click',function(){ pick++; draw(); });
+  function setErase(on){ erasing=on; $('erase').setAttribute('aria-pressed',String(on)); $('erase').textContent=on?'Done erasing':'Erase leftovers'; $('undo').hidden=!erased.length; cv.classList.toggle('erasing',on); hint(); }
+  $('erase').addEventListener('click',function(){ if(pet){ setErase(!erasing); } });
+  $('undo').addEventListener('click',function(){ var c=erased.pop(); if(c){ pet.c=c; outline(); match(); draw(); } $('undo').hidden=!erased.length; });
+
+  var pts={}, start=null, last=null;
+  function at(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*cv.width, y:(e.clientY-r.top)/r.height*cv.height}; }
+  function rub(p,q){ var b=box(), k=pet.c.width/b.w, c=pet.c.getContext('2d'); function m(o){ var x=(o.x-b.x)*k; return [flip?pet.c.width-x:x,(o.y-b.y)*k]; } var a=m(p), z=m(q); c.save(); c.globalCompositeOperation='destination-out'; c.lineCap='round'; c.lineWidth=cv.width*.05*k; c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(z[0]+.01,z[1]); c.stroke(); c.restore(); if(pet.show&&pet.show!==pet.c){ var o=pet.show.getContext('2d'); o.save(); o.globalCompositeOperation='destination-in'; o.drawImage(pet.c,0,0); o.restore(); } }
+  cv.addEventListener('pointerdown',function(e){ if(!pet){ return; } cv.setPointerCapture(e.pointerId); pts[e.pointerId]=last=at(e);
+    if(erasing){ var c=canvas(pet.c.width,pet.c.height); c.getContext('2d').drawImage(pet.c,0,0); erased.push(c); if(erased.length>4){ erased.shift(); } rub(last,last); draw(); return; }
+    var ids=Object.keys(pts); start={p:at(e),x:pos.x,y:pos.y,size:size,d:ids.length===2?Math.hypot(pts[ids[0]].x-pts[ids[1]].x,pts[ids[0]].y-pts[ids[1]].y):0}; });
+  cv.addEventListener('pointermove',function(e){ if(!pts[e.pointerId]||!pet){ return; } var p=at(e); pts[e.pointerId]=p;
+    if(erasing){ rub(last,p); last=p; draw(); return; } if(!start){ return; }
+    var ids=Object.keys(pts);
+    if(ids.length>1){ var d=Math.hypot(pts[ids[0]].x-pts[ids[1]].x,pts[ids[0]].y-pts[ids[1]].y); if(start.d){ size=Math.min(1.8,Math.max(.2,start.size*d/start.d)); $('size').value=size*100; } }
+    else { pos.x=Math.min(1.1,Math.max(-.1,start.x+(p.x-start.p.x)/cv.width)); pos.y=Math.min(1.35,Math.max(.1,start.y+(p.y-start.p.y)/cv.height)); }
+    draw(); });
+  function up(e){ if(!pts[e.pointerId]){ return; } delete pts[e.pointerId]; start=null; if(erasing&&pet){ outline(); draw(); $('undo').hidden=!erased.length; } }
+  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+
+  function blob(){ return new Promise(function(ok){ cv.toBlob(ok,'image/jpeg',.92); }); }
+  function fileName(){ return (petName().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'my-pet')+'-cardflip.jpg'; }
+  $('save').addEventListener('click',async function(){ var u=URL.createObjectURL(await blob()), a=document.createElement('a'); a.href=u; a.download=fileName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); track('try_save',{scene:scene,sample:isSample}); });
+  try{ if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.jpg',{type:'image/jpeg'})]})){ $('share').hidden=false; } }catch(e){}
+  $('share').addEventListener('click',async function(){ var f=new File([await blob()],fileName(),{type:'image/jpeg'}); try{ await navigator.share({files:[f],text:'Made free at getcardflip.com/try'}); track('try_share',{scene:scene,sample:isSample}); }catch(e){} });
+  $('toPreview').addEventListener('click',function(){ track('try_to_preview',{scene:scene,sample:isSample}); });
+
+  /* ---------- start with the example ---------- */
+  draw();
+  if(document.fonts&&document.fonts.load){ Promise.all(['900','800','700','600','500'].map(function(w){ return document.fonts.load(w+' 40px "Inter Tight"'); })).then(draw,function(){}); }
+  loadImage('sample-cut.webp').then(function(i){ if(pet||job){ return; } var c=toCanvas(i,1200); pet={c:c,grounded:true}; outline(); match(); place(); draw(); cv.classList.add('live'); hint(); },function(){});
+})();

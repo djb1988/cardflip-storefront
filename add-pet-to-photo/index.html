@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Your Pet to a Photo, Free and Private | Cardflip</title>
+<meta name="description" content="Pick a photo of your dog or cat and drop them into any picture in seconds. Free, no sign-up, and your photo stays on your device.">
+<link rel="canonical" href="https://getcardflip.com/add-pet-to-photo/">
+<meta property="og:title" content="Put your pet in a photo, free. Try it with yours.">
+<meta property="og:description" content="Your pet cut out in seconds, dropped into any picture. No sign-up. Your photo stays on your device.">
+<meta property="og:image" content="https://getcardflip.com/add-pet-to-photo/share.jpg">
+<meta property="og:url" content="https://getcardflip.com/add-pet-to-photo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Google Analytics (property "Cardflip") -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EFNJ6Y3NQW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EFNJ6Y3NQW');</script>
+<style>
+  :root{--bg:#fff;--bg2:#faf7f4;--line:#e8e3de;--ink:#202124;--muted:#5a5f66;--accent:#d9481f;--accent-dark:#b93a16;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  [hidden]{display:none!important;}
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:17px;-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;} a{color:var(--accent-dark);}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+  .wrap{max-width:1040px;margin:0 auto;padding-left:20px;padding-right:20px;}
+  h1,h2,h3{font-family:"Inter Tight","Inter",-apple-system,Arial,sans-serif;text-wrap:balance;letter-spacing:-.02em;}
+  h1{font-size:clamp(29px,5vw,46px);line-height:1.07;font-weight:800;margin-bottom:10px;}
+  h2{font-size:clamp(23px,3.4vw,31px);font-weight:800;line-height:1.15;margin-bottom:8px;}
+  header{border-bottom:1px solid var(--line);}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;}
+  .logo{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:800;letter-spacing:-.6px;text-decoration:none;color:var(--ink);}
+  .logo i{font-style:normal;color:var(--accent);}
+  nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;margin-left:18px;} nav a:hover{color:var(--ink);}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 26px;font-size:17px;border:1px solid transparent;cursor:pointer;text-align:center;font-family:inherit;line-height:1.3;}
+  .btn-primary{background:var(--accent);color:#fff;} .btn-primary:hover{background:var(--accent-dark);}
+  .btn-quiet{background:#fff;color:var(--ink);border-color:#cfc8c1;font-size:16px;padding:11px 20px;} .btn-quiet:hover{border-color:var(--ink);}
+  .btn[disabled]{opacity:.55;cursor:default;}
+  .muted{color:var(--muted);} .small{font-size:14.5px;}
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px;margin-top:48px;} footer p{margin-bottom:8px;}
+  .top{padding-top:24px;padding-bottom:18px;max-width:680px;}
+  .tool{display:grid;gap:22px;}
+  @media(min-width:860px){.tool{grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:36px;align-items:start;}}
+  .stage{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .stage canvas{display:block;width:100%;height:auto;touch-action:pan-y;}
+  .stage canvas.live{touch-action:none;cursor:grab;}
+  .stage canvas.erasing{cursor:crosshair;}
+  .cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;background:rgba(255,255,255,.86);}
+  .spin{width:36px;height:36px;border-radius:50%;border:4px solid #eadfd7;border-top-color:var(--accent);animation:s 1s linear infinite;} @keyframes s{to{transform:rotate(360deg);}}
+  @media(prefers-reduced-motion:reduce){.spin{animation-duration:4s;}}
+  .panel{display:grid;gap:18px;}
+  .scenes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  .scenes button{font:inherit;font-weight:600;font-size:15.5px;line-height:1.25;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid #cfc8c1;background:#fff;color:var(--ink);cursor:pointer;min-height:50px;}
+  .scenes button[aria-pressed=true]{border-color:var(--accent);background:#fdf1ec;}
+  .scenes .wide{grid-column:1/-1;}
+  label,.lab{font-weight:700;font-size:16px;display:block;margin-bottom:7px;}
+  input[type=text]{width:100%;font:inherit;padding:11px 14px;border:1px solid #b9b1aa;border-radius:12px;color:var(--ink);background:#fff;}
+  input[type=range]{width:100%;accent-color:var(--accent);height:28px;}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .tools .btn{font-size:15px;padding:9px 15px;} .tools .btn[aria-pressed=true]{border-color:var(--accent);background:#fdf1ec;}
+  #msg{color:#a50e0e;font-weight:600;font-size:15.5px;}
+  .real{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px;}
+  .real p{margin-bottom:14px;}
+  .ask{padding-top:40px;} .ask details{border-bottom:1px solid var(--line);padding:15px 0;max-width:720px;} summary{font-weight:700;cursor:pointer;} .ask details p{color:var(--muted);margin-top:8px;}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+</style>
+</head>
+<body>
+<header><div class="wrap header-in"><a class="logo" href="/">Cardflip<i>.</i></a><nav><a href="/#how">How it works</a><a href="/#prices">Prices</a></nav></div></header>
+<main class="wrap">
+  <div class="top">
+    <h1>Put your pet in a photo. Free, right here.</h1>
+    <p class="muted">Pick a photo of your pet and we cut them out in seconds. It all happens on your device, so your photo is never uploaded.</p>
+  </div>
+
+  <div class="tool">
+    <div>
+      <div class="stage">
+        <canvas id="cv" width="1080" height="1350" role="img" aria-label="Your picture"></canvas>
+        <div class="cover" id="busy" hidden><div class="spin" aria-hidden="true"></div><strong id="busyText" role="status">Cutting out your pet…</strong></div>
+      </div>
+      <p class="muted small" id="hint" style="margin-top:9px;">That’s our example dog. Now try yours.</p>
+    </div>
+
+    <div class="panel">
+      <div>
+        <button class="btn btn-primary" id="pick" type="button">Pick a photo of my pet</button>
+        <input class="vh" id="petFile" type="file" accept="image/jpeg,image/png,image/webp" tabindex="-1" aria-label="A photo of your pet">
+        <p class="muted small" style="margin-top:9px;">Works best with the whole pet in view and nothing in front of them.</p>
+        <p id="msg" role="alert"></p>
+      </div>
+
+      <div><span class="lab" id="sl">Where should they go?</span>
+        <div class="scenes" role="group" aria-labelledby="sl">
+          <button class="wide" type="button" data-scene="own" aria-pressed="false">A photo I took</button>
+          <button type="button" data-scene="resolutions" aria-pressed="true">2027 resolutions</button>
+          <button type="button" data-scene="employee" aria-pressed="false">Employee of the month</button>
+          <button type="button" data-scene="cover" aria-pressed="false">Magazine cover</button>
+          <button type="button" data-scene="wanted" aria-pressed="false">Wanted poster</button>
+        </div>
+        <input class="vh" id="sceneFile" type="file" accept="image/jpeg,image/png,image/webp" tabindex="-1" aria-label="The photo to put your pet in">
+      </div>
+
+      <div id="nameBox"><label for="name">Your pet’s name</label><input id="name" type="text" maxlength="18" autocomplete="off" placeholder="Biscuit"></div>
+
+      <div class="tools"><label for="size">Size</label><input id="size" type="range" min="20" max="180" value="100">
+        <div class="row" style="margin-top:8px;">
+          <button class="btn btn-quiet" id="flip" type="button">Flip</button>
+          <button class="btn btn-quiet" id="lines" type="button">New lines</button>
+          <button class="btn btn-quiet" id="erase" type="button" aria-pressed="false">Erase leftovers</button>
+          <button class="btn btn-quiet" id="undo" type="button" hidden>Undo erasing</button>
+        </div>
+      </div>
+
+      <div class="row"><button class="btn btn-primary" id="share" type="button" hidden>Share it</button><button class="btn btn-quiet" id="save" type="button">Save the picture</button></div>
+
+      <div class="real">
+        <h2 id="realHead">Want it to look like they were really there?</h2>
+        <p class="muted">This is the quick version. Send us the same photos and we make the real one with AI: the light, the shadows and the size all matched, and checked by a person. You see a free preview first. If you love it, it’s $2.99.</p>
+        <a class="btn btn-primary" id="toPreview" href="/?from=tool#preview">Get my free preview</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="ask">
+    <h2>Questions</h2>
+    <details><summary>Do you get my photo?</summary><p>No. The cutout runs inside your browser. Your photo isn’t uploaded or saved by us. We only get photos you choose to send us for a finished picture.</p></details>
+    <details><summary>What does it cost?</summary><p>Nothing, and there’s no sign-up. The finished picture we make for you is the part you can buy, for $2.99, and only after you’ve seen a free preview.</p></details>
+    <details><summary>It kept part of the chair. What now?</summary><p>Tap “Erase leftovers” and rub over the part you don’t want. A photo with the whole pet against a plain background works best.</p></details>
+    <details><summary>Which photos can I use?</summary><p>Ones you took or have permission to use. Please ask people before you share a picture they’re in.</p></details>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p><strong>Cardflip</strong> puts your pet in your photos. AI-made, checked by a person, delivered by email.</p>
+    <p>Questions: <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a></p>
+    <p><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a> · <a href="/add-pet-to-photo/engine/LICENSES.txt">Open-source parts</a></p>
+  </div>
+</footer>
+<script src="tool.js"></script>
+</body>
+</html>

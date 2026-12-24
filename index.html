@@ -97,7 +97,7 @@
 <main>
 <div class="wrap hero">
   <h1>Put your pet in any photo.</h1>
-  <p class="sub">Send a photo of your pet and any photo you took. See a free preview first.</p>
+  <p class="sub">Your pet and any photo you took, together in one picture. Try it free right now.</p>
   <!-- HERO. When picture 1 (the odd-eyed dog at the beach) passes: put the two real source photos in place of the
        two button.slot elements, and the finished picture in place of hero-family.webp. Keep the captions and the tag. -->
   <div class="mix">
@@ -109,8 +109,9 @@
     <div class="arrow" aria-hidden="true">↓</div>
     <figure class="out"><img src="hero-family.webp" width="760" height="586" fetchpriority="high" alt="Example of a family photo on a lawn with a golden retriever sitting front and center"><span class="tag">AI-made example</span><figcaption>Everyone in one picture</figcaption></figure>
   </div>
-  <a class="btn btn-primary" href="#preview" data-start="hero_button">Get my free preview</a>
-  <p class="fine">If you love it, the finished digital file is $2.99. No card needed for the preview.</p>
+  <a class="btn btn-primary" href="/add-pet-to-photo/" data-start="hero_try">Try it free with your pet</a>
+  <p class="fine">A quick cutout in seconds. Your photo stays on your device.</p>
+  <p class="fine">Want one that looks real? <a href="#preview" data-start="hero_button">Get a free preview made for you</a>. If you love it, it’s $2.99.</p>
 </div>
 
 <section class="alt" id="how">
@@ -211,7 +212,7 @@
   document.querySelectorAll('[data-start]').forEach(function(el){
     el.addEventListener('click',function(){
       track('preview_start',{place:el.getAttribute('data-start')});
-      if(el.tagName==='BUTTON'){ document.getElementById('preview').scrollIntoView(); if(FORM_ON){ document.getElementById(el.getAttribute('data-start')==='hero_scene'?'scene':'photo').click(); } }
+      if(el.tagName==='BUTTON'){ location.href='/add-pet-to-photo/'; }
     });
   });
   document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(a){ a.addEventListener('click',function(){ track('checkout_click',{link:a.href}); }); });
@@ -247,7 +248,7 @@
   <div class="wrap">
     <p><strong>Cardflip</strong> puts your pet in your photos. AI-made, checked by a person, delivered by email.</p>
     <p>Questions: <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a></p>
-    <p>Also from Cardflip: <a href="/family.html">Family photos</a> · <a href="/remove-a-person.html">Remove a person</a> · <a href="/ride/">Car and boat posters</a></p>
+    <p>Also from Cardflip: <a href="/add-pet-to-photo/">Free pet cutout tool</a> · <a href="/family.html">Family photos</a> · <a href="/remove-a-person.html">Remove a person</a> · <a href="/ride/">Car and boat posters</a></p>
     <p><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a></p>
   </div>
 </footer>
