@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Custom Pet Portraits from Your Photo | Cardflip</title>
-<meta name="description" content="Send one photo of your pet and see a free preview of their portrait. AI-made, checked by a person, delivered by email. $2.99 if you love it.">
+<title>Put Your Pet in Any Photo | Cardflip</title>
+<meta name="description" content="Send a photo of your pet and any photo you took. See a free preview first. AI-made, checked by a person, delivered by email. $2.99 if you love it.">
 <link rel="canonical" href="https://getcardflip.com/">
-<meta property="og:title" content="Send one photo of your pet. Get a portrait worth framing.">
+<meta property="og:title" content="Put your pet in any photo.">
 <meta property="og:description" content="Free preview first. AI-made, checked by a person, delivered by email.">
-<meta property="og:image" content="https://getcardflip.com/hero-example.webp">
+<meta property="og:image" content="https://getcardflip.com/hero-family.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Google Analytics (property "Cardflip") -->
@@ -47,14 +47,15 @@
   .hero h1{font-size:clamp(31px,5.6vw,58px);line-height:1.05;font-weight:800;max-width:820px;margin:0 auto 16px;}
   .hero .sub{font-size:clamp(17px,2vw,20px);color:#3c4043;max-width:600px;margin:0 auto 18px;}
   .hero .fine{color:var(--muted);font-size:14.5px;margin-top:10px;}
-  .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;max-width:560px;margin:0 auto 16px;}
-  .pair figure{position:relative;}
-  .pair .frame{aspect-ratio:4/5;border-radius:14px;overflow:hidden;}
-  .pair img{width:100%;height:100%;object-fit:cover;}
-  .pair figcaption{font-size:14px;font-weight:700;margin-top:7px;}
-  .pair .arrow{font-size:30px;font-weight:800;color:var(--accent);line-height:1;margin-bottom:28px;}
-  .slot{border:2.5px dashed #c9bfb6;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-weight:600;font-size:15px;line-height:1.25;padding:10px;width:100%;height:100%;border-radius:14px;cursor:pointer;font-family:inherit;}
-  .slot svg{width:52px;height:52px;color:var(--accent);}
+  .mix{max-width:440px;margin:0 auto 18px;}
+  .mix .ins{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;}
+  .mix figcaption{font-size:14.5px;font-weight:700;margin-top:6px;}
+  .mix .plus{font-size:30px;font-weight:800;color:var(--accent);line-height:1;margin-bottom:26px;}
+  .mix .arrow{font-size:28px;font-weight:800;color:var(--accent);line-height:1;margin:6px 0 8px;}
+  .mix .out{position:relative;}
+  .mix .out img{width:100%;height:auto;border-radius:14px;}
+  .slot{border:2.5px dashed #c9bfb6;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-weight:600;font-size:15px;line-height:1.25;padding:10px;width:100%;height:92px;border-radius:14px;cursor:pointer;font-family:inherit;}
+  .slot svg{width:46px;height:46px;color:var(--accent);}
   .tag{position:absolute;left:8px;top:8px;background:rgba(20,20,20,.74);color:#fff;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;}
   /* Steps */
   .steps{display:grid;gap:18px;list-style:none;}
@@ -66,10 +67,11 @@
   /* Examples */
   .ex{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
   @media(min-width:800px){.ex{grid-template-columns:repeat(4,1fr);}}
-  .ex img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:14px;}
+  .ex img{aspect-ratio:1;object-fit:cover;width:100%;height:auto;border-radius:14px;}
   .ex figcaption{font-size:15px;font-weight:600;margin-top:7px;}
   .note{color:var(--muted);font-size:14.5px;margin-top:16px;}
   /* Form */
+  form[hidden]{display:none!important;}
   form{display:grid;gap:18px;max-width:560px;}
   label,legend{font-weight:700;font-size:16px;display:block;margin-bottom:6px;}
   input[type=text],input[type=email],select{width:100%;font:inherit;padding:12px 14px;border:1px solid #b9b1aa;border-radius:12px;background:#fff;color:var(--ink);}
@@ -94,33 +96,30 @@
 <header><div class="wrap header-in"><a class="logo" href="/">Cardflip<i>.</i></a><nav><a href="/#how">How it works</a><a href="/#prices">Prices</a></nav></div></header>
 <main>
 <div class="wrap hero">
-  <h1>Send one photo of your pet. Get a portrait worth framing.</h1>
-  <!-- HERO PAIR. When Gemini's pair is ready: replace the button.slot with <img src="hero-before.webp" alt="...">,
-       swap hero-example.webp for hero-after.webp, and keep both captions and the "AI-made example" tag. -->
-  <div class="pair">
-    <figure>
-      <div class="frame"><button class="slot" type="button" data-start="hero_slot"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15h8l3-5h14l3 5h8v25H6z"/><circle cx="24" cy="26" r="8"/></svg>Tap to add a clear photo of your pet</button></div>
-      <figcaption>Your photo</figcaption>
-    </figure>
-    <div class="arrow" aria-hidden="true">→</div>
-    <figure>
-      <div class="frame"><img src="hero-example.webp" width="556" height="695" fetchpriority="high" alt="Example portrait of a small terrier sitting on a red velvet throne"></div>
-      <span class="tag">AI-made example</span>
-      <figcaption>Your pet’s portrait</figcaption>
-    </figure>
+  <h1>Put your pet in any photo.</h1>
+  <p class="sub">Send a photo of your pet and any photo you took. See a free preview first.</p>
+  <!-- HERO. When picture 1 (the odd-eyed dog at the beach) passes: put the two real source photos in place of the
+       two button.slot elements, and the finished picture in place of hero-family.webp. Keep the captions and the tag. -->
+  <div class="mix">
+    <div class="ins">
+      <figure><button class="slot" type="button" data-start="hero_pet"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="14" cy="21" rx="3.4" ry="4.6"/><ellipse cx="21" cy="12.5" rx="3.4" ry="4.8"/><ellipse cx="30" cy="12.5" rx="3.4" ry="4.8"/><ellipse cx="37" cy="21" rx="3.4" ry="4.6"/><path d="M25.5 23c-5.5 0-10.5 6-10.5 10.500 0 3 2.300 4.500 5 4.500 2.200 0 3.500-1 5.500-1s3.300 1 5.500 1c2.700 0 5-1.500 5-4.500C36 29 31 23 25.500 23z"/></svg></button><figcaption>Your pet</figcaption></figure>
+      <span class="plus" aria-hidden="true">+</span>
+      <figure><button class="slot" type="button" data-start="hero_scene"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="3"/><circle cx="16" cy="19" r="3.500"/><path d="M7 35l11-10 8 7 7-8 8 9"/></svg></button><figcaption>Any photo you took</figcaption></figure>
+    </div>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <figure class="out"><img src="hero-family.webp" width="760" height="586" fetchpriority="high" alt="Example of a family photo on a lawn with a golden retriever sitting front and center"><span class="tag">AI-made example</span><figcaption>Everyone in one picture</figcaption></figure>
   </div>
-  <p class="sub">We use AI to make it royal, painted or funny, and a person checks it. The preview is free. If you love it, the finished digital file is $2.99.</p>
   <a class="btn btn-primary" href="#preview" data-start="hero_button">Get my free preview</a>
-  <p class="fine">No card needed. Your preview arrives by email within 24 hours.</p>
+  <p class="fine">If you love it, the finished digital file is $2.99. No card needed for the preview.</p>
 </div>
 
 <section class="alt" id="how">
   <div class="wrap">
     <h2>How it works</h2>
     <ol class="steps" style="margin-top:22px;">
-      <li><span class="n">1</span><div><h3>Send one photo</h3><p>Pick a clear one with your pet’s face toward the camera, and choose a style.</p></div></li>
-      <li><span class="n">2</span><div><h3>See a free preview</h3><p>We email it within 24 hours, with a watermark on it. It costs nothing.</p></div></li>
-      <li><span class="n">3</span><div><h3>Love it? It’s $2.99</h3><p>We email the finished portrait without the watermark, ready to print or share.</p></div></li>
+      <li><span class="n">1</span><div><h3>Send your photos</h3><p>One of your pet, and one you’d like them in. No second photo? Ask for a royal portrait or a funny scene.</p></div></li>
+      <li><span class="n">2</span><div><h3>See a free preview</h3><p>We make it with AI and email it to you within 24 hours, with a watermark on it. It costs nothing.</p></div></li>
+      <li><span class="n">3</span><div><h3>Love it? It’s $2.99</h3><p>We email the finished picture without the watermark. It’s yours to print or share.</p></div></li>
     </ol>
   </div>
 </section>
@@ -128,12 +127,12 @@
 <section>
   <div class="wrap">
     <h2>What we can make</h2>
-    <p class="lead">Your pet stays recognizable. The setting is up to you.</p>
+    <p class="lead">A trip they missed, the family photo, or the puppy they used to be.</p>
     <div class="ex">
-      <figure><img src="ex-graduation.webp" loading="lazy" alt="Example of a bulldog wearing a graduation cap and gown"><figcaption>At graduation</figcaption></figure>
-      <figure><img src="ex-wedding.webp" loading="lazy" alt="Example of a golden retriever in a bow tie carrying a ring pillow at a wedding"><figcaption>As your ring bearer</figcaption></figure>
-      <figure><img src="ex-young-old.webp" loading="lazy" alt="Example of an old golden retriever asleep beside himself as a puppy"><figcaption>Old and young, side by side</figcaption></figure>
-      <figure><img src="ex-chef.webp" loading="lazy" alt="Example of a golden retriever in a chef hat cooking at a stove"><figcaption>As head chef</figcaption></figure>
+      <figure><img src="ex-young-old.webp" width="700" height="700" loading="lazy" alt="Example of an old golden retriever asleep beside himself as a puppy"><figcaption>Old and young, side by side</figcaption></figure>
+      <figure><img src="ex-porch.webp" width="700" height="700" loading="lazy" alt="Example of a family and their dog together on a porch"><figcaption>In the family photo</figcaption></figure>
+      <figure><img src="ex-sofa.webp" width="700" height="700" loading="lazy" alt="Example of an old dog asleep on a sofa under a crochet blanket"><figcaption>On the sofa at home</figcaption></figure>
+      <figure><img src="ex-wedding.webp" width="586" height="586" loading="lazy" alt="Example of a golden retriever in a bow tie carrying a ring pillow at a wedding"><figcaption>At your wedding</figcaption></figure>
     </div>
     <p class="note">These are AI-made examples, not customers’ pets. We only show a customer’s pet with their written OK.</p>
   </div>
@@ -142,8 +141,16 @@
 <section class="alt" id="preview">
   <div class="wrap">
     <h2>Get your free preview</h2>
-    <p class="lead">It takes about a minute. You only pay if you want the finished portrait.</p>
-    <form id="previewForm" action="https://formsubmit.co/contact@getcardflip.com" method="POST" enctype="multipart/form-data">
+    <p class="lead">You only pay if you want the finished picture.</p>
+    <div id="byEmail">
+      <p style="max-width:560px;margin-bottom:14px;">Email us <strong>a clear photo of your pet</strong>, with their face toward the camera, and <strong>the photo you’d like them in</strong>. We’ll send the free preview back to you within 24 hours.</p>
+      <a class="btn btn-primary" href="mailto:contact@getcardflip.com?subject=Free%20preview&amp;body=My%20pet%27s%20name%3A%0A%0AWhat%20I%27d%20like%20%28put%20them%20in%20my%20photo%2C%20a%20royal%20portrait%20or%20a%20funny%20scene%29%3A%0A%0AMay%20Cardflip%20show%20my%20pet%27s%20photo%20and%20finished%20picture%20on%20its%20website%2C%20Etsy%20shop%20and%20social%20pages%3F%20%28optional%2C%20yes%20or%20no%29%3A%0A%0AI%27ve%20attached%20a%20clear%20photo%20of%20my%20pet%2C%20and%20the%20photo%20I%27d%20like%20them%20in." data-start="email_button">Email my photos</a>
+      <p style="margin-top:16px;">Or write to <strong style="user-select:all;">contact@getcardflip.com</strong> from any email app.</p>
+      <p class="hint" style="max-width:560px;margin-top:12px;">Please send only photos you took or have permission to use, with no celebrities or cartoon characters. We use your photos only for your picture and delete our copies after delivery. <a href="/privacy.html">Privacy</a></p>
+    </div>
+    <!-- The photo form stays hidden until the form service has confirmed our address and a test photo has reached the inbox.
+         To turn it on, set FORM_ON to true in the script below. -->
+    <form id="previewForm" hidden action="https://formsubmit.co/contact@getcardflip.com" method="POST" enctype="multipart/form-data">
       <input type="hidden" name="_subject" value="Free preview request">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://getcardflip.com/thanks.html">
@@ -157,13 +164,13 @@
       <div><label for="pet">Your pet’s name</label><input id="pet" type="text" name="pet_name" maxlength="60" required></div>
       <div><label for="style">Style</label>
         <select id="style" name="style">
-          <option>Royal portrait</option><option>Put my pet in my photo</option><option>Watercolor</option><option>Oil painting</option><option>Funny scene (surprise me)</option>
+          <option>Royal portrait</option><option>Put my pet in my photo</option><option>Funny scene (surprise me)</option>
         </select></div>
       <div><label for="email">Where should we send it?</label><input id="email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required></div>
-      <label class="check"><input type="checkbox" name="ok_to_show" value="Yes, Cardflip may show my pet photo and portrait on its website, Etsy shop and social pages"><span>Optional: Cardflip may show my pet’s photo and portrait on its website, Etsy shop and social pages. Your preview is free either way, and you can change your mind any time by email.</span></label>
+      <label class="check"><input type="checkbox" name="ok_to_show" value="Yes, Cardflip may show my pet photo and portrait on its website, Etsy shop and social pages"><span>Optional: Cardflip may show my pet’s photo and finished picture on its website, Etsy shop and social pages. Your preview is free either way, and you can change your mind any time by email.</span></label>
       <p id="formMsg" role="alert"></p>
       <div><button class="btn btn-primary" type="submit" id="send">Send my photo</button>
-      <p class="hint" style="margin-top:12px;">Please send only photos you own or may use. We use your photo only for your portrait and delete our copies after delivery. <a href="/privacy.html">Privacy</a></p>
+      <p class="hint" style="margin-top:12px;">Please send only photos you own or may use. We use your photo only for your picture and delete our copies after delivery. <a href="/privacy.html">Privacy</a></p>
       <p class="hint">Would you rather email it? Send the photo and your pet’s name to <a href="mailto:contact@getcardflip.com?subject=Free%20preview">contact@getcardflip.com</a>.</p></div>
     </form>
   </div>
@@ -175,34 +182,36 @@
     <p class="lead">You get a digital file by email. No frame or print is shipped.</p>
     <table class="prices">
       <tr><th>Preview<small>With a watermark, by email within 24 hours</small></th><td>Free</td></tr>
-      <tr><th>Your first portrait<small>Launch price through January 31, then $4.99</small></th><td>$2.99</td></tr>
-      <tr><th>Three portraits of your pet<small>Three styles or scenes you pick</small></th><td>$9.99</td></tr>
+      <tr><th>Your first finished picture<small>Launch price through January 31, then $4.99</small></th><td>$2.99</td></tr>
+      <tr><th>Three finished pictures of your pet<small>Three photos, styles or scenes you pick</small></th><td>$9.99</td></tr>
     </table>
-    <p class="note">Each extra pet or person is $2.99. More portraits after your first are $7.99 each. Need it faster? Rush is $6.99.</p>
+    <p class="note">Each extra pet or person is $2.99. More pictures after your first are $7.99 each. Need it faster? Rush is $6.99.</p>
     <p style="margin-top:18px;max-width:680px;"><strong>If it doesn’t look like your pet, we remake it free. If we still can’t get it right, we refund you.</strong></p>
     <div class="row"><a class="btn btn-primary" href="#preview" data-start="price_button">Get my free preview</a></div>
-    <p class="note">Already seen your preview? <a href="https://buy.stripe.com/6oU3co80kdpm1uMeR39ws0a">Buy one portrait for $2.99</a> or <a href="https://buy.stripe.com/3cI28k4O85WUb5mbER9ws0d">three for $9.99</a>.</p>
+    <p class="note">Already seen your preview? <a href="https://buy.stripe.com/6oU3co80kdpm1uMeR39ws0a">Buy one picture for $2.99</a> or <a href="https://buy.stripe.com/3cI28k4O85WUb5mbER9ws0d">three for $9.99</a>.</p>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap">
     <h2>Questions</h2>
-    <details><summary>Is it AI?</summary><p>Yes. We make each portrait from your photo with AI tools, a person checks it before it goes out, and we label it as AI-made.</p></details>
+    <details><summary>Is it AI?</summary><p>Yes. We make each picture from your photos with AI tools, a person checks it before it goes out, and we label it as AI-made.</p></details>
     <details><summary>What exactly do I get?</summary><p>A digital picture of your pet, sent by email. You can print it, frame it or post it. We don’t ship a print or a frame.</p></details>
     <details><summary>What if it doesn’t look like my pet?</summary><p>Tell us and we remake it free. If we can’t get it right, we refund you in full.</p></details>
-    <details><summary>Can you make one of a pet who has died?</summary><p>Yes. Send the clearest photo you have, even an old one, and tell us anything we should know.</p></details>
-    <details><summary>What happens to my photo?</summary><p>We use it only for your portrait and delete our copies after delivery. We never show it without your written OK. The <a href="/privacy.html">privacy page</a> lists the services that handle it.</p></details>
+    <details><summary>Can you make one of a pet who has died?</summary><p>Yes. Send the clearest photo you have, even an old one, and tell us where you’d like to see them.</p></details>
+    <details><summary>What happens to my photo?</summary><p>We use it only for your picture and delete our copies after delivery. We never show it without your written OK. The <a href="/privacy.html">privacy page</a> lists the services that handle it.</p></details>
   </div>
 </section>
 </main>
 <script>
 (function(){
+  var FORM_ON=false;
+  if(FORM_ON){ document.getElementById('previewForm').hidden=false; document.getElementById('byEmail').hidden=true; }
   function track(n,p){ if(window.gtag){ gtag('event',n,p||{}); } }
   document.querySelectorAll('[data-start]').forEach(function(el){
     el.addEventListener('click',function(){
       track('preview_start',{place:el.getAttribute('data-start')});
-      if(el.tagName==='BUTTON'){ document.getElementById('preview').scrollIntoView(); document.getElementById('photo').click(); }
+      if(el.tagName==='BUTTON'){ document.getElementById('preview').scrollIntoView(); if(FORM_ON){ document.getElementById(el.getAttribute('data-start')==='hero_scene'?'scene':'photo').click(); } }
     });
   });
   document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(a){ a.addEventListener('click',function(){ track('checkout_click',{link:a.href}); }); });
@@ -236,7 +245,7 @@
 </script>
 <footer>
   <div class="wrap">
-    <p><strong>Cardflip</strong> makes pet portraits from your photos. AI-made, checked by a person, delivered by email.</p>
+    <p><strong>Cardflip</strong> puts your pet in your photos. AI-made, checked by a person, delivered by email.</p>
     <p>Questions: <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a></p>
     <p>Also from Cardflip: <a href="/family.html">Family photos</a> · <a href="/remove-a-person.html">Remove a person</a> · <a href="/ride/">Car and boat posters</a></p>
     <p><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a></p>
