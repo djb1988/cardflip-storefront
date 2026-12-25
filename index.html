@@ -111,6 +111,9 @@
   .scene h3{font-size:23px;margin-bottom:6px;}
   .scene p{color:var(--muted);font-size:16px;margin-bottom:16px;}
   .scene .btn{margin-top:auto;}
+  .funny{grid-template-columns:1fr;} @media(min-width:640px){.funny{grid-template-columns:repeat(3,1fr);gap:20px;}}
+  .funny .scene img{aspect-ratio:9/10;} .funny .scene h3{font-size:21px;}
+  .picked{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:600;}
   .scene .free{margin-top:12px;text-align:center;font-size:15.5px;}
 </style>
 </head>
@@ -139,11 +142,22 @@
 <section id="scenes">
   <div class="wrap">
     <h2>Pick a scene. We put your pet in it.</h2>
-    <p class="lead" style="margin-bottom:0;">Two favorites to start with. Your first picture is $2.99, sent by email as a digital file.</p>
+    <p class="lead" style="margin-bottom:0;">All we need is one photo of your pet. The preview is free. If you love it, your first finished picture is $2.99, sent by email as a digital file.</p>
     <p class="holiday" hidden></p>
+<div class="scenes funny">
+      <article class="scene"><img src="scene-stadium.webp" width="720" height="800" loading="lazy" alt="AI-made example of a giant orange cat curled up inside a 60,000-seat stadium"><span class="tag">AI-made example</span>
+        <div><h3>60,000 seats, one pet</h3><p>Your cat or dog, big enough to fill a stadium.</p>
+        <a class="btn btn-primary" href="mailto:contact@getcardflip.com?subject=Free%20preview%3A%20stadium&amp;body=My%20pet%27s%20name%3A%0A%0AI%27ve%20attached%20one%20clear%20photo%20of%20my%20pet." data-start="scene_stadium">Put my pet in this one</a></div></article>
+      <article class="scene"><img src="scene-earth.webp" width="720" height="800" loading="lazy" alt="AI-made example of a long-haired tabby cat in space, one paw on planet Earth at the edge of a shelf"><span class="tag">AI-made example</span>
+        <div><h3>About to push Earth off the shelf</h3><p>Your pet in space, with one paw on the planet.</p>
+        <a class="btn btn-primary" href="mailto:contact@getcardflip.com?subject=Free%20preview%3A%20earth&amp;body=My%20pet%27s%20name%3A%0A%0AI%27ve%20attached%20one%20clear%20photo%20of%20my%20pet." data-start="scene_earth">Put my pet in this one</a></div></article>
+      <article class="scene"><img src="scene-long.webp" width="720" height="800" loading="lazy" alt="AI-made example of a dachshund in a blue cap whose body stretches all the way down the street"><span class="tag">AI-made example</span>
+        <div><h3>The longest pet on the street</h3><p>The front half is out for a walk. The rest is catching up.</p>
+        <a class="btn btn-primary" href="mailto:contact@getcardflip.com?subject=Free%20preview%3A%20long&amp;body=My%20pet%27s%20name%3A%0A%0AI%27ve%20attached%20one%20clear%20photo%20of%20my%20pet." data-start="scene_long">Put my pet in this one</a></div></article>
+    </div>
 <div class="scenes">
       <article class="scene"><img src="tile-young-old.webp" width="1000" height="750" loading="lazy" alt="AI-made example of an old golden retriever asleep on a rug beside himself as a puppy"><span class="tag">AI-made example</span>
-        <div><h3>Then and now, side by side</h3><p>Your dog or cat today, next to the puppy or kitten they used to be. Send one photo from each age.</p>
+        <div><h3>Then and now, side by side</h3><p>Your dog or cat today, next to the puppy or kitten they used to be. This one needs a photo from each age.</p>
         <a class="btn btn-primary" href="mailto:contact@getcardflip.com?subject=Free%20preview%3A%20two%20ages&amp;body=My%20dog%20or%20cat%27s%20name%3A%0A%0AI%27ve%20attached%20one%20photo%20of%20them%20now%20and%20one%20from%20when%20they%20were%20little.%20Please%20put%20them%20together%20in%20one%20picture." data-start="scene_two_ages">Get a free preview</a>
         <p class="free" style="margin-bottom:0;">Digital picture by email, nothing shipped.<br>Sure already? <a href="https://buy.stripe.com/6oU3co80kdpm1uMeR39ws0a?client_reference_id=two-ages" data-scene="two-ages">Order it now, $2.99</a></p></div></article>
       <article class="scene"><img src="pet-chef.webp" width="1000" height="750" loading="lazy" alt="AI-made example of a golden retriever in a chef’s hat stirring a pot in a home kitchen"><span class="tag">AI-made example</span>
@@ -207,16 +221,17 @@
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://getcardflip.com/thanks.html">
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p id="picked" class="picked" hidden></p>
       <div><label for="photo">A photo of your pet</label>
         <input id="photo" type="file" name="photo" accept="image/jpeg,image/png" required>
         <p class="hint">A clear photo with the face toward the camera works best.</p></div>
-      <div><label for="scene">The photo you’d like them in</label>
+      <div id="sceneRow"><label for="scene">The photo you’d like them in</label>
         <input id="scene" type="file" name="scene_photo" accept="image/jpeg,image/png">
         <p class="hint">Your vacation, your family, your living room. Skip this for a royal portrait, a job or a funny scene.</p></div>
       <div><label for="pet">Your pet’s name</label><input id="pet" type="text" name="pet_name" maxlength="60" required></div>
       <div><label for="style">What should we make?</label>
         <select id="style" name="style">
-          <option>Put my pet in my photo</option><option>Then and now (use the second photo for the other age)</option><option>Give them a job</option><option>Royal portrait</option><option>Funny scene (surprise me)</option>
+          <option>Put my pet in my photo</option><option>Then and now (use the second photo for the other age)</option><option>Give them a job</option><option>Royal portrait</option><option>Funny scene (surprise me)</option><option>Giant in a stadium</option><option>In space with planet Earth</option><option>The longest pet on the street</option>
         </select></div>
       <div><label for="notes">Anything we should know? (optional)</label><input id="notes" type="text" name="notes" maxlength="300">
         <p class="hint">Which job, where they’d sit, or a marking we shouldn’t miss.</p></div>
@@ -269,9 +284,17 @@
 (function(){
   var FORM_TEST=/[?&]form=test\b/.test(location.search), FORM_ON=true;
   if(FORM_ON){ document.getElementById('previewForm').hidden=false; document.getElementById('byEmail').hidden=true; }
-  // With the form on, the two scene buttons open it with that scene already picked, instead of an email.
+  // With the form on, the scene buttons open it with that scene already picked, instead of an email.
+  // The funny scenes (5, 6, 7) need only a pet photo, so the second photo is hidden for them. ?scene=stadium#preview does the same from a link.
+  var STYLES={scene_two_ages:1,scene_job:2,scene_stadium:5,scene_earth:6,scene_long:7}, style=document.getElementById('style');
+  function showPick(){ var i=style.selectedIndex, p=document.getElementById('picked'), one=i>4;
+    document.getElementById('sceneRow').hidden=one; if(one){ document.getElementById('scene').value=''; }
+    p.hidden=!one; p.textContent=one?'You picked “'+style.options[i].text+'”. We only need one photo of your pet.':''; }
+  function pick(k){ if(STYLES[k]){ style.selectedIndex=STYLES[k]; showPick(); } }
+  style.addEventListener('change',showPick);
   if(FORM_ON){ document.querySelectorAll('[data-start^="scene_"]').forEach(function(a){ a.href='#preview';
-    a.addEventListener('click',function(){ document.getElementById('style').selectedIndex=a.getAttribute('data-start')==='scene_two_ages'?1:2; }); }); }
+    a.addEventListener('click',function(){ pick(a.getAttribute('data-start')); }); });
+    pick('scene_'+(new URLSearchParams(location.search).get('scene')||'')); window.addEventListener('pageshow',showPick); }
   function track(n,p){ if(window.gtag){ gtag('event',n,p||{}); } }
   document.querySelectorAll('[data-start]').forEach(function(el){
     el.addEventListener('click',function(){
