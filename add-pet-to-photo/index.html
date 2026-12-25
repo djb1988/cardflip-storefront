@@ -168,8 +168,8 @@
   </div>
 </footer>
 <script src="ideas.js?v=1"></script>
-<script src="video.js?v=1"></script>
-<script src="tool.js?v=6"></script>
+<script src="video.js?v=2"></script>
+<script src="tool.js?v=7"></script>
 <script>/* The example video starts when it comes into view. */
 (function(){ var v=document.querySelectorAll('video[data-loop]'); if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){ v.forEach(function(x){ x.controls=true; }); return; } var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.play().catch(function(){ e.target.controls=true; }); } else { e.target.pause(); } }); },{threshold:.4}); v.forEach(function(x){ o.observe(x); }); })();</script>
 </body>
