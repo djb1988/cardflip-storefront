@@ -148,14 +148,16 @@
     var base=(scene==='own'?.42:CARDS[scene].at[2]), h=cv.height*base, w=h*pet.c.width/pet.c.height, max=cv.width*(scene==='own'?.7:scene==='resolutions'?.66:scene==='wanted'||scene==='employee'?.62:.94); if(w>max){ h*=max/w; w=max; }
     w*=size; h*=size; return {x:pos.x*cv.width-w/2, y:pos.y*cv.height-h, w:w, h:h};
   }
+  function touched(){ if(film&&!filming){ dropFilm(); } }
   function drawPet(im,b,dx,dy){ g.save(); g.translate(b.x+b.w/2+(dx||0),b.y+(dy||0)); if(flip){ g.scale(-1,1); } g.drawImage(im,-b.w/2,0,b.w,b.h); g.restore(); }
+  var part='';  /* for the video: 'empty' is the card without the pet, 'pet' is the pet alone, 'full' is both; none carries the small mark */
   function draw(){
     var isOwn=scene==='own'&&own;
     var w=isOwn?own.width:W, h=isOwn?own.height:H; if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; }
     g.imageSmoothingQuality='high'; g.globalAlpha=1;
     var card=isOwn?null:CARDS[scene];
-    if(isOwn){ g.drawImage(own,0,0); } else { card.back(); }
-    if(pet){
+    if(part!=='pet'){ if(isOwn){ g.drawImage(own,0,0); } else { card.back(); } }
+    if(pet&&part!=='empty'){
       var b=box();
       if(isOwn){
         if(pet.grounded){ g.save(); g.translate(b.x+b.w/2,b.y+b.h*.985); g.scale(1,.13); var s=g.createRadialGradient(0,0,0,0,0,b.w*.52); s.addColorStop(0,'rgba(0,0,0,.5)'); s.addColorStop(.6,'rgba(0,0,0,.28)'); s.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=s; g.fillRect(-b.w,-b.w,b.w*2,b.w*2); g.restore(); }
@@ -167,22 +169,53 @@
         drawPet(pet.c,b); g.restore();
       }
     }
-    if(card&&card.front){ card.front(); }
+    if(card&&card.front&&part!=='pet'){ card.front(); }
+    if(part){ return; } touched();
     var px=Math.max(15,Math.round(Math.min(cv.width,cv.height)*.024)), t=(isSample?'AI-made example':scene==='adopt'?'Cut out from a photo':'AI cutout')+' · made free at getcardflip.com'; g.font='600 '+px+'px '+FONT; var tw=g.measureText(t).width;
     g.fillStyle='rgba(20,20,20,.62)'; g.beginPath(); g.roundRect(cv.width-tw-px*2.2,cv.height-px*2.5,tw+px*1.5,px*1.8,px*.9); g.fill(); g.fillStyle='#fff'; g.textAlign='left'; g.textBaseline='middle'; g.fillText(t,cv.width-tw-px*1.45,cv.height-px*1.57); g.textBaseline='alphabetic';
   }
+
+  /* ---------- the short video ---------- */
+  function layer(p){ var c0=cv, g0=g; cv=canvas(c0.width,c0.height); g=cv.getContext('2d'); part=p; try{ draw(); return cv; } finally { cv=c0; g=g0; part=''; } }
+  function videoParts(){
+    var b=box(), nm=petName(), isOwn=scene==='own'&&own, a=isOwn?mean(own,0,0,own.width,own.height).map(function(v){ return Math.round(v*.45); }):null;
+    var says={resolutions:['This is '+nm+'.','New year. Same '+nm+'.'],employee:['This is '+nm+'.','Finally, a job.'],cover:['This is '+nm+'.','Famous now.'],wanted:['This is '+nm+'.|Looks innocent.','Is not.'],adopt:['This is '+nm+'.','Looking for a home.'],own:['Somebody’s missing.','Fixed it.']}[scene];
+    if(scene==='adopt'&&!$('name').value.trim()){ says[0]='Hi there.'; }
+    return {src:source,full:layer('full'),empty:layer('empty'),pet:layer('pet'),name:scene==='adopt'?$('name').value.trim():isOwn&&!$('name').value.trim()?'':nm,before:says[0],after:says[1],place:!!isOwn,party:scene==='resolutions'||scene==='cover'||scene==='employee',
+      color:isOwn?'rgb('+a.join(',')+')':{resolutions:'#0e2344',employee:'#1d3b36',cover:'#202124',wanted:'#4a3216',adopt:'#0a3540'}[scene],
+      foot:{x:b.x+b.w/2,y:Math.min(cv.height,b.y+b.h)},mid:{x:b.x+b.w/2,y:b.y+b.h/2},mark:(scene==='adopt'?'Cut out from a photo':'AI cutout')+' · make yours free: getcardflip.com/try'};
+  }
+  var film=null, filming=false;
+  function dropFilm(){ if(film){ URL.revokeObjectURL(film.url); film=null; } $('clip').hidden=true; $('clipV').removeAttribute('src'); videoButton(); }
+  /* Cards only: a quick cutout pasted into a real photo doesn't look good enough to post. */
+  function videoButton(){ $('mkVideo').hidden=!canFilm||!pet||isSample||scene==='own'||!!film; }
+  var canFilm=false, VT=Q.get('video'); if(VT&&window.PetVideo&&PetVideo.can()){ PetVideo.setup().then(function(c){ canFilm=!!c; dropFilm(); },function(){}); }
+  $('mkVideo').addEventListener('click',async function(){
+    if(filming||!pet||isSample||!source){ return; } if(scene!=='own'&&scene!=='adopt'&&!$('name').value.trim()){ $('msg').textContent='Type your pet’s name first, so the video has the right one.'; $('name').focus(); return; } filming=true; if(boxing){ setBoxing(false); } if(erasing){ setErase(false); } $('msg').textContent=''; var t0=Date.now(), was=job; track('video_start',{scene:scene});
+    busy('Making your video… 0%'); $('bar').hidden=false; $('bar').firstElementChild.style.width='0%'; cv.scrollIntoView({block:'center',behavior:'smooth'});
+    try{
+      var b=await PetVideo.make(videoParts(),function(p){ $('busyText').textContent='Making your video… '+p+'%'; $('bar').firstElementChild.style.width=p+'%'; });
+      if(was!==job){ return; } dropFilm(); film={blob:b,url:URL.createObjectURL(b)}; $('clipV').src=film.url; $('clip').hidden=false; $('mkVideo').hidden=true; $('clipV').play().catch(function(){}); $('clip').scrollIntoView({block:'center',behavior:'smooth'});
+      track('video_made',{scene:scene,seconds:Math.round((Date.now()-t0)/1000)});
+    }catch(e){ $('msg').textContent='The video didn’t work on this device, sorry. Your picture still does.'; track('video_error',{kind:String(e&&e.message).slice(0,60)}); }
+    finally{ filming=false; if(was===job){ busy(''); $('bar').hidden=true; } }
+  });
+  function filmFile(){ return new File([film.blob],fileName().replace(/jpg$/,'mp4'),{type:'video/mp4'}); }
+  try{ if(navigator.canShare&&navigator.canShare({files:[new File(['a'],'a.mp4',{type:'video/mp4'})]})){ $('shareV').hidden=false; } }catch(e){}
+  $('shareV').addEventListener('click',async function(){ if(!film){ return; } try{ await navigator.share({files:[filmFile()]}); track('video_share',{scene:scene}); }catch(e){} });
+  $('saveV').addEventListener('click',function(){ if(!film){ return; } var a=document.createElement('a'); a.href=film.url; a.download=filmFile().name; document.body.appendChild(a); a.click(); a.remove(); track('video_save',{scene:scene}); });
 
   /* ---------- controls ---------- */
   function busy(t){ $('busy').hidden=!t; if(t){ $('busyText').textContent=t; } }
   function hint(){ $('hint').textContent=boxing?'Drag a box around your pet.':erasing?'Rub over anything that isn’t your pet.':isSample?'That’s our example dog (AI-made). Now try yours.':'Drag your pet to move them.'; }
   var source=null, boxing=false, drag=null;
-  async function setPet(src,part){
-    var mine=++job; $('msg').textContent=''; setBoxing(false); if(!part){ source=src; } busy('Cutting out your pet…'); cutting=true; tick();
+  async function setPet(src,box){
+    var mine=++job; $('msg').textContent=''; setBoxing(false); if(!box){ source=src; } busy('Cutting out your pet…'); cutting=true; tick();
     try{
-      var p=await cut(part||src);
+      var p=await cut(box||src);
       if(mine!==job){ return; }
       if(!p){ $('msg').textContent='We couldn’t find a pet there. Try a photo with the whole pet in view, or draw a box around them.'; $('choose').hidden=false; track('try_no_pet'); return; }
-      pet=p; isSample=false; erased=[]; setErase(false); outline(); match(); place(); draw(); cv.classList.add('live'); $('choose').hidden=false; track(part?'try_box':'try_pet_photo');
+      pet=p; isSample=false; erased=[]; setErase(false); outline(); match(); place(); draw(); dropFilm(); cv.classList.add('live'); $('choose').hidden=false; track(box?'try_box':'try_pet_photo');
     }catch(e){ if(mine===job){
       var net=e&&e.message==='download'; if(!net){ worker&&worker.terminate(); worker=null; isReady=false; }
       $('msg').textContent=net?'The connection dropped while we were getting ready. Check it, then pick your photo again.':'The cutout didn’t work in this browser. Try another one, or email us the photos and we’ll make it for you.'; track('try_error',{kind:net?'download':'engine'}); } }
@@ -210,7 +243,7 @@
   }
   async function petPicked(){ var f=$('petFile').files[0]; if(!f){ return; } $('msg').textContent=''; warm(); busy('Opening your photo…'); var c=await open(f,1400); $('petFile').value=''; if(!c){ busy(''); return; } await setPet(c); }
   $('petFile').addEventListener('change',petPicked);
-  function choose(s){ scene=s; if(boxing){ boxing=false; setBoxing(false); } document.querySelectorAll('[data-scene]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.scene===s)); }); $('nameBox').hidden=s==='own'; $('lines').hidden=s==='own'||s==='adopt'; $('adoptBox').hidden=s!=='adopt'; $('real').hidden=s==='adopt'; $('nameLab').textContent=s==='adopt'?'Their name':'Your pet’s name'; $('realHead').textContent=s==='own'?'Want it to look like they were really there?':'Now see them in a real photo of yours'; match(); if(pet){ place(); } draw(); }
+  function choose(s){ scene=s; if(boxing){ boxing=false; setBoxing(false); } document.querySelectorAll('[data-scene]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.scene===s)); }); $('nameBox').hidden=s==='own'; $('lines').hidden=s==='own'||s==='adopt'; $('adoptBox').hidden=s!=='adopt'; $('real').hidden=s==='adopt'; $('nameLab').textContent=s==='adopt'?'Their name':'Your pet’s name'; $('realHead').textContent=s==='own'?'Want it to look like they were really there?':'Now see them in a real photo of yours'; match(); if(pet){ place(); } draw(); videoButton(); }
   document.querySelectorAll('[data-scene]').forEach(function(b){ b.addEventListener('click',function(){ if(b.dataset.scene==='own'){ $('sceneFile').click(); return; } track('try_scene',{scene:b.dataset.scene}); choose(b.dataset.scene); }); });
   $('sceneFile').addEventListener('change',async function(){ var f=this.files[0]; this.value=''; if(!f){ return; } $('msg').textContent=''; var c=await open(f,1600); if(!c){ return; } own=c; track('try_scene',{scene:'own'}); choose('own'); });
   ['name','about','how'].forEach(function(i){ $(i).addEventListener('input',draw); });
@@ -242,6 +275,9 @@
   try{ if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.jpg',{type:'image/jpeg'})]})){ $('share').hidden=false; } }catch(e){}
   $('share').addEventListener('click',async function(){ var f=new File([await blob()],fileName(),{type:'image/jpeg'}); try{ await navigator.share({files:[f],text:scene==='adopt'?'':scene==='resolutions'?'My pet’s 2027 resolutions. Make yours free: getcardflip.com/try':'Made free at getcardflip.com/try'}); track('try_share',{scene:scene,sample:isSample}); }catch(e){} });
   $('toPreview').addEventListener('click',function(){ track('try_to_preview',{scene:scene,sample:isSample}); });
+
+  /* ?video=test picks our demo cat, to check the video on a new device. */
+  if(VT==='test'){ loadImage('/hero-cat.webp').then(function(i){ $('name').value='Olive'; choose('wanted'); return setPet(toCanvas(i,1400)); }); }
 
   /* Fetch the cutout engine early, so it's ready by the time a photo is picked. */
   window.addEventListener('load',function(){ if(!(navigator.connection&&navigator.connection.saveData)){ setTimeout(warm,800); } });

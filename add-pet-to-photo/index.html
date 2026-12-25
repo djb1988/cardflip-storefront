@@ -67,6 +67,7 @@
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
   .tools .btn{font-size:15px;padding:9px 15px;} .tools .btn[aria-pressed=true]{border-color:var(--accent);background:#fdf1ec;}
   #msg{color:#a50e0e;font-weight:600;font-size:15.5px;}
+  #clipV{display:block;width:min(100%,300px);aspect-ratio:9/16;border-radius:16px;background:#202124;}
   .real{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px;}
   .real p{margin-bottom:14px;}
   .ask{padding-top:40px;} .ask details{border-bottom:1px solid var(--line);padding:15px 0;max-width:720px;} summary{font-weight:700;cursor:pointer;} .ask details p{color:var(--muted);margin-top:8px;}
@@ -127,7 +128,13 @@
         </div>
       </div>
 
-      <div class="row"><button class="btn btn-primary" id="share" type="button" hidden>Share it</button><button class="btn btn-quiet" id="save" type="button">Save the picture</button></div>
+      <div class="row"><button class="btn btn-primary" id="mkVideo" type="button" hidden>Make it a video, free</button><button class="btn btn-quiet" id="share" type="button" hidden>Share the picture</button><button class="btn btn-quiet" id="save" type="button">Save the picture</button></div>
+
+      <div id="clip" hidden>
+        <video id="clipV" muted loop playsinline controls aria-label="Your video"></video>
+        <div class="row" style="margin-top:12px;"><button class="btn btn-primary" id="shareV" type="button" hidden>Share or save the video</button><button class="btn btn-quiet" id="saveV" type="button">Download the video</button></div>
+        <p class="muted small" style="margin-top:9px;">It has no sound, so you can add a song when you post it.</p>
+      </div>
 
       <div class="real" id="real">
         <h2 id="realHead">Want it to look like they were really there?</h2>
@@ -154,6 +161,7 @@
   </div>
 </footer>
 <script src="ideas.js?v=1"></script>
-<script src="tool.js?v=5"></script>
+<script src="video.js?v=1"></script>
+<script src="tool.js?v=6"></script>
 </body>
 </html>
