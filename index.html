@@ -255,7 +255,7 @@
 </main>
 <script>
 (function(){
-  var FORM_ON=false||/[?&]form=test\b/.test(location.search);
+  var FORM_TEST=/[?&]form=test\b/.test(location.search), FORM_ON=false||FORM_TEST;
   if(FORM_ON){ document.getElementById('previewForm').hidden=false; document.getElementById('byEmail').hidden=true; }
   function track(n,p){ if(window.gtag){ gtag('event',n,p||{}); } }
   document.querySelectorAll('[data-start]').forEach(function(el){
@@ -279,6 +279,11 @@
     })();
     busy=Promise.all([busy,job]);
   }
+  // On ?form=test, fill in our own two demo pictures, so the form can be tested without anyone's photos.
+  if(FORM_TEST){ [[input,'/hero-cat.webp','test-pet.jpg'],[scene,'/hero-sofa.webp','test-scene.jpg']].forEach(async function(t){
+    var bmp=await createImageBitmap(await (await fetch(t[1])).blob()), c=document.createElement('canvas'); c.width=bmp.width; c.height=bmp.height; c.getContext('2d').drawImage(bmp,0,0);
+    c.toBlob(function(b){ var dt=new DataTransfer(); dt.items.add(new File([b],t[2],{type:'image/jpeg'})); t[0].files=dt.files; },'image/jpeg',.9);
+  }); }
   input.addEventListener('change',function(){ shrink(input,'pet-photo.jpg'); });
   scene.addEventListener('change',function(){ shrink(scene,'scene-photo.jpg'); });
   form.addEventListener('submit',async function(e){
