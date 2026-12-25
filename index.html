@@ -133,7 +133,7 @@
   <a class="btn btn-primary" href="#preview" data-start="hero_button">Get my free preview</a>
   <p class="fine" style="font-size:16px;color:#3c4043;max-width:460px;margin-left:auto;margin-right:auto;">We email your preview within 24 hours. If you love it, the finished picture is $2.99, sent by email as a digital file.</p>
   <p class="fine" style="max-width:460px;margin-left:auto;margin-right:auto;">A person checks every picture. If it doesn’t look like your pet, we remake it free, and refund you if it still isn’t right.</p>
-  <p class="fine">Can’t wait? <a href="/add-pet-to-photo/" data-start="hero_try">Make a rough cutout yourself</a>, free, in seconds.</p>
+  <p class="fine">Can’t wait? <a href="/add-pet-to-photo/" data-start="hero_try">Make a funny card or video yourself</a>, free, in seconds.</p>
 </div>
 
 <section id="scenes">
@@ -161,8 +161,15 @@
     <ol class="steps" style="margin-top:22px;">
       <li><span class="n">1</span><div><h3>Send your photos</h3><p>One of your pet, and one you’d like them in. No second photo? Ask for a royal portrait or a funny scene.</p></div></li>
       <li><span class="n">2</span><div><h3>See a free preview</h3><p>We make it with AI and email it to you within 24 hours, with a watermark on it. It costs nothing.</p></div></li>
-      <li><span class="n">3</span><div><h3>Love it? It’s $2.99</h3><p>We email the finished picture without the watermark. It’s yours to print or share.</p></div></li>
+      <li><span class="n">3</span><div><h3>Love it? It’s $2.99</h3><p>We email the finished picture without the watermark, plus its before-and-after video. Both are yours to keep and share.</p></div></li>
     </ol>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap" style="display:flex;gap:32px;align-items:center;flex-wrap:wrap;">
+    <video data-loop muted loop playsinline preload="none" poster="ex-video.jpg" width="720" height="1280" style="width:250px;height:auto;aspect-ratio:9/16;border-radius:16px;background:#efe9e2;" aria-label="AI-made example video: an empty sofa, a photo of a calico cat, then the cat sitting on the sofa"><source src="ex-video.mp4" type="video/mp4"></video>
+    <div style="flex:1 1 280px;max-width:480px;"><h2>Every finished pet picture comes with this</h2><p class="lead" style="margin-bottom:10px;">A few seconds of before and after, made from your photos and your picture. Free with every order.</p><p>It’s the right shape for TikTok, Reels and Stories. We put your pet’s name on it. Tell us if you’d like your own words, or none.</p><p class="fine" style="margin-top:10px;">It carries a small “AI-made · getcardflip.com”. The picture itself has no watermark. This one is an AI-made example with a demo cat.</p></div>
   </div>
 </section>
 
@@ -231,7 +238,7 @@
     <p class="holiday" hidden></p>
 <table class="prices">
       <tr><th>Preview<small>With a watermark, by email within 24 hours</small></th><td>Free</td></tr>
-      <tr><th>Your first finished picture<small>Launch price through January 31, then $4.99</small></th><td>$2.99</td></tr>
+      <tr><th>Your first finished picture<small>With its before-and-after video. Launch price through January 31, then $4.99</small></th><td>$2.99</td></tr>
       <tr><th>Three finished pictures of your pet<small>Three photos, styles or scenes you pick. One at a time they’d be $10.97</small></th><td>$9.99</td></tr>
     </table>
     <p class="note">These prices cover one pet in each picture. Each extra pet or person we add is $2.99, so two pets in one picture is $5.98. Anyone already in your photo is free. More pictures after your first are $3.99 each.</p>
@@ -251,7 +258,7 @@
   <div class="wrap">
     <h2>Questions</h2>
     <details><summary>Is it AI?</summary><p>Yes. We make each picture from your photos with AI tools, a person checks it before it goes out, and we label it as AI-made.</p></details>
-    <details><summary>What exactly do I get?</summary><p>A digital picture of your pet, sent by email. You can print it, frame it or post it. We don’t ship a print or a frame.</p></details>
+    <details><summary>What exactly do I get?</summary><p>A digital picture of your pet and a short before-and-after video of it, sent by email. You can print the picture, frame it or post it. We don’t ship a print or a frame.</p></details>
     <details><summary>What if it doesn’t look like my pet?</summary><p>Tell us and we remake it free. If we can’t get it right, we refund you in full.</p></details>
     <details><summary>Can you make one of a pet who has died?</summary><p>Yes. Send the clearest photo you have, even an old one, and tell us where you’d like to see them. <a href="/pet-memorial-photo/">How it works, and what to expect</a>.</p></details>
     <details><summary>What happens to my photo?</summary><p>We use it only for your picture and delete our copies after delivery. We never show it without your written OK. The <a href="/privacy.html">privacy page</a> lists the services that handle it.</p></details>
@@ -311,6 +318,8 @@
     <p><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a></p>
   </div>
 </footer>
+<script>/* The example video starts when it comes into view. */
+(function(){ var v=document.querySelectorAll('video[data-loop]'); if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){ v.forEach(function(x){ x.controls=true; }); return; } var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.play().catch(function(){ e.target.controls=true; }); } else { e.target.pause(); } }); },{threshold:.4}); v.forEach(function(x){ o.observe(x); }); })();</script>
 <script src="/holiday.js"></script>
 </body>
 </html>

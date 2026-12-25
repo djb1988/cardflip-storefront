@@ -68,6 +68,7 @@
   .tools .btn{font-size:15px;padding:9px 15px;} .tools .btn[aria-pressed=true]{border-color:var(--accent);background:#fdf1ec;}
   #msg{color:#a50e0e;font-weight:600;font-size:15.5px;}
   #clipV{display:block;width:min(100%,300px);aspect-ratio:9/16;border-radius:16px;background:#202124;}
+  .film{display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding-top:40px;} .film video{width:230px;height:auto;aspect-ratio:9/16;border-radius:16px;background:#4a3216;} .film div{flex:1 1 280px;max-width:480px;}
   .real{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px;}
   .real p{margin-bottom:14px;}
   .ask{padding-top:40px;} .ask details{border-bottom:1px solid var(--line);padding:15px 0;max-width:720px;} summary{font-weight:700;cursor:pointer;} .ask details p{color:var(--muted);margin-top:8px;}
@@ -138,17 +139,23 @@
 
       <div class="real" id="real">
         <h2 id="realHead">Want it to look like they were really there?</h2>
-        <p class="muted">This is the quick version. Send us the same photos and we make the real one with AI: the light, the shadows and the size all matched, and checked by a person. You see a free preview first. If you love it, it’s $2.99.</p>
+        <p class="muted">This is the quick version. Send us the same photos and we make the real one with AI: the light, the shadows and the size all matched, and checked by a person. You see a free preview first. If you love it, it’s $2.99, and it comes with its own before-and-after video.</p>
         <a class="btn btn-primary" id="toPreview" href="/?from=tool#preview">Get my free preview</a>
       </div>
     </div>
   </div>
+
+  <section class="film">
+    <video data-loop muted loop playsinline preload="none" poster="example.jpg" width="540" height="960" aria-label="Example video: a photo of a dachshund in a blue hat flips over and turns into a wanted poster"><source src="example.mp4" type="video/mp4"></video>
+    <div><h2>Your card can be a video too</h2><p class="muted">Pick a photo, pick a card, then tap “Make it a video, free”. It takes a few seconds, it’s made on your phone, and it’s the right shape for TikTok, Reels and Stories.</p><p class="muted small" style="margin-top:10px;">Frank is our demo dog. The photo is real, the cutout is AI.</p></div>
+  </section>
 
   <section class="ask">
     <h2>Questions</h2>
     <details><summary>Do you get my photo?</summary><p>No. The cutout runs inside your browser. Your photo isn’t uploaded or saved by us. We only get photos you choose to send us for a finished picture.</p></details>
     <details><summary>What does it cost?</summary><p>Nothing, and there’s no sign-up. The finished picture we make for you is the part you can buy, for $2.99, and you can see a free preview first.</p></details>
     <details><summary>It kept a person or the chair. What now?</summary><p>Tap “Draw a box around your pet” and drag over just your pet. For small bits, tap “Erase leftovers” and rub over them. A photo with the whole pet against a plain background works best.</p></details>
+    <details><summary>I don’t see the video button</summary><p>It shows after you pick a photo and one of the cards. A few older phones and browsers can’t make video. The picture works everywhere.</p></details>
     <details><summary>Which photos can I use?</summary><p>Ones you took or have permission to use. Please ask people before you share a picture they’re in.</p></details>
     <p style="margin-top:22px;">Stuck for words? <a href="/pet-new-years-resolutions/">Pick from 42 pet New Year’s resolutions</a>. Work with a rescue? <a href="/for-rescues/">Make free adoption cards</a>.</p>
   </section>
@@ -163,5 +170,7 @@
 <script src="ideas.js?v=1"></script>
 <script src="video.js?v=1"></script>
 <script src="tool.js?v=6"></script>
+<script>/* The example video starts when it comes into view. */
+(function(){ var v=document.querySelectorAll('video[data-loop]'); if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){ v.forEach(function(x){ x.controls=true; }); return; } var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.play().catch(function(){ e.target.controls=true; }); } else { e.target.pause(); } }); },{threshold:.4}); v.forEach(function(x){ o.observe(x); }); })();</script>
 </body>
 </html>
