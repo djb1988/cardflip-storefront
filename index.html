@@ -208,8 +208,10 @@
       <div><label for="pet">Your pet’s name</label><input id="pet" type="text" name="pet_name" maxlength="60" required></div>
       <div><label for="style">What should we make?</label>
         <select id="style" name="style">
-          <option>Put my pet in my photo</option><option>Then and now (use the second photo for the other age)</option><option>Give them a job (we pick a funny one)</option><option>Royal portrait</option><option>Funny scene (surprise me)</option>
+          <option>Put my pet in my photo</option><option>Then and now (use the second photo for the other age)</option><option>Give them a job</option><option>Royal portrait</option><option>Funny scene (surprise me)</option>
         </select></div>
+      <div><label for="notes">Anything we should know? (optional)</label><input id="notes" type="text" name="notes" maxlength="300">
+        <p class="hint">Which job, where they’d sit, or a marking we shouldn’t miss.</p></div>
       <div><label for="email">Where should we send it?</label><input id="email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required></div>
       <label class="check"><input type="checkbox" name="ok_to_show" value="Yes, Cardflip may show my pet photo and portrait on its website, Etsy shop and social pages"><span>Optional: Cardflip may show my pet’s photo and finished picture on its website, Etsy shop and social pages. Your preview is free either way, and you can change your mind any time by email.</span></label>
       <p id="formMsg" role="alert"></p>
@@ -257,6 +259,9 @@
 (function(){
   var FORM_TEST=/[?&]form=test\b/.test(location.search), FORM_ON=false||FORM_TEST;
   if(FORM_ON){ document.getElementById('previewForm').hidden=false; document.getElementById('byEmail').hidden=true; }
+  // With the form on, the two scene buttons open it with that scene already picked, instead of an email.
+  if(FORM_ON){ document.querySelectorAll('[data-start^="scene_"]').forEach(function(a){ a.href='#preview';
+    a.addEventListener('click',function(){ document.getElementById('style').selectedIndex=a.getAttribute('data-start')==='scene_two_ages'?1:2; }); }); }
   function track(n,p){ if(window.gtag){ gtag('event',n,p||{}); } }
   document.querySelectorAll('[data-start]').forEach(function(el){
     el.addEventListener('click',function(){
