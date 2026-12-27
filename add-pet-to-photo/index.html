@@ -18,8 +18,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A bulldog on a magazine cover and two other funny cards">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Google Analytics (property "Cardflip") -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EFNJ6Y3NQW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EFNJ6Y3NQW');</script>
@@ -53,20 +51,20 @@
   .stage canvas.live{touch-action:none;cursor:grab;}
   .stage canvas.erasing{cursor:crosshair;touch-action:none;}
   .cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;background:rgba(255,255,255,.86);}
-  .spin{width:36px;height:36px;border-radius:50%;border:4px solid #eadfd7;border-top-color:var(--accent);animation:s 1s linear infinite;} @keyframes s{to{transform:rotate(360deg);}}
+  .spin{width:36px;height:36px;border-radius:50%;border:4px solid #33333d;border-top-color:var(--accent);animation:s 1s linear infinite;} @keyframes s{to{transform:rotate(360deg);}}
   @media(prefers-reduced-motion:reduce){.spin{animation-duration:4s;}}
-  .bar{width:min(260px,70%);height:8px;border-radius:9px;background:#eadfd7;overflow:hidden;} .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s;}
+  .bar{width:min(260px,70%);height:8px;border-radius:9px;background:#33333d;overflow:hidden;} .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s;}
   .panel{display:grid;gap:18px;}
   .scenes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
-  .scenes button{font:inherit;font-weight:600;font-size:15.5px;line-height:1.25;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid #cfc8c1;background:#fff;color:var(--ink);cursor:pointer;min-height:50px;}
-  .scenes button[aria-pressed=true]{border-color:var(--accent);background:#fdf1ec;}
+  .scenes button{font:inherit;font-weight:600;font-size:15.5px;line-height:1.25;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid #3a3a45;background:#0c0c10;color:var(--ink);cursor:pointer;min-height:50px;}
+  .scenes button[aria-pressed=true]{border-color:var(--accent);background:#2a150c;}
   .scenes .wide{grid-column:1/-1;}
   label:not(.btn),.lab{font-weight:700;font-size:16px;display:block;margin-bottom:7px;}
   input[type=text]{width:100%;font:inherit;padding:11px 14px;border:1px solid #b9b1aa;border-radius:12px;color:var(--ink);background:#fff;}
   input[type=range]{width:100%;accent-color:var(--accent);height:28px;}
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
-  .tools .btn{font-size:15px;padding:9px 15px;} .tools .btn[aria-pressed=true]{border-color:var(--accent);background:#fdf1ec;}
-  #msg{color:#a50e0e;font-weight:600;font-size:15.5px;}
+  .tools .btn{font-size:15px;padding:9px 15px;} .tools .btn[aria-pressed=true]{border-color:var(--accent);background:#2a150c;}
+  #msg{color:#ffb4a0;font-weight:600;font-size:15.5px;}
   #clipV{display:block;width:min(100%,300px);aspect-ratio:9/16;border-radius:16px;background:#202124;}
   .film{display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding-top:40px;} .film video{width:230px;height:auto;aspect-ratio:9/16;border-radius:16px;background:#4a3216;} .film div{flex:1 1 280px;max-width:480px;}
   .real{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px;}
@@ -74,9 +72,10 @@
   .ask{padding-top:40px;} .ask details{border-bottom:1px solid var(--line);padding:15px 0;max-width:720px;} summary{font-weight:700;cursor:pointer;} .ask details p{color:var(--muted);margin-top:8px;}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 </style>
+<link rel="stylesheet" href="/theme.css?v=1">
 </head>
 <body>
-<header><div class="wrap header-in"><a class="logo" href="/">Cardflip<i>.</i></a><nav><a href="/#how">How it works</a><a href="/#prices">Prices</a></nav></div></header>
+<header><div class="wrap header-in"><a class="logo" href="/">Cardflip<i>.</i></a><nav><a href="/#scenes">Scenes</a><a href="/#how">How it works</a><a href="/#prices">Prices</a></nav></div></header>
 <main class="wrap">
   <div class="top">
     <h1>Put your pet in a photo. Free, right here.</h1>

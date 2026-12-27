@@ -8,8 +8,6 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://getcardflip.com/thanks.html">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Google Analytics (property "Cardflip") -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EFNJ6Y3NQW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EFNJ6Y3NQW');</script>
@@ -41,15 +39,24 @@
   footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px;}
   footer p{margin-bottom:8px;}
 </style>
+<link rel="stylesheet" href="/theme.css?v=1">
 </head>
 <body>
-<header><div class="wrap header-in"><a class="logo" href="/">Cardflip<i>.</i></a><nav><a href="/#how">How it works</a><a href="/#prices">Prices</a></nav></div></header>
-<main class="wrap" style="padding-top:48px;padding-bottom:64px;max-width:680px;">
-  <h1 style="font-size:clamp(30px,5vw,44px);line-height:1.08;margin-bottom:14px;">We’ve got your photo.</h1>
-<p style="margin-bottom:14px;">Your free preview will arrive by email within 24 hours, from contact@getcardflip.com. If you don’t see it by then, check your spam folder, then write to us and we’ll look into it.</p>
-  <p style="margin-bottom:26px;">There’s nothing to pay now. If you love the preview, the finished picture is $2.99.</p>
+<header><div class="wrap header-in"><a class="logo" href="/">Cardflip<i>.</i></a><nav><a href="/#scenes">Scenes</a><a href="/#how">How it works</a><a href="/#prices">Prices</a></nav></div></header>
+<main class="wrap" style="padding-top:64px;padding-bottom:80px;max-width:720px;">
+  <div id="free"><h1 style="font-size:clamp(28px,5vw,42px);margin-bottom:16px;">We’ve got your photo.</h1>
+  <p style="margin-bottom:14px;">Your free preview will arrive by email within 24 hours, from contact@getcardflip.com. If you don’t see it by then, check your spam folder, then write to us and we’ll look into it.</p>
+  <p style="margin-bottom:26px;">There’s nothing to pay now. If you love the preview, the finished picture is $2.99.</p></div>
+  <div id="paid" hidden><h1 style="font-size:clamp(28px,5vw,42px);margin-bottom:16px;">Thank you. We’re on it.</h1>
+  <p style="margin-bottom:14px;">We make <span id="what">your finished picture</span>, a person checks it against your photo, and it arrives by email within 24 hours, with its before-and-after video.</p>
+  <p id="code" style="margin-bottom:14px;" hidden></p>
+  <p style="margin-bottom:26px;">Not right? Reply to that email. We remake it free, and refund you if we still can’t get it right.</p></div>
   <a class="btn btn-quiet" href="/">Back to Cardflip</a>
 </main>
+<script>(function(){ var p=new URLSearchParams(location.search).get('paid'), o=null; if(!p){ return; }
+  document.getElementById('free').hidden=true; document.getElementById('paid').hidden=false; if(p==='3'){ document.getElementById('what').textContent='your three pictures'; }
+  try{ o=JSON.parse(localStorage.getItem('cf_order')||'null'); }catch(e){} if(o&&o.code&&Date.now()-o.at<864e5){ var c=document.getElementById('code'); c.textContent='Your order code is '+o.code+'.'; c.hidden=false; }
+  if(window.gtag){ gtag('event','purchase_return',{type:p}); } })();</script>
 <footer>
   <div class="wrap">
     <p><strong>Cardflip</strong> puts your pet anywhere. AI-made, checked by a person, delivered by email.</p>
