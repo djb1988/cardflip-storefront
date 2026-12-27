@@ -1,0 +1,28 @@
+/* Cardflip dark look, Dec 27, 2026. Loaded after each page's own styles, so it wins. Fonts are open source (OFL), kept in /fonts. */
+@font-face{font-family:"Unbounded";src:url(/fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap;}
+@font-face{font-family:"InterV";src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap;}
+:root{color-scheme:dark;--bg:#08080a;--bg2:#0e0e12;--panel:#121217;--panel2:#1a1a21;--line:#26262e;--line2:#3a3a45;--ink:#f7f5f2;--muted:#a9a8b1;--faint:#7d7c87;--soft:#0e0e12;--accent:#ff6a2b;--accent-dark:#ff9358;--hot:linear-gradient(180deg,#ffa24d,#ff5a1f);--green:#7ddc9a;--amber:#ffc46b;--blue:#ff9358;--red:#ff6a2b;--yellow:#ffb02e;--shadow:none;--shadow-sm:none;}
+body{background:var(--bg)!important;color:var(--ink);font-family:"InterV",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;}
+h1,h2{font-family:"Unbounded","InterV",Arial,sans-serif!important;font-weight:700!important;letter-spacing:-.025em!important;text-wrap:balance;}
+h1{line-height:1.12!important;} h2{line-height:1.2!important;}
+h3{font-family:"InterV",Inter,Arial,sans-serif!important;letter-spacing:-.01em!important;}
+a{color:var(--accent-dark);}
+::selection{background:#ff6a2b;color:#140803;}
+:focus-visible{outline:2px solid #ffb27a;outline-offset:3px;}
+header{background:rgba(8,8,10,.86)!important;border-bottom:1px solid #1c1c22!important;position:sticky;top:0;z-index:50;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);}
+.header-in{min-height:62px;}
+.logo,.logo span{font-family:"Unbounded","InterV",sans-serif!important;font-size:19px!important;font-weight:700!important;letter-spacing:-.03em!important;color:var(--ink)!important;text-decoration:none;}
+.logo i{color:var(--accent)!important;font-style:normal;}
+nav a{color:var(--muted);} nav a:hover{color:var(--ink);}
+.btn{border-radius:10px!important;font-weight:700;transition:transform .15s,box-shadow .2s,border-color .2s;}
+.btn-primary{background:var(--hot)!important;color:#190a03!important;border-color:transparent;box-shadow:0 0 0 1px rgba(255,190,130,.35) inset,0 10px 34px -12px rgba(255,106,43,.75);}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(255,210,170,.6) inset,0 14px 40px -10px rgba(255,106,43,.95);}
+.btn-quiet,.btn-ghost{background:transparent!important;color:var(--ink)!important;border-color:var(--line2)!important;}
+.btn-quiet:hover,.btn-ghost:hover{border-color:#fff!important;}
+input[type=text],input[type=email],textarea,select{background:#0c0c10!important;color:var(--ink)!important;border:1px solid var(--line2)!important;border-radius:10px!important;}
+input::placeholder,textarea::placeholder{color:#77767f;}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:#ff6a2b;}
+footer{background:#060607;border-top:1px solid #1c1c22!important;}
+details{border-color:var(--line)!important;}
+.tag{background:rgba(0,0,0,.62)!important;color:#fff!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
