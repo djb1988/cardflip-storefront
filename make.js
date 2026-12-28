@@ -47,11 +47,15 @@
 
   function code(){ var a='ABCDEFGHJKMNPQRSTUVWXYZ23456789', r=new Uint8Array(6); crypto.getRandomValues(r); return 'CF-'+Array.from(r,function(x){ return a[x%a.length]; }).join(''); }
   function payUrl(){ return PAY[paying()]+'?client_reference_id='+encodeURIComponent($('order').value)+'&prefilled_email='+encodeURIComponent($('email').value); }
+  function twice(){ if(paying()!==2){ return false; } var a=[scene==='own'?'':S[scene]?S[scene][0]:'',$('s2').value,$('s3').value].filter(function(x){ return x&&x!=='Surprise me'; }); return a.some(function(x,n){ return a.indexOf(x)!==n; }); }
+  var DUP='You picked the same scene twice. Choose three different ones, or “Surprise me”.';
+  ['s2','s3'].forEach(function(id){ $(id).addEventListener('change',function(){ msg.textContent=twice()?DUP:''; }); });
   function fail(t){ clearTimeout(timer); state='idle'; send.disabled=false; label(); msg.textContent=t; second.disabled=false; where.disabled=false; }
 
   form.addEventListener('submit',async function(e){
     e.preventDefault(); if(state!=='idle'){ return; } msg.textContent='';
     if(!scene){ fail('Pick a scene first, or tap “My own idea”.'); $('strip').scrollIntoView({block:'center'}); return; }
+    if(twice()){ fail(DUP); $('s2').focus(); return; }
     if(ages&&!second.files[0]){ fail('Please add the photo of them at the other age.'); $('more').open=true; return; }
     state='sending'; send.disabled=true; send.textContent='Sending your photo…'; if(busy){ await busy; }
     if((photo.files[0]?photo.files[0].size:0)+(second.files[0]?second.files[0].size:0)>9.5e6){ fail('Those photos are too large to send here. Please pick smaller ones.'); return; }
