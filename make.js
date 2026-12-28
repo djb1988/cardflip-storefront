@@ -95,7 +95,15 @@
   if(location.hash==='#preview'||location.hash==='#make'){ $('make').scrollIntoView(); }
 
   // First screen: change the pair every few seconds.
-  var P=all('.pair'), i=0; if(P.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches){ setInterval(function(){ if(document.hidden){ return; } P[i].classList.remove('on'); i=(i+1)%P.length; P[i].classList.add('on'); },4200); }
+// The first card: a real photo flips into the finished picture, then the next pet comes round.
+  var box=document.getElementById('show'), F=[['earth','Pushed Earth off the shelf.'],['space','Nobody saw who threw it.'],['stadium','Sold out by one cat.'],['long','The back half is on its way.']];
+  if(box&&window.CSS&&CSS.supports('transform-style','preserve-3d')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var step=1, turn=0, flip=document.createElement('div'), faces=['f','b'].map(function(c){ var d=document.createElement('div'); d.className='face '+c; d.innerHTML='<img width="660" height="880" alt=""><b></b><i></i>'; flip.appendChild(d); return d; });
+    flip.className='flip'; flip.setAttribute('aria-hidden','true');
+    var fill=function(d,n){ var f=F[(n>>1)%F.length], ai=n%2===1; d.classList.toggle('ai',ai); d.querySelector('b').textContent=ai?'AI-made example':'Real photo'; d.querySelector('i').textContent=ai?f[1]:'One normal photo.'; var im=d.querySelector('img'); im.src='/scenes/'+(ai?'':'before-')+f[0]+'.webp'; return im.decode?im.decode().catch(function(){}):Promise.resolve(); };
+    var next=function(){ if(document.hidden){ setTimeout(next,1500); return; } step++; turn++; fill(faces[turn%2],step).then(function(){ flip.style.transform='rotateY('+(turn*180)+'deg)'; setTimeout(next,step%2?4000:2300); }); };
+    fill(faces[0],1).then(function(){ box.appendChild(flip); box.classList.add('live'); setTimeout(next,2600); });
+  }
   // The example video plays while it's in view.
   var v=all('video[data-loop]'); if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){ v.forEach(function(x){ x.controls=true; }); return; }
   var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.play().catch(function(){ e.target.controls=true; }); } else { e.target.pause(); } }); },{threshold:.4}); v.forEach(function(x){ o.observe(x); });

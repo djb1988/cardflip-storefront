@@ -46,12 +46,19 @@
   .hero .sub{font-size:18px;color:#cfcdd4;max-width:470px;margin-bottom:22px;}
   .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
   .hero .fine{margin-top:16px;font-size:14.5px;color:var(--muted);}
-  .show{position:relative;width:min(100%,430px);margin:0 auto;aspect-ratio:3/4;}
+  .show{position:relative;width:min(100%,470px);margin:0 auto;aspect-ratio:3/4;}
   .pair{position:absolute;inset:0;opacity:0;transition:opacity .8s;} .pair.on{opacity:1;}
   .pair .big{width:100%;height:100%;object-fit:cover;border-radius:26px;box-shadow:0 0 0 1px #32323b,0 40px 90px -30px rgba(255,106,43,.5);}
   .pair .real{position:absolute;left:-14px;bottom:-16px;width:35%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:5px solid #fff;transform:rotate(-5deg);box-shadow:0 18px 40px rgba(0,0,0,.7);}
   .show .lab{position:absolute;z-index:2;font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 12px;}
   .show .l1{left:-22px;bottom:calc(32.8% - 26px);background:#fff;color:#111;transform:rotate(-5deg);} .show .l2{right:14px;top:14px;background:rgba(0,0,0,.65);color:#fff;}
+  /* the card flips from the real photo to the finished picture */
+  .show{perspective:1700px;} .flip{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .95s cubic-bezier(.3,.05,.2,1);z-index:3;}
+  .flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;} .flip .face.b{transform:rotateY(180deg);}
+  .flip .face img{width:100%;height:100%;object-fit:cover;border-radius:26px;box-shadow:0 0 0 1px #32323b,0 40px 90px -30px rgba(255,106,43,.5);}
+  .flip .face b{position:absolute;left:16px;top:16px;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;background:#fff;color:#111;} .flip .face.ai b{background:var(--hot);color:#190a03;}
+  .flip .face i{position:absolute;left:0;right:0;bottom:0;padding:90px 20px 20px;border-radius:0 0 26px 26px;background:linear-gradient(transparent,rgba(0,0,0,.8));font:700 19px/1.25 "Unbounded",sans-serif;color:#fff;}
+  .show.live .pair,.show.live>.lab{visibility:hidden;}
   @media(max-width:640px){.show{width:78%;} .show .l1{bottom:calc(32.8% - 22px);font-size:11px;padding:4px 9px;}}
   @media(min-width:900px){.hero .wrap{grid-template-columns:1.12fr .88fr;gap:50px;padding-top:44px;padding-bottom:64px;} .hero h1{font-size:clamp(48px,5vw,70px);}}
   /* scene cards */
@@ -95,6 +102,11 @@
   .line{list-style:none;display:grid;gap:14px;margin:4px 0 24px;} .line li{display:grid;grid-template-columns:26px 1fr;gap:12px;color:#d6d4db;} .line li:before{content:"";width:12px;height:12px;border-radius:50%;margin:6px 0 0 6px;border:2px solid #55555f;} .line li.ok:before{background:var(--accent);border-color:var(--accent);}
   /* the rest */
   .steps{display:grid;gap:16px;list-style:none;} @media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr);}} .steps li{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:24px;} .steps h3{font-size:19px;margin:14px 0 6px;} .steps p{color:var(--muted);font-size:15.5px;}
+  .steps .pic{position:relative;height:230px;margin:-8px -8px 20px;border-radius:14px;background:radial-gradient(120% 90% at 50% 100%,#2a1509,#0c0c10 70%);display:flex;align-items:center;justify-content:center;gap:12px;overflow:hidden;} .steps .pic img{width:auto;height:178px;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px #3a3a45,0 20px 40px -14px #000;}
+  .steps .two-up img:first-child{transform:rotate(-4deg);} .steps .two-up img:last-child{transform:rotate(4deg);} .steps .plus{width:36px;height:36px;margin:0 -24px;z-index:2;border-radius:50%;background:var(--hot);color:#190a03;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;}
+  .steps .chips{position:absolute;left:0;right:0;bottom:14px;display:flex;gap:7px;justify-content:center;} .steps .chips i{font-style:normal;font-weight:700;font-size:12.5px;padding:5px 11px;border-radius:999px;background:rgba(8,8,10,.86);color:#fff;box-shadow:0 0 0 1px #4a4a57;} .steps .chips i:before{content:"✓ ";color:var(--accent);}
+  .steps .done1 img{height:auto;width:62%;margin-top:64px;} .steps .get{position:absolute;bottom:16px;background:var(--hot);color:#190a03;font-weight:800;font-size:14px;border-radius:10px;padding:9px 16px;}
+  .faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:17px;} .faq summary::-webkit-details-marker{display:none;} .faq summary:after{content:"+";flex:none;font-weight:500;font-size:24px;line-height:1;color:var(--accent);transition:transform .2s;} .faq details[open] summary:after{transform:rotate(45deg);}
   .own{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;} @media(min-width:900px){.own{grid-template-columns:repeat(4,1fr);gap:18px;}} .own figure{position:relative;} .own img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:18px;} .own .tag{position:absolute;left:9px;top:9px;font-size:10.5px;font-weight:600;border-radius:999px;padding:3px 8px;} .own figcaption{font-size:15px;font-weight:600;margin-top:9px;}
   .vid{display:grid;gap:30px;align-items:center;} @media(min-width:800px){.vid{grid-template-columns:260px 1fr;gap:56px;}} .vid video{width:min(260px,72vw);height:auto;aspect-ratio:9/16;border-radius:24px;box-shadow:0 0 0 1px #32323b;background:#15151a;}
   .plans{display:grid;gap:16px;} @media(min-width:860px){.plans{grid-template-columns:repeat(3,1fr);}} .plan{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:26px;display:flex;flex-direction:column;} .plan.hot{border-color:var(--accent);box-shadow:0 0 60px -26px var(--accent);} .plan h3{font-size:17px;} .plan .p{font-family:"Unbounded",sans-serif;font-weight:700;font-size:40px;letter-spacing:-.03em;margin:8px 0 2px;} .plan ul{list-style:none;margin:16px 0 22px;display:grid;gap:9px;color:#d0ced6;font-size:15.5px;} .plan li{padding-left:22px;position:relative;} .plan li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800;} .plan .btn{margin-top:auto;padding:14px;}
@@ -213,9 +225,9 @@
   <h2>How it works</h2>
   <p class="lead">One photo in, one ridiculous picture out.</p>
   <ol class="steps">
-    <li><span class="n">1</span><h3>Pick a scene, add a photo</h3><p>Choose one of ours or write your own. One clear photo of your pet is enough.</p></li>
-    <li><span class="n">2</span><h3>We make it and check it</h3><p>AI makes the picture. Then a person checks the eyes, ears and markings against your photo. That’s why it takes up to 24 hours.</p></li>
-    <li><span class="n">3</span><h3>Love it? It’s $2.99</h3><p>You get the finished picture without the watermark, and a short before-and-after video of it. Yours to keep and post.</p></li>
+    <li><div class="pic two-up"><img src="/scenes/before-long.webp" width="660" height="880" loading="lazy" alt="A real photo of a dachshund on a sofa"><span class="plus" aria-hidden="true">+</span><img src="/scenes/surf.webp" width="660" height="880" loading="lazy" alt="AI-made example of a scene to pick: a corgi surfing"></div><span class="n">1</span><h3>Pick a scene, add a photo</h3><p>Choose one of ours or write your own. One clear photo of your pet is enough.</p></li>
+    <li><div class="pic check"><img src="/scenes/before-earth.webp" width="660" height="880" loading="lazy" alt="A real photo of a long-haired tabby cat"><img src="/scenes/earth.webp" width="660" height="880" loading="lazy" alt="AI-made example: the same cat in space"><span class="chips" aria-hidden="true"><i>Eyes</i><i>Ears</i><i>Markings</i></span></div><span class="n">2</span><h3>We make it and check it</h3><p>AI makes the picture. Then a person checks the eyes, ears and markings against your photo. That’s why it takes up to 24 hours.</p></li>
+    <li><div class="pic done1"><img src="/scenes/space.webp" width="660" height="880" loading="lazy" alt="AI-made example: a ginger dog floating above Earth in a space suit"><span class="get" aria-hidden="true">Picture + video</span></div><span class="n">3</span><h3>Love it? It’s $2.99</h3><p>You get the finished picture without the watermark, and a short before-and-after video of it. Yours to keep and post.</p></li>
   </ol>
 </div></section>
 
@@ -269,6 +281,6 @@
   <p><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a></p>
 </div></footer>
 <script>window.CF_SCENES={booked:['Booked','Booked: a guilty police lineup photo, feathers on the nose'],boss:['The boss','The boss: behind a huge desk at night, very disappointed'],getaway:['Getaway driver','Getaway driver: at the wheel with a back seat full of stolen biscuits'],spa:['Spa day','Spa day: bubble bath, towel turban, cucumber on one eye'],gym:['Leg day','Leg day: lifting a huge barbell in a gritty gym'],sushi:['Sushi chef','Sushi chef: behind the counter, one piece missing'],earth:['Earth, meet paw','Earth, meet paw: in space, about to push Earth off the shelf'],surf:['Big wave','Big wave: surfing a huge wave in sunglasses'],salon:['Salon day','Salon day: in curlers under the dryer, gossiping'],stadium:['If it fits','If it fits: gigantic, squeezed into a stadium'],long:['The long walk','The long walk: the longest pet on the street'],space:['Fetch, in orbit','Fetch, in orbit: in a space suit after a tennis ball']};</script>
-<script src="/make.js?v=4"></script>
+<script src="/make.js?v=5"></script>
 </body>
 </html>

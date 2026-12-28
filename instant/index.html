@@ -83,17 +83,19 @@
       <p class="hint">Send only photos you may use. Your photo goes to our AI picture service to make the picture, and we don’t keep it. The picture is stored for 30 days, or until you delete it. <a href="/instant/privacy.html">Privacy</a></p>
     </form>
     <div id="result" hidden tabindex="-1"><h2 id="resHead">Here’s your pet.</h2><p class="lead" id="resText" style="margin-bottom:18px;"></p>
-      <div class="act"><button class="btn btn-primary" id="buy"></button><button class="btn btn-quiet" id="again">Try another scene or photo</button><button class="btn btn-quiet" id="save">Log in to keep it on all your devices</button></div>
-      <p class="hint">You get this same picture, full size, without the watermark. Pay once, no subscription.</p>
+      <div class="act"><button class="btn btn-primary" id="buy"></button><button class="btn btn-quiet" id="film">Get the before-and-after video, free</button><button class="btn btn-quiet" id="again">Try another scene or photo</button><button class="btn btn-quiet" id="save">Log in to keep it on all your devices</button></div>
+      <p class="msg" id="vmsg" role="alert"></p>
+      <p class="hint">You get this same picture, full size, without the watermark, and the video without it too. Pay once, no subscription.</p>
       <p class="hint">Doesn’t look like your pet? Don’t buy it. <a href="/#make">Have a person make one instead</a>, free to look at, by email within 24 hours.</p></div>
   </section>
   <section id="mine" hidden><h2>My pictures</h2><p class="lead" id="mineText"></p><p class="msg" id="mineMsg" role="alert"></p><div class="grid" id="grid"></div>
     <p style="margin-top:22px;"><button class="linky" id="back" type="button">Make another picture</button> &nbsp; <button class="linky" id="out" type="button" hidden>Log out</button> &nbsp; <button class="linky" id="wipe" type="button">Delete my account and pictures</button></p></section>
   <div class="facts" id="facts"><div><b>You see it first</b><p>What you see is what you get. The watermark comes off after you pay, and nothing else changes.</p></div><div><b>Checked, then up to you</b><p>Software compares each picture with your photo before showing it. It can miss things, so look closely at the face and markings.</p></div><div><b>A person is still here</b><p>Something wrong after you’ve paid? Write to <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a>. We remake it free or refund you.</p></div></div>
 </main>
+<dialog id="vdlg"><h2>Your video</h2><video id="vid" playsinline loop controls muted style="display:block;width:100%;max-height:58vh;border-radius:14px;background:#000;margin:12px 0;"></video><p class="hint" id="vidNote"></p><p class="msg" id="vidMsg" role="alert"></p><button class="btn btn-primary" id="vidGet" type="button" style="width:100%;margin-top:14px;">Save the video</button><button class="btn btn-quiet" id="vidShare" type="button" style="width:100%;margin-top:10px;" hidden>Share it</button><p style="text-align:center;margin-top:12px;"><button type="button" class="linky" id="vidNo">Close</button></p></dialog>
 <dialog id="dlg"><form id="logForm" method="dialog"><h2 id="dlgHead">Log in or sign up</h2><p class="hint" id="dlgText" style="margin:0 0 16px;">No password. We email you a 6-digit code.</p><div id="stepMail"><label class="f" for="email">Your email</label><input type="email" id="email" autocomplete="email" placeholder="you@example.com"></div><div id="stepCode" hidden><label class="f" for="code">The code we sent</label><input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div><p class="msg" id="dlgMsg" role="alert"></p><button class="btn btn-primary" id="dlgGo" style="width:100%;margin-top:14px;">Send my code</button><p style="text-align:center;margin-top:12px;"><button type="button" class="linky" id="dlgNo">Close</button></p></form></dialog>
 <footer><div class="wrap"><p><strong>Cardflip</strong> puts your pet anywhere. All pictures are made with AI.</p><p>Questions: <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a></p><p><a href="/terms.html">Terms</a> · <a href="/instant/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a></p></div></footer>
 <script>window.CF_API=/(^|\.)getcardflip\.com$/.test(location.hostname)?'':location.origin;</script>
-<script src="/instant/app.js?v=3"></script>
+<script src="/instant/app.js?v=6"></script>
 </body>
 </html>
