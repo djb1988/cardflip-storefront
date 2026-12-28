@@ -26,3 +26,12 @@ footer{background:#060607;border-top:1px solid #1c1c22!important;}
 details{border-color:var(--line)!important;}
 .tag{background:rgba(0,0,0,.62)!important;color:#fff!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+/* The photo form on the other pages (request.js) */
+[data-request]{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:20px;margin:18px 0 26px;text-align:left;}
+.first [data-request]{border:0;padding:0;background:none;margin:14px 0 0;}
+.rq{display:grid;gap:16px;} .rq[hidden],.rq-done[hidden],[data-request] iframe[hidden]{display:none!important;} .rq-hp{position:absolute;left:-9999px;}
+.rq label{display:block;font-weight:600;font-size:15px;margin-bottom:6px;} .rq input[type=text],.rq input[type=email],.rq textarea{width:100%;font:inherit;padding:12px 14px;}
+.rq-photos,.rq-row{display:grid;gap:12px;} @media(min-width:620px){.rq-photos,.rq-row{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}}
+.rq .rq-drop{position:relative;display:flex;gap:13px;align-items:center;border:1.5px dashed #4a4a57;border-radius:14px;padding:14px;margin:0;background:#0c0c10;cursor:pointer;font-weight:400;} .rq-drop:hover,.rq-drop:focus-within,.rq-drop.has{border-color:var(--accent);}
+.rq-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;} .rq-drop img{width:46px;height:56px;object-fit:cover;border-radius:8px;} .rq-drop i{flex:none;width:44px;height:44px;border-radius:11px;background:#1d1d25;color:var(--accent);font-style:normal;font-size:25px;display:flex;align-items:center;justify-content:center;} .rq-drop.has i{display:none;} .rq-drop b{display:block;font-size:15.5px;} .rq-drop span span{color:var(--muted);font-size:14px;}
+.rq-msg{color:#ffb4a0;font-weight:600;font-size:15px;} .rq-msg:empty{display:none;} .rq-hint{color:var(--muted);font-size:14px;margin:0;} .rq-done h3{font-size:24px;margin-bottom:8px;} .rq-done p{margin-bottom:14px;} .rq-code{font-weight:700;color:var(--accent-dark);}

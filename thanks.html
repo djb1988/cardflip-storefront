@@ -39,7 +39,7 @@
   footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px;}
   footer p{margin-bottom:8px;}
 </style>
-<link rel="stylesheet" href="/theme.css?v=1">
+<link rel="stylesheet" href="/theme.css?v=2">
 </head>
 <body>
 <header><div class="wrap header-in"><a class="logo" href="/">Cardflip<i>.</i></a><nav><a href="/#scenes">Scenes</a><a href="/#how">How it works</a><a href="/#prices">Prices</a></nav></div></header>
@@ -54,7 +54,7 @@
   <a class="btn btn-quiet" href="/">Back to Cardflip</a>
 </main>
 <script>(function(){ var p=new URLSearchParams(location.search).get('paid'), o=null; if(!p){ return; }
-  document.getElementById('free').hidden=true; document.getElementById('paid').hidden=false; if(p==='3'){ document.getElementById('what').textContent='your three pictures'; }
+  document.title='Thank you | Cardflip'; document.getElementById('free').hidden=true; document.getElementById('paid').hidden=false; if(p==='3'){ document.getElementById('what').textContent='your three pictures'; }
   try{ o=JSON.parse(localStorage.getItem('cf_order')||'null'); }catch(e){} if(o&&o.code&&Date.now()-o.at<864e5){ var c=document.getElementById('code'); c.textContent='Your order code is '+o.code+'.'; c.hidden=false; }
   if(window.gtag){ gtag('event','purchase_return',{type:p}); } })();</script>
 <footer>

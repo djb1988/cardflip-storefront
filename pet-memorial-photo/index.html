@@ -49,7 +49,7 @@
   footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px;}
   footer p{margin-bottom:8px;}
 </style>
-<link rel="stylesheet" href="/theme.css?v=1">
+<link rel="stylesheet" href="/theme.css?v=2">
 </head>
 <body>
 <header><div class="wrap header-in"><a class="logo" href="/">Cardflip<i>.</i></a><nav><a href="/#scenes">Scenes</a><a href="/#how">How it works</a><a href="/#prices">Prices</a></nav></div></header>
@@ -60,14 +60,14 @@
   <h2>Pictures we can try to make</h2>
   <ul style="margin:0 0 26px 22px;"><li style="margin-bottom:8px;">Your pet in a family photo from a day they weren’t there.</li><li style="margin-bottom:8px;">The two of you together, if you were always the one behind the camera.</li><li style="margin-bottom:8px;">Your pet at home, in the spot they always chose.</li><li style="margin-bottom:8px;">Your old dog or cat beside the puppy or kitten they once were.</li></ul>
   <h2>The photos you have are probably enough</h2>
-  <p style="margin-bottom:26px;">An old phone picture is fine, and so is a clear phone photo of a print. One where you can see their eyes and their markings helps most. If you have a few, send them all, because each one shows something the others don’t. If none of them is clear enough, we’ll tell you, and you won’t have paid anything.</p>
+  <p style="margin-bottom:26px;">An old phone picture is fine, and so is a clear phone photo of a print. One where you can see their eyes and their markings helps most. If you have a few, send up to three, because each one shows something the others don’t. If none of them is clear enough, we’ll tell you, and you won’t have paid anything.</p>
   <h2>What this is, and what it isn’t</h2>
   <p style="margin-bottom:26px;">It’s a new picture made with AI, so it shows a moment that didn’t happen. Some people find that a comfort, and some don’t. Both are fine. A person looks at every picture before you see it, and we label it as AI-made. Small things can still be off, like the tip of an ear or a patch of white. You knew them best, so tell us and we’ll fix it.</p>
   <h2>If it’s for someone else</h2>
   <p style="margin-bottom:26px;">You may want to ask them first, or see the preview yourself and decide later. Not everyone wants a new picture soon after a loss.</p>
   <h2>When you’re ready</h2>
   <p style="margin-bottom:16px;">Send the photos, their name, and where you’d like to see them. We’ll email a preview within 24 hours. It’s free, it has a watermark on it, and you don’t have to do anything after that.</p>
-  <a class="btn btn-quiet" data-e="memorial_email" href="mailto:contact@getcardflip.com?subject=A%20photo%20of%20a%20pet%20I%20miss&amp;body=Their%20name%3A%0A%0AWhere%20I%27d%20like%20to%20see%20them%3A%0A%0AI%27ve%20attached%20the%20photos%20I%20have.">Email their photos</a>
+  <div data-request="memorial" id="send"></div>
   <p style="margin:18px 0 0;">If you’d like to keep it, the finished picture is $2.99, sent by email as a digital file. The price is $4.99 for orders from February. Each extra pet or person we add is $2.99, and anyone already in your photo is free. If it doesn’t look like them, we remake it free, and if we still can’t get it right, we refund you. If you haven’t heard from us within 24 hours, message <a href="https://www.instagram.com/getcardflip/">@getcardflip on Instagram</a>.</p>
   <p class="lead" style="font-size:15px;margin-top:26px;margin-bottom:0;">Please send only photos you took or have permission to use. We use them only for your picture, never show them without your written OK, and delete our copies after delivery. <a href="/privacy.html">Privacy</a></p>
   <script>document.querySelectorAll('[data-e]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag){gtag('event','preview_start',{place:a.getAttribute('data-e')});}});});</script>
@@ -79,5 +79,6 @@
     <p><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a></p>
   </div>
 </footer>
+<script src="/request.js?v=1"></script>
 </body>
 </html>

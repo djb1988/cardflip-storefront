@@ -57,7 +57,7 @@
     if((photo.files[0]?photo.files[0].size:0)+(second.files[0]?second.files[0].size:0)>9.5e6){ fail('Those photos are too large to send here. Please pick smaller ones.'); return; }
     if(scene!=='own'){ where.value=S[scene][1]; }
     var pay=paying(); if(!$('order').value){ $('order').value=code(); }
-    $('subject').value=(pay?'Pay now request ':'Free preview request ')+$('order').value;
+    $('subject').value='Free preview request'+(pay===2?', PAY NOW THREE':pay?', PAY NOW':'')+', '+$('order').value;
     try{ localStorage.setItem('cf_order',JSON.stringify({code:$('order').value,pet:$('pet').value,at:Date.now()})); }catch(x){}
     track('preview_submit',{scene:scene,type:pay?(pay===2?'pay_three':'pay_now'):'free'});
     if(!second.files[0]){ second.disabled=true; }
