@@ -32,7 +32,7 @@
 
   /* Header — same as homepage */
   header{border-bottom:1px solid var(--line); background:rgba(255,255,255,.92); position:sticky; top:0; z-index:20; backdrop-filter:blur(10px);}
-  .header-in{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px 0;}
+  .header-in{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px 20px;}
   .logo{font-family:"Inter Tight",sans-serif; font-size:22px; font-weight:800; letter-spacing:-.6px; text-decoration:none; color:var(--ink); white-space:nowrap;}
   .logo i{font-style:normal; color:var(--accent);}
   nav{display:flex; align-items:center; flex-wrap:nowrap; min-width:0;}
@@ -76,7 +76,7 @@
   .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:30px 28px; display:flex; flex-direction:column; gap:10px; box-shadow:var(--shadow-sm); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
   .card:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--line2);}
   .card .mark{width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"Inter Tight",sans-serif; font-size:22px; font-weight:800; color:#fff; margin-bottom:4px;}
-  .mark-car{background:#1a73e8;} .mark-boat{background:#188038;}
+  .mark-car{background:linear-gradient(180deg,#ff9a3d,#ff5a1f);} .mark-boat{background:linear-gradient(180deg,#ff9a3d,#ff5a1f);}
   .card h3{font-size:22px; font-weight:700; letter-spacing:-.3px;}
   .card p{color:var(--muted); font-size:15.5px; flex:1;}
   .card .btn{align-self:flex-start;}
@@ -146,7 +146,7 @@
 <section>
   <div class="wrap">
 <h2>Pick your flex</h2>
-    <p class="section-sub">Two tools, one idea: your machine, in a moment bigger than the driveway. <span class="badge badge-live">Live now</span></p>
+    <p class="section-sub">Two tools, one idea: your machine, in a moment bigger than the driveway.</p>
     <div class="grid">
       <article class="card">
         <div class="mark mark-car" aria-hidden="true">C</div>
