@@ -76,7 +76,7 @@
       b.className='btn '+(p.paid?'btn-primary':'btn-quiet'); b.textContent=p.paid?'Download':me.credits?'Use a paid picture':'Remove watermark, '+me.offer.price; b.onclick=function(){ p.paid?get(p.id).catch(function(e){ $('mineMsg').textContent=e.message; }):buy(p.id,$('mineMsg')); };
       x.className='linky'; x.textContent='Delete'; x.style.fontSize='14px'; x.onclick=async function(){ if(x.dataset.sure){ await api('DELETE','pic/'+p.id); forget(p.id); return mine(); } x.dataset.sure=1; x.textContent='Tap again to delete for good'; };
       var v=document.createElement('button'); v.className='btn btn-quiet'; v.textContent='Make the video'; v.onclick=function(){ film(p,v,$('mineMsg')); };
-      c.append(i,t,b,v,x); $('grid').append(c); show(i,p.id,p.paid).catch(function(){ }); });
+      c.append(i,t,b,v,x); $('grid').append(c); i.style.opacity=0; show(i,p.id,p.paid).catch(function(){ }).then(function(){ i.style.opacity=1; }); });
     scrollTo(0,0); }
   function make(){ $('msg').textContent=''; $('mine').hidden=true; $('maker').hidden=$('facts').hidden=false; document.querySelector('.top').hidden=false; $('top').textContent=''; }
   function nav(){ $('navLog').hidden=!!(me&&me.email); }
@@ -89,7 +89,7 @@
   $('navLog').onclick=$('save').onclick=ask; $('dlgNo').onclick=function(){ $('dlg').close(); };
   $('logForm').onsubmit=async function(e){ e.preventDefault(); if(wait){ return; } wait=true; $('dlgMsg').textContent=''; try{
       if($('stepCode').hidden){ await api('POST','code',{email:$('email').value}); $('stepMail').hidden=true; $('stepCode').hidden=false; $('dlgGo').textContent='Log in'; $('dlgText').textContent='We sent a code to '+$('email').value.trim()+'. It works for 10 minutes. Check spam too.'; $('code').focus(); }
-      else { var r=await api('POST','login',{email:$('email').value,code:$('code').value}); mem('cf_session',r.token); $('dlg').close(); track('login'); me=await api('GET','me'); nav(); if(last){ result(); } else { await mine(); } }
+      else { var r=await api('POST','login',{email:$('email').value,code:$('code').value}); mem('cf_session',r.token); $('dlg').close(); track('login'); me=await api('GET','me'); nav(); if(last&&$('mine').hidden){ result(); } else { await mine(); } }
     }catch(x){ $('dlgMsg').textContent=x.message; } wait=false; };
 
   // Start.
