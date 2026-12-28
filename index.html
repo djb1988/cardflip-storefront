@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Put Your Pet Anywhere | Cardflip</title>
-<meta name="description" content="Pick a funny scene, add one photo of your pet, and see a free preview before you pay. AI-made, checked by a person. $2.99 if you love it.">
+<script>/* Links from our videos, like /?scene=spa#make, open the instant page with that scene. */(function(){var q=new URLSearchParams(location.search);if(/^(booked|boss|getaway|spa|gym|sushi|earth|surf|salon|stadium|long|space)$/.test(q.get('scene')||'')&&!q.get('where')){location.replace('/instant/'+location.search);}})();</script>
+<meta name="description" content="Pick a funny scene, add one photo of your pet, and see it in about a minute. Free to look. $2.99 if you love it.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://getcardflip.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cardflip">
 <meta property="og:title" content="Put your pet anywhere.">
-<meta property="og:description" content="Pick a funny scene, add one photo of your pet, and see a free preview before you pay. AI-made, checked by a person. $2.99 if you love it.">
+<meta property="og:description" content="Pick a funny scene, add one photo of your pet, and see it in about a minute. Free to look. $2.99 if you love it.">
 <meta property="og:url" content="https://getcardflip.com/">
 <meta property="og:image" content="https://getcardflip.com/share-scenes.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -118,13 +119,13 @@
 <link rel="stylesheet" href="/theme.css?v=2">
 </head>
 <body>
-<header><div class="wrap header-in"><a class="logo" href="/">Cardflip<i>.</i></a><nav><a href="#scenes">Scenes</a><a href="#how">How it works</a><a href="#prices">Prices</a><a class="btn btn-primary" href="#make" data-start="header">Try it free</a></nav></div></header>
+<header><div class="wrap header-in"><a class="logo" href="/">Cardflip<i>.</i></a><nav><a href="#scenes">Scenes</a><a href="#how">How it works</a><a href="#prices">Prices</a><a class="btn btn-primary" href="/instant/" data-start="header">Try it free</a></nav></div></header>
 <main>
 <div class="hero"><div class="wrap">
   <div>
     <h1><span class="o">Put your pet</span><span class="f">anywhere.</span></h1>
-    <p class="sub">Pick a scene. Add one photo. We make a picture of your dog or cat doing something ridiculous.</p>
-    <div class="row"><a class="btn btn-primary" href="#make" data-start="hero_button">Try it free</a><a class="btn btn-quiet" href="#scenes">See the scenes</a></div>
+    <p class="sub">Pick a scene. Add one photo. In about a minute, see your dog or cat doing something ridiculous.</p>
+    <div class="row"><a class="btn btn-primary" href="/instant/" data-start="hero_button">Try it free</a><a class="btn btn-quiet" href="#scenes">See the scenes</a></div>
     <p class="fine">See it before you pay. $2.99 if you love it. No account needed.</p>
   </div>
   <!-- Each pair: a real free-to-use photo (CC0, WordPress Photo Directory) and the picture AI made from it. -->
@@ -140,26 +141,26 @@
 
 <section id="scenes"><div class="wrap">
   <h2>Pick a scene</h2>
-  <p class="lead">Dogs, cats, any breed. Tap one and add your photo. Or <a href="#make" data-pick="own">write your own idea</a>. A small photo in the corner is the real pet we started from.</p>
+  <p class="lead">Dogs, cats, any breed. Tap one, add your photo and see it right away. Or <a href="#make" data-pick="own">write your own idea</a>. A small photo in the corner is the real pet we started from.</p>
   <div class="cards">
-      <a class="card" href="#make" data-pick="booked"><img src="/scenes/booked.webp" width="660" height="880" fetchpriority="low" alt="AI-made example: a guilty husky with feathers on his nose in a police lineup"><span class="tag">AI-made example</span><span class="cap"><b>Booked</b><i>The pillow had it coming.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
-      <a class="card" href="#make" data-pick="boss"><img src="/scenes/boss.webp" width="660" height="880" fetchpriority="low" alt="AI-made example: a furious-looking white Persian cat in a tie behind a huge desk"><span class="tag">AI-made example</span><span class="cap"><b>The boss</b><i>We need to talk about dinner.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
-      <a class="card" href="#make" data-pick="earth"><img src="/scenes/earth.webp" width="660" height="880" loading="lazy" alt="AI-made example: a long-haired tabby cat in space with one paw on planet Earth"><img class="real" src="/scenes/real-earth.webp" width="400" height="500" loading="lazy" alt="The real photo of the cat it was made from"><span class="tag">AI-made example</span><span class="cap"><b>Earth, meet paw</b><i>It was too close to the edge.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
-      <a class="card" href="#make" data-pick="getaway"><img src="/scenes/getaway.webp" width="660" height="880" fetchpriority="low" alt="AI-made example: a wide-eyed pug in a beanie driving a car full of dog biscuits"><span class="tag">AI-made example</span><span class="cap"><b>Getaway driver</b><i>Nobody saw any biscuits.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
-      <a class="card" href="#make" data-pick="long"><img src="/scenes/long.webp" width="660" height="880" loading="lazy" alt="AI-made example: a dachshund whose body stretches all the way down the street"><img class="real" src="/scenes/real-long.webp" width="400" height="500" loading="lazy" alt="The real photo of the dachshund it was made from"><span class="tag">AI-made example</span><span class="cap"><b>The long walk</b><i>The front half left ten minutes ago.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
-      <a class="card" href="#make" data-pick="spa"><img src="/scenes/spa.webp" width="660" height="880" fetchpriority="low" alt="AI-made example: a Sphynx cat in a bubble bath with a towel on its head and cucumber on one eye"><span class="tag">AI-made example</span><span class="cap"><b>Spa day</b><i>Do not disturb. Do not even look.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
-      <a class="card" href="#make" data-pick="gym"><img src="/scenes/gym.webp" width="660" height="880" loading="lazy" alt="AI-made example: a French bulldog in red shorts lifting a barbell"><span class="tag">AI-made example</span><span class="cap"><b>Leg day</b><i>Lifts. Mostly things off the counter.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
-      <a class="card" href="#make" data-pick="sushi"><img src="/scenes/sushi.webp" width="660" height="880" loading="lazy" alt="AI-made example: a black cat dressed as a sushi chef beside a plate with one piece missing"><span class="tag">AI-made example</span><span class="cap"><b>Sushi chef</b><i>There were four pieces.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
-      <a class="card" href="#make" data-pick="stadium"><img src="/scenes/stadium.webp" width="660" height="880" loading="lazy" alt="AI-made example: a giant orange cat curled up inside a stadium"><img class="real" src="/scenes/real-stadium.webp" width="400" height="500" loading="lazy" alt="The real photo of the cat it was made from"><span class="tag">AI-made example</span><span class="cap"><b>If it fits</b><i>60,000 seats, sold out by one cat.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
-      <a class="card" href="#make" data-pick="surf"><img src="/scenes/surf.webp" width="660" height="880" loading="lazy" alt="AI-made example: a corgi in sunglasses surfing a huge wave"><span class="tag">AI-made example</span><span class="cap"><b>Big wave</b><i>Short legs. Huge ocean.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
-      <a class="card" href="#make" data-pick="salon"><img src="/scenes/salon.webp" width="660" height="880" loading="lazy" alt="AI-made example: an Afghan hound with curlers under a salon hair dryer"><span class="tag">AI-made example</span><span class="cap"><b>Salon day</b><i>You didn’t hear it from me.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
-      <a class="card" href="#make" data-pick="space"><img src="/scenes/space.webp" width="660" height="880" loading="lazy" alt="AI-made example: a ginger dog in a space suit chasing a tennis ball above Earth"><img class="real" src="/scenes/real-space.webp" width="400" height="500" loading="lazy" alt="The real photo of the dog it was made from"><span class="tag">AI-made example</span><span class="cap"><b>Fetch, in orbit</b><i>Who threw it?</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
+      <a class="card" href="/instant/?scene=booked"><img src="/scenes/booked.webp" width="660" height="880" fetchpriority="low" alt="AI-made example: a guilty husky with feathers on his nose in a police lineup"><span class="tag">AI-made example</span><span class="cap"><b>Booked</b><i>The pillow had it coming.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
+      <a class="card" href="/instant/?scene=boss"><img src="/scenes/boss.webp" width="660" height="880" fetchpriority="low" alt="AI-made example: a furious-looking white Persian cat in a tie behind a huge desk"><span class="tag">AI-made example</span><span class="cap"><b>The boss</b><i>We need to talk about dinner.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
+      <a class="card" href="/instant/?scene=earth"><img src="/scenes/earth.webp" width="660" height="880" loading="lazy" alt="AI-made example: a long-haired tabby cat in space with one paw on planet Earth"><img class="real" src="/scenes/real-earth.webp" width="400" height="500" loading="lazy" alt="The real photo of the cat it was made from"><span class="tag">AI-made example</span><span class="cap"><b>Earth, meet paw</b><i>It was too close to the edge.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
+      <a class="card" href="/instant/?scene=getaway"><img src="/scenes/getaway.webp" width="660" height="880" fetchpriority="low" alt="AI-made example: a wide-eyed pug in a beanie driving a car full of dog biscuits"><span class="tag">AI-made example</span><span class="cap"><b>Getaway driver</b><i>Nobody saw any biscuits.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
+      <a class="card" href="/instant/?scene=long"><img src="/scenes/long.webp" width="660" height="880" loading="lazy" alt="AI-made example: a dachshund whose body stretches all the way down the street"><img class="real" src="/scenes/real-long.webp" width="400" height="500" loading="lazy" alt="The real photo of the dachshund it was made from"><span class="tag">AI-made example</span><span class="cap"><b>The long walk</b><i>The front half left ten minutes ago.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
+      <a class="card" href="/instant/?scene=spa"><img src="/scenes/spa.webp" width="660" height="880" fetchpriority="low" alt="AI-made example: a Sphynx cat in a bubble bath with a towel on its head and cucumber on one eye"><span class="tag">AI-made example</span><span class="cap"><b>Spa day</b><i>Do not disturb. Do not even look.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
+      <a class="card" href="/instant/?scene=gym"><img src="/scenes/gym.webp" width="660" height="880" loading="lazy" alt="AI-made example: a French bulldog in red shorts lifting a barbell"><span class="tag">AI-made example</span><span class="cap"><b>Leg day</b><i>Lifts. Mostly things off the counter.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
+      <a class="card" href="/instant/?scene=sushi"><img src="/scenes/sushi.webp" width="660" height="880" loading="lazy" alt="AI-made example: a black cat dressed as a sushi chef beside a plate with one piece missing"><span class="tag">AI-made example</span><span class="cap"><b>Sushi chef</b><i>There were four pieces.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
+      <a class="card" href="/instant/?scene=stadium"><img src="/scenes/stadium.webp" width="660" height="880" loading="lazy" alt="AI-made example: a giant orange cat curled up inside a stadium"><img class="real" src="/scenes/real-stadium.webp" width="400" height="500" loading="lazy" alt="The real photo of the cat it was made from"><span class="tag">AI-made example</span><span class="cap"><b>If it fits</b><i>60,000 seats, sold out by one cat.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
+      <a class="card" href="/instant/?scene=surf"><img src="/scenes/surf.webp" width="660" height="880" loading="lazy" alt="AI-made example: a corgi in sunglasses surfing a huge wave"><span class="tag">AI-made example</span><span class="cap"><b>Big wave</b><i>Short legs. Huge ocean.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
+      <a class="card" href="/instant/?scene=salon"><img src="/scenes/salon.webp" width="660" height="880" loading="lazy" alt="AI-made example: an Afghan hound with curlers under a salon hair dryer"><span class="tag">AI-made example</span><span class="cap"><b>Salon day</b><i>You didn’t hear it from me.</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
+      <a class="card" href="/instant/?scene=space"><img src="/scenes/space.webp" width="660" height="880" loading="lazy" alt="AI-made example: a ginger dog in a space suit chasing a tennis ball above Earth"><img class="real" src="/scenes/real-space.webp" width="400" height="500" loading="lazy" alt="The real photo of the dog it was made from"><span class="tag">AI-made example</span><span class="cap"><b>Fetch, in orbit</b><i>Who threw it?</i></span><span class="go">Put my pet in it <em aria-hidden="true">→</em></span></a>
   </div>
 </div></section>
 
 <section id="make"><div class="wrap" id="preview">
-  <h2>Make yours</h2>
-  <p class="lead">It all happens here, and the first look is free.</p>
+  <h2>Your own idea? A person makes it</h2>
+  <p class="lead">For a scene of your own, two pets together or your own place. Free preview by email within 24 hours. Want one of our 12 scenes? <a href="/instant/">See it in about a minute</a>.</p>
   <div class="maker">
     <div class="stage" id="stage"><img class="bg" id="bg" src="/scenes/booked.webp" width="660" height="880" alt=""><span class="tag" id="bgTag">AI-made example</span><span class="what" id="what">Booked</span><img class="mine" id="mine" alt="Your photo" hidden></div>
     <div>
@@ -199,7 +200,7 @@
         <div class="opts">
           <label class="opt"><input type="radio" name="order_type" value="FREE PREVIEW" checked><b>Free preview <i style="font-style:normal">$0</i></b><span>One per pet, watermarked, by email within 24 hours. Pay $2.99 only if you love it.</span></label>
           <label class="opt"><input type="radio" name="order_type" value="PAY NOW: check Stripe for this order code before making the finished picture"><b>Finished picture <i style="font-style:normal">$2.99</i></b><span>No watermark, by email within 24 hours. Pay on the next screen.</span></label>
-          <label class="opt"><input type="radio" name="order_type" value="PAY NOW, THREE PICTURES: check Stripe for this order code before making them"><b>Three pictures <i style="font-style:normal">$9.99</i></b><span>Same pet, three scenes, no watermark. Pay on the next screen.</span></label>
+          <label class="opt"><input type="radio" name="order_type" value="PAY NOW, THREE PICTURES: check Stripe for this order code before making them"><b>Three pictures <i style="font-style:normal">$8.97</i></b><span>Same pet, three scenes, no watermark. Pay on the next screen.</span></label>
         </div>
         <div class="two" id="moreScenes" hidden style="margin-top:14px;"><div><label for="s2">Second scene</label><select id="s2" name="scene_2"></select></div><div><label for="s3">Third scene</label><select id="s3" name="scene_3"></select></div></div>
         <p class="hint">Prices are for one pet. Each extra pet or person we add is $2.99, so two pets in one picture is $5.98. Want more than one? Pick the free preview, write it in “My own idea”, and we’ll tell you the total before you pay.</p>
@@ -225,15 +226,15 @@
   <h2>How it works</h2>
   <p class="lead">One photo in, one ridiculous picture out.</p>
   <ol class="steps">
-    <li><div class="pic two-up"><img src="/scenes/before-long.webp" width="660" height="880" loading="lazy" alt="A real photo of a dachshund on a sofa"><span class="plus" aria-hidden="true">+</span><img src="/scenes/surf.webp" width="660" height="880" loading="lazy" alt="AI-made example of a scene to pick: a corgi surfing"></div><span class="n">1</span><h3>Pick a scene, add a photo</h3><p>Choose one of ours or write your own. One clear photo of your pet is enough.</p></li>
-    <li><div class="pic check"><img src="/scenes/before-earth.webp" width="660" height="880" loading="lazy" alt="A real photo of a long-haired tabby cat"><img src="/scenes/earth.webp" width="660" height="880" loading="lazy" alt="AI-made example: the same cat in space"><span class="chips" aria-hidden="true"><i>Eyes</i><i>Ears</i><i>Markings</i></span></div><span class="n">2</span><h3>We make it and check it</h3><p>AI makes the picture. Then a person checks the eyes, ears and markings against your photo. That’s why it takes up to 24 hours.</p></li>
-    <li><div class="pic done1"><img src="/scenes/space.webp" width="660" height="880" loading="lazy" alt="AI-made example: a ginger dog floating above Earth in a space suit"><span class="get" aria-hidden="true">Picture + video</span></div><span class="n">3</span><h3>Love it? It’s $2.99</h3><p>You get the finished picture without the watermark, and a short before-and-after video of it. Yours to keep and post.</p></li>
+    <li><div class="pic two-up"><img src="/scenes/before-long.webp" width="660" height="880" loading="lazy" alt="A real photo of a dachshund on a sofa"><span class="plus" aria-hidden="true">+</span><img src="/scenes/surf.webp" width="660" height="880" loading="lazy" alt="AI-made example of a scene to pick: a corgi surfing"></div><span class="n">1</span><h3>Pick a scene, add a photo</h3><p>There are 12 to choose from. One clear photo of just your pet is enough.</p></li>
+    <li><div class="pic check"><img src="/scenes/before-earth.webp" width="660" height="880" loading="lazy" alt="A real photo of a long-haired tabby cat"><img src="/scenes/earth.webp" width="660" height="880" loading="lazy" alt="AI-made example: the same cat in space"><span class="chips" aria-hidden="true"><i>Eyes</i><i>Ears</i><i>Markings</i></span></div><span class="n">2</span><h3>See it in about a minute</h3><p>AI makes the picture, and software compares the face, coat and markings with your photo before you see it.</p></li>
+    <li><div class="pic done1"><img src="/scenes/space.webp" width="660" height="880" loading="lazy" alt="AI-made example: a ginger dog floating above Earth in a space suit"><span class="get" aria-hidden="true">Picture + video</span></div><span class="n">3</span><h3>Love it? It’s $2.99</h3><p>The watermark comes off, and you can make a short before-and-after video of it. Yours to keep and post.</p></li>
   </ol>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Or use your own photo</h2>
-  <p class="lead">Your sofa, a trip they missed, both pets together. The small photos are real. The big picture is what we made from them.</p>
+  <h2>Or use your own place</h2>
+  <p class="lead">Your sofa, a trip they missed, both pets together. The small photos are real. The big picture is what we made from them. <a href="#make" data-pick="own">Send us yours</a> and a person makes it within 24 hours.</p>
   <div class="own">
     <figure><img src="/ex-own-photo.webp" width="720" height="720" loading="lazy" alt="AI-made example of a calico cat on a striped sofa, with the real photos of the cat and the empty sofa beside it"><span class="tag">AI-made example</span><figcaption>In your own living room</figcaption></figure>
     <figure><img src="/ex-two-pets.webp" width="720" height="720" loading="lazy" alt="AI-made example of a black and tan dog and a tabby cat side by side on a sofa, with the three real photos it was made from"><span class="tag">AI-made example</span><figcaption>Two pets, one picture, $5.98</figcaption></figure>
@@ -245,41 +246,41 @@
 
 <section id="video"><div class="wrap vid">
   <video data-loop muted loop playsinline preload="none" poster="/ex-video.jpg" width="720" height="1280" aria-label="AI-made example video: an empty sofa, a photo of a calico cat, then the cat sitting on the sofa"><source src="/ex-video.mp4" type="video/mp4"></video>
-  <div><h2>Ready to post</h2><p class="lead" style="margin-bottom:12px;">Every finished pet picture comes with a before-and-after video, a few seconds long, in the right shape for TikTok, Reels and Stories. Nothing extra to pay.</p><p class="muted small">We put your pet’s name on it. It carries a small “AI-made · getcardflip.com”. The picture itself has no watermark.</p></div>
+  <div><h2>Ready to post</h2><p class="lead" style="margin-bottom:12px;">Every finished pet picture comes with a before-and-after video, a few seconds long, in the right shape for TikTok, Reels and Stories. Nothing extra to pay.</p><p class="muted small">Make it on your own phone in a few seconds, right after your picture.</p></div>
 </div></section>
 
 <section id="prices"><div class="wrap">
   <h2>Prices</h2>
-  <p class="lead">Pay once. No subscription. You get a digital file by email, nothing is shipped.</p>
+  <p class="lead">Pay once. No subscription. You get digital files, nothing is shipped.</p>
   <div class="plans">
-    <div class="plan"><h3>Preview</h3><p class="p">$0</p><p class="muted small">Nothing to pay, no card asked</p><ul><li>Your pet in the scene you pick</li><li>With a watermark</li><li>By email within 24 hours</li></ul><a class="btn btn-quiet" href="#make" data-start="price_free">Try it free</a></div>
-    <div class="plan hot"><h3>One picture</h3><p class="p">$2.99</p><p class="muted small">Launch price through January 31, then $4.99</p><ul><li>No watermark</li><li>Before-and-after video</li><li>Free remake, or your money back</li></ul><a class="btn btn-primary" href="#make" data-start="price_one" data-paynow="1">Make one</a></div>
-    <div class="plan"><h3>Three pictures</h3><p class="p">$9.99</p><p class="muted small">One at a time: $2.99, then $3.99 each, so $10.97</p><ul><li>Same pet, three scenes you pick</li><li>A video with each one</li><li>Free remakes, or your money back</li></ul><a class="btn btn-quiet" href="#make" data-start="price_three" data-paynow="2">Get three</a></div>
+    <div class="plan"><h3>Preview</h3><p class="p">$0</p><p class="muted small">Nothing to pay, no card asked</p><ul><li>Your pet in the scene you pick</li><li>With a watermark</li><li>On the page, in about a minute</li></ul><a class="btn btn-quiet" href="/instant/" data-start="price_free">Try it free</a></div>
+    <div class="plan hot"><h3>One picture</h3><p class="p">$2.99</p><p class="muted small">Launch price through January 31, then $4.99</p><ul><li>No watermark</li><li>Before-and-after video</li><li>Free remake, or your money back</li></ul><a class="btn btn-primary" href="/instant/" data-start="price_one">Make one</a></div>
+    <div class="plan"><h3>Three pictures</h3><p class="p">$8.97</p><p class="muted small">One at a time: $2.99, then $3.99 each, so $10.97</p><ul><li>Any of our scenes, any of your pets</li><li>A video with each one</li><li>Free remakes, or your money back</li></ul><a class="btn btn-quiet" href="/instant/" data-start="price_three">Get three</a></div>
   </div>
-  <p class="note">One pet per picture. Each extra pet or person we add is $2.99, and anyone already in your photo is free. More pictures after your first are $3.99 each. <a href="/pay/">Already seen your preview? Pay here</a>.</p>
+  <p class="note">More pictures after your first are $3.99 each. Two pets in one picture, or your own idea? <a href="#make" data-pick="own">A person makes it</a>, and each extra pet or person we add is $2.99. <a href="/pay/">Got a preview by email? Pay here</a>.</p>
 </div></section>
 
 <section><div class="wrap">
   <h2>Questions</h2>
   <div class="faq">
-    <details><summary>Will it really look like my pet?</summary><p>That’s what the person checks: face, eyes, ears and markings against your photo. If it doesn’t look like them, we remake it free. If we still can’t get it right, you get a full refund.</p></details>
+    <details><summary>Will it really look like my pet?</summary><p>You see it before you pay, so you decide. Software compares the face, coat and markings with your photo, but it can miss things. If something’s wrong after you’ve paid, we remake it free. If we still can’t get it right, you get a full refund.</p></details>
     <details><summary>Can it be anywhere?</summary><p>Nearly. A real place, a made-up one, or a photo of yours. We can’t use celebrities, logos, or characters from films and cartoons.</p></details>
-    <details><summary>Is it AI?</summary><p>Yes. We make each picture from your photo with AI tools, a person checks it, and we label it as AI-made. The pictures on this page are AI-made examples, not customers’ pets.</p></details>
-    <details><summary>Why isn’t it instant?</summary><p>Because a person looks at every picture before you see it. If you want something this second, <a href="/add-pet-to-photo/">make a funny card yourself</a>, free, in your browser.</p></details>
+    <details><summary>Is it AI?</summary><p>Yes. AI makes each picture from your photo. The instant ones are checked by software, and the ones you order by form are checked by a person. The pictures on this page are AI-made examples, not customers’ pets.</p></details>
+    <details><summary>How long does it take?</summary><p>About a minute for our 12 scenes. Your own idea, two pets together or your own place takes up to 24 hours, because a person makes and checks it.</p></details>
     <details><summary>Can you make one of a pet who has died?</summary><p>Yes. Send the clearest photo you have, even an old one. <a href="/pet-memorial-photo/">How it works, and what to expect</a>.</p></details>
-    <details><summary>What happens to my photo?</summary><p>We use it only for your picture and delete our copies after delivery. We never show it without your written OK. The <a href="/privacy.html">privacy page</a> lists the services that handle it.</p></details>
+    <details><summary>What happens to my photo?</summary><p>We use it only for your picture. For instant pictures it goes to our AI picture service and we don’t save it (<a href="/instant/privacy.html">details</a>). For pictures by form we delete our copies after delivery (<a href="/privacy.html">details</a>). We never show it without your written OK.</p></details>
   </div>
 </div></section>
 
-<section style="padding-top:0;"><div class="wrap"><div class="last"><h2>Your pet has done worse.</h2><p class="muted" style="margin-bottom:24px;">One photo. Free to look. $2.99 if you love it.</p><a class="btn btn-primary" href="#make" data-start="last">Try it free</a></div></div></section>
+<section style="padding-top:0;"><div class="wrap"><div class="last"><h2>Your pet has done worse.</h2><p class="muted" style="margin-bottom:24px;">One photo. Free to look. $2.99 if you love it.</p><a class="btn btn-primary" href="/instant/" data-start="last">Try it free</a></div></div></section>
 </main>
 <footer><div class="wrap">
-  <p><strong style="color:#fff">Cardflip</strong> puts your pet anywhere. AI-made, checked by a person. A small business in Coral Gables, Florida.</p>
+  <p><strong style="color:#fff">Cardflip</strong> puts your pet anywhere. All pictures are made with AI. A small business in Coral Gables, Florida.</p>
   <p>Questions: <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a> or <a href="https://www.instagram.com/getcardflip/">@getcardflip on Instagram</a></p>
   <p>Also from Cardflip: <a href="/add-pet-to-photo/">Free pet card maker</a> · <a href="/pet-new-years-resolutions/">42 pet New Year’s resolutions</a> · <a href="/for-rescues/">Free cards for rescues</a> · <a href="/family.html">Family photos</a> · <a href="/remove-a-person.html">Remove a person</a> · <a href="/ride/">Car and boat posters</a></p>
   <p><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a></p>
 </div></footer>
 <script>window.CF_SCENES={booked:['Booked','Booked: a guilty police lineup photo, feathers on the nose'],boss:['The boss','The boss: behind a huge desk at night, very disappointed'],getaway:['Getaway driver','Getaway driver: at the wheel with a back seat full of stolen biscuits'],spa:['Spa day','Spa day: bubble bath, towel turban, cucumber on one eye'],gym:['Leg day','Leg day: lifting a huge barbell in a gritty gym'],sushi:['Sushi chef','Sushi chef: behind the counter, one piece missing'],earth:['Earth, meet paw','Earth, meet paw: in space, about to push Earth off the shelf'],surf:['Big wave','Big wave: surfing a huge wave in sunglasses'],salon:['Salon day','Salon day: in curlers under the dryer, gossiping'],stadium:['If it fits','If it fits: gigantic, squeezed into a stadium'],long:['The long walk','The long walk: the longest pet on the street'],space:['Fetch, in orbit','Fetch, in orbit: in a space suit after a tennis ball']};</script>
-<script src="/make.js?v=5"></script>
+<script src="/make.js?v=6"></script>
 </body>
 </html>

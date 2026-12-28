@@ -7,7 +7,6 @@
 <meta name="description" content="Pick a scene, add a photo of your pet and see the picture in about a minute.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://getcardflip.com/instant/">
-<meta name="robots" content="noindex">
 <script>if(location.hash.indexOf('#get=')===0){ window.CF_GET=location.hash; history.replaceState(null,'',location.pathname); }</script>
 <!-- Google Analytics (property "Cardflip") -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EFNJ6Y3NQW"></script>
@@ -80,12 +79,12 @@
       <p class="msg" id="msg" role="alert"></p>
       <button class="btn btn-primary" id="go" style="width:100%;">Make my picture, free</button>
       <p class="price">The preview is free. If you keep it, the picture is <b>$2.99</b>, and each one after that is $3.99. Three together are $8.97. No subscription.</p>
-      <p class="hint">Send only photos you may use. Your photo goes to our AI picture service to make the picture, and we don’t keep it. The picture is stored for 30 days, or until you delete it. <a href="/instant/privacy.html">Privacy</a></p>
+      <p class="hint">Send only photos you may use. Your photo goes to our AI picture service to make the picture, and we don’t keep it. The picture is stored for 30 days, or until you delete it. <a href="/instant/privacy.html">Privacy</a> · <a href="/instant/terms.html">Terms</a></p>
     </form>
     <div id="result" hidden tabindex="-1"><h2 id="resHead">Here’s your pet.</h2><p class="lead" id="resText" style="margin-bottom:18px;"></p>
       <div class="act"><button class="btn btn-primary" id="buy"></button><button class="btn btn-quiet" id="buy3" hidden>Get this one and two more, $8.97</button><button class="btn btn-quiet" id="film">Get the before-and-after video, free</button><button class="btn btn-quiet" id="again">Try another scene or photo</button><button class="btn btn-quiet" id="save">Log in to keep it on all your devices</button></div>
       <p class="msg" id="vmsg" role="alert"></p>
-      <p class="hint">You get this same picture, full size, without the watermark, and the video without it too. Pay once, no subscription.</p>
+      <p class="hint">You get this same picture, full size, without the watermark, and the video without it too. Pay once, no subscription. <a href="/instant/terms.html">Terms and refunds</a></p>
       <p class="hint">Doesn’t look like your pet? Don’t buy it. <a href="/#make">Have a person make one instead</a>, free to look at, by email within 24 hours.</p></div>
   </section>
   <section id="mine" hidden><h2>My pictures</h2><p class="lead" id="mineText"></p><p class="msg" id="mineMsg" role="alert"></p><div class="grid" id="grid"></div>
@@ -94,7 +93,7 @@
 </main>
 <dialog id="vdlg"><h2>Your video</h2><video id="vid" playsinline loop controls muted style="display:block;width:auto;max-width:100%;max-height:58vh;border-radius:14px;margin:12px auto;"></video><p class="hint" id="vidNote"></p><p class="msg" id="vidMsg" role="alert"></p><button class="btn btn-primary" id="vidGet" type="button" style="width:100%;margin-top:14px;">Save the video</button><button class="btn btn-quiet" id="vidShare" type="button" style="width:100%;margin-top:10px;" hidden>Share it</button><p style="text-align:center;margin-top:12px;"><button type="button" class="linky" id="vidNo">Close</button></p></dialog>
 <dialog id="dlg"><form id="logForm" method="dialog"><h2 id="dlgHead">Log in or sign up</h2><p class="hint" id="dlgText" style="margin:0 0 16px;">No password. We email you a 6-digit code.</p><div id="stepMail"><label class="f" for="email">Your email</label><input type="email" id="email" autocomplete="email" placeholder="you@example.com"></div><div id="stepCode" hidden><label class="f" for="code">The code we sent</label><input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div><p class="msg" id="dlgMsg" role="alert"></p><button class="btn btn-primary" id="dlgGo" style="width:100%;margin-top:14px;">Send my code</button><p style="text-align:center;margin-top:12px;"><button type="button" class="linky" id="dlgNo">Close</button></p></form></dialog>
-<footer><div class="wrap"><p><strong>Cardflip</strong> puts your pet anywhere. All pictures are made with AI.</p><p>Questions: <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a></p><p><a href="/terms.html">Terms</a> · <a href="/instant/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a></p></div></footer>
+<footer><div class="wrap"><p><strong>Cardflip</strong> puts your pet anywhere. All pictures are made with AI.</p><p>Questions: <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a></p><p><a href="/instant/terms.html">Terms</a> · <a href="/instant/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a></p></div></footer>
 <script>window.CF_API=/(^|\.)getcardflip\.com$/.test(location.hostname)?'https://getcardflip.pages.dev':location.origin;</script>
 <script src="/instant/app.js?v=14"></script>
 </body>

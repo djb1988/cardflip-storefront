@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   var $=function(i){ return document.getElementById(i); }, all=function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var S=window.CF_SCENES, Q=new URLSearchParams(location.search), PAY=['','https://buy.stripe.com/00w00c80ketq8Xe6kx9ws0p','https://buy.stripe.com/14AfZagwQbheehy7oB9ws0q'], PRICE=['','$2.99','$9.99'];
+  var S=window.CF_SCENES, Q=new URLSearchParams(location.search), PAY=['','https://buy.stripe.com/00w00c80ketq8Xe6kx9ws0p','https://buy.stripe.com/4gM14gdkEbhegpGgZb9ws0v'], PRICE=['','$2.99','$8.97'];
   var OLD={job:'boss',two_ages:'own'}, TWO='Then and now: my pet today beside themselves when they were little';
   var form=$('previewForm'), photo=$('photo'), second=$('scene'), where=$('where'), msg=$('formMsg'), send=$('send'), busy=null, scene='', ages=false, state='idle', timer=0;
   function track(n,p){ if(window.gtag){ gtag('event',n,p||{}); } }
@@ -88,7 +88,7 @@
   window.addEventListener('pageshow',function(){ if(state!=='done'&&state!=='waiting'){ send.disabled=false; second.disabled=false; label(); } });
 
   // Links: /?scene=spa#make opens with that scene picked, /?where=On%20Wall%20Street#make with that place written in.
-  var want=Q.get('scene')||''; if(want==='two_ages'){ ages=true; pick('own',1); where.value=TWO; seconds(); } else if(Q.get('where')){ pick('own',1); where.value=Q.get('where').slice(0,200); } else { pick(S[want]?want:OLD[want]||'booked',1); }
+  var want=Q.get('scene')||''; if(want==='two_ages'){ ages=true; pick('own',1); where.value=TWO; seconds(); } else if(Q.get('where')){ pick('own',1); where.value=Q.get('where').slice(0,200); } else { pick(S[want]?want:OLD[want]||'own',1); }
   where.addEventListener('input',function(){ if(ages){ ages=false; seconds(); } });
   if(Q.get('pay')==='now'){ form.order_type[1].checked=true; } label();
   if(photo.files.length){ showPet(); } if(second.files.length){ showSecond(); }
