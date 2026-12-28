@@ -1,0 +1,74 @@
+/* Instant pictures: talks to our own small server (window.CF_API). ?demo=1 runs it with ready-made examples and no server. */
+(async function(){
+  'use strict';
+  var $=function(i){ return document.getElementById(i); }, NAMES={booked:'Booked',boss:'The boss',getaway:'Getaway driver',spa:'Spa day',gym:'Leg day',sushi:'Sushi chef',earth:'Earth, meet paw',surf:'Big wave',salon:'Salon day',stadium:'If it fits',long:'The long walk',space:'Fetch, in orbit'};
+  var Q=new URLSearchParams(location.search), demo=Q.get('demo')==='1', scene='booked', last=null, me=null, busy=false, timer=0, urls=[];
+  function mem(k,v){ try{ if(v===undefined){ return localStorage.getItem(k); } if(v===null){ localStorage.removeItem(k); } else { localStorage.setItem(k,v); } }catch(e){} return null; }
+  var visitor=mem('cf_visitor'); if(!/^[a-f0-9]{32}$/.test(visitor||'')){ visitor=Array.from(crypto.getRandomValues(new Uint8Array(16)),function(x){ return x.toString(16).padStart(2,'0'); }).join(''); mem('cf_visitor',visitor); }
+  function track(n,p){ if(window.gtag&&!demo){ gtag('event',n,p||{}); } }
+  async function api(method,path,body){
+    if(demo){ return window.CF_DEMO(method,path,body); }
+    var h={'x-visitor':visitor}, t=mem('cf_session'); if(t){ h.authorization='Bearer '+t; } if(body&&!(body instanceof FormData)){ h['content-type']='application/json'; body=JSON.stringify(body); }
+    var r; try{ r=await fetch(window.CF_API+'/api/'+path,{method:method,headers:h,body:body}); }catch(e){ throw new Error('We couldn’t reach our server. Check your connection and try again.'); }
+    if((r.headers.get('content-type')||'').indexOf('json')<0&&r.ok){ return r.blob(); }
+    var j=await r.json().catch(function(){ return {}; }); if(!r.ok){ var x=new Error(j.message||'Something went wrong. Please try again.'); x.code=j.code; throw x; } return j;
+  }
+  async function show(img,id,full){ var b=await api('GET','pic/'+id+(full?'/full':'')), u=URL.createObjectURL(b); urls.push(u); img.src=u; return b; }
+  function save(b,name){ var a=document.createElement('a'), u=URL.createObjectURL(b); a.href=u; a.download='cardflip-'+(name||'pet').toLowerCase().replace(/[^a-z0-9]+/g,'-')+(b.type==='image/jpeg'?'.jpg':'.png'); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },6e4); }
+
+  Object.keys(NAMES).forEach(function(k){ var b=document.createElement('button'), i=new Image(); b.type='button'; b.className='th'; b.dataset.s=k; i.src='/scenes/'+k+'.webp'; i.alt=''; b.append(i,NAMES[k]); b.onclick=function(){ pick(k); track('scene_pick',{scene:k}); }; $('strip').append(b); });
+  function pick(k){ scene=k; document.querySelectorAll('.th').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.s===k)); }); if(!last){ $('big').src='/scenes/'+k+'.webp'; $('big').alt='AI-made example: '+NAMES[k]; } }
+  pick(NAMES[Q.get('scene')]?Q.get('scene'):'booked');
+
+  $('photo').onchange=function(){ var f=$('photo').files[0], d=$('drop'), o=d.querySelector('img'); $('msg').textContent=''; if(o){ o.remove(); } d.querySelector('.ic').hidden=!!f; $('dropHead').textContent=f?'Looking good':'Add a photo'; $('dropText').textContent=f?'Tap to change it':'One clear photo, face toward the camera'; if(f){ var i=new Image(); i.alt=''; i.onerror=function(){ $('photo').value=''; $('photo').onchange(); $('msg').textContent='This browser can’t open that photo. Please pick a JPG or PNG.'; }; i.src=URL.createObjectURL(f); d.insertBefore(i,d.firstChild); track('photo_added'); } };
+  // Redraws the photo smaller. That also drops hidden details such as where it was taken.
+  async function small(f){ var b=await createImageBitmap(f), k=Math.min(1,1536/Math.max(b.width,b.height)), c=document.createElement('canvas'); c.width=Math.round(b.width*k); c.height=Math.round(b.height*k); var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(b,0,0,c.width,c.height); return new Promise(function(r){ c.toBlob(r,'image/jpeg',.9); }); }
+  function working(on){ busy=on; $('go').disabled=on; $('stage').classList.toggle('busy',on); $('wait').hidden=!on; clearInterval(timer); if(on){ var p=4; $('bar').style.width='4%'; timer=setInterval(function(){ p+=(94-p)*.045; $('bar').style.width=p+'%'; $('waitText').textContent=p<30?'Looking at your photo':p<72?'Making your picture':'Checking it against your photo'; },1000); } }
+  $('form').onsubmit=async function(e){
+    e.preventDefault(); if(busy){ return; } $('msg').textContent=''; var f=$('photo').files[0]; if(!f){ $('msg').textContent='Add a photo of your pet first.'; return; }
+    working(true); $('stage').scrollIntoView({block:'center',behavior:'smooth'}); track('instant_make',{scene:scene});
+    try{ var p; try{ p=await small(f); }catch(x){ throw new Error('This browser can’t open that photo. Please pick a JPG or PNG.'); }
+      var d=new FormData(); d.append('photo',p,'pet.jpg'); d.append('scene',scene); d.append('pet',$('pet').value); d.append('website',$('website').value);
+      last=await api('POST','make',d); await show($('big'),last.id); $('big').alt='Your AI-made picture, with a watermark'; $('tag').textContent='AI-made, your preview'; me=await api('GET','me'); result(); track('instant_ready',{scene:scene});
+    }catch(x){ last=null; pick(scene); $('msg').textContent=x.message; track('instant_error',{code:x.code||'other'}); $('msg').scrollIntoView({block:'center',behavior:'smooth'}); }
+    working(false); };
+  function price(el){ el.textContent=me.credits?'Use one of your '+me.credits+' paid pictures':'Get it without the watermark, '+me.offer.price; }
+  function result(){ var n=last.pet||'your pet'; $('form').hidden=true; $('result').hidden=false; $('resHead').textContent='Here’s '+n+'.'; $('resText').textContent=(last.sure?'':'Our check wasn’t sure about this one, so look closely at the face and markings. ')+(last.left?'You have '+last.left+' more free '+(last.left===1?'try':'tries')+' today.':'That was your last free try today.'); price($('buy')); $('again').hidden=!last.left; $('save').hidden=!!me.email; $('result').focus({preventScroll:true}); }
+  $('again').onclick=function(){ last=null; $('result').hidden=true; $('form').hidden=false; $('tag').textContent='AI-made example'; pick(scene); };
+  async function buy(id,out){ out.textContent=''; try{ if(me.credits){ await api('POST','pic/'+id+'/unlock'); await get(id); await mine(); return; }
+      if(!me.offer.link){ throw new Error('Payment isn’t open yet.'); } track('checkout_click',{place:'instant'}); mem('cf_paying',id); if(demo){ await window.CF_DEMO('PAY',id); return paid(id); }
+      location.assign(me.offer.link+'?client_reference_id='+id+(me.email?'&prefilled_email='+encodeURIComponent(me.email):'')); }catch(x){ out.textContent=x.message; } }
+  $('buy').onclick=function(){ buy(last.id,$('top')); };
+  async function get(id){ var p=(me.pics||[]).find(function(x){ return x.id===id; }); save(await api('GET','pic/'+id+'/full'),p&&p.pet); }
+
+  // Back from Stripe: wait for the payment to be confirmed, then show the finished picture.
+  async function paid(id){ $('top').textContent='Thank you! Getting your finished picture ready.'; for(var i=0;i<20;i++){ me=await api('GET','me'); var p=me.pics.find(function(x){ return x.id===id; }); if(p&&p.paid){ mem('cf_paying',null); $('top').textContent='Paid. Here is your finished picture, without the watermark.'; await mine(); return; } await new Promise(function(r){ setTimeout(r,2000); }); } $('top').textContent='Your payment hasn’t reached us yet. Some banks take longer. We’ll email you the finished picture as soon as it does.'; await mine(); }
+
+  async function mine(){ me=await api('GET','me'); nav(); $('maker').hidden=$('facts').hidden=true; document.querySelector('.top').hidden=true; $('mine').hidden=false; $('out').hidden=!me.email; $('mineMsg').textContent='';
+    $('mineText').textContent=(me.email?'Logged in as '+me.email+'. ':'These are kept in this browser only. Log in to see them on your other devices. ')+(me.credits?'You have '+me.credits+' paid '+(me.credits===1?'picture':'pictures')+' left to use.':'');
+    urls.splice(0).forEach(URL.revokeObjectURL); $('grid').textContent=''; if(!me.pics.length){ $('grid').innerHTML='<p style="color:var(--muted);grid-column:1/-1;">Nothing here yet.</p>'; }
+    me.pics.forEach(function(p){ var c=document.createElement('div'), i=new Image(), t=document.createElement('p'), s=document.createElement('small'), b=document.createElement('button'), x=document.createElement('button'); c.className='pc'; i.alt='AI-made picture of '+(p.pet||'your pet'); t.textContent=p.pet||NAMES[p.scene]||'Your pet'; s.textContent=(p.pet?NAMES[p.scene]+', ':'')+'kept until '+new Date(p.expires).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}); t.append(s);
+      b.className='btn '+(p.paid?'btn-primary':'btn-quiet'); b.textContent=p.paid?'Download':me.credits?'Use a paid picture':'Remove watermark, '+me.offer.price; b.onclick=function(){ p.paid?get(p.id).catch(function(e){ $('mineMsg').textContent=e.message; }):buy(p.id,$('mineMsg')); };
+      x.className='linky'; x.textContent='Delete'; x.style.fontSize='14px'; x.onclick=async function(){ if(x.dataset.sure){ await api('DELETE','pic/'+p.id); return mine(); } x.dataset.sure=1; x.textContent='Tap again to delete for good'; };
+      c.append(i,t,b,x); $('grid').append(c); show(i,p.id,p.paid).catch(function(){ }); });
+    scrollTo(0,0); }
+  function make(){ $('mine').hidden=true; $('maker').hidden=$('facts').hidden=false; document.querySelector('.top').hidden=false; $('top').textContent=''; }
+  function nav(){ $('navLog').hidden=!!(me&&me.email); }
+  $('navPics').onclick=function(){ if(!busy){ mine().catch(function(e){ $('top').textContent=e.message; }); } }; $('back').onclick=function(){ if(last){ $('again').onclick(); } make(); };
+  $('out').onclick=async function(){ await api('POST','logout').catch(function(){}); mem('cf_session',null); last=null; await mine(); };
+  $('wipe').onclick=async function(){ if(!$('wipe').dataset.sure){ $('wipe').dataset.sure=1; $('wipe').textContent='Tap again: this deletes every picture and your account'; return; } delete $('wipe').dataset.sure; await api('DELETE','me'); mem('cf_session',null); $('wipe').textContent='Deleted. We have nothing left on you here.'; $('mineText').textContent=''; $('grid').textContent=''; me=null; nav(); };
+
+  // Log in: email, then the code.
+  var wait=false; function ask(){ $('stepMail').hidden=false; $('stepCode').hidden=true; $('dlgMsg').textContent=''; $('code').value=''; $('dlgGo').textContent='Send my code'; $('dlgText').textContent='No password. We email you a 6-digit code.'; $('dlg').showModal(); $('email').focus(); }
+  $('navLog').onclick=$('save').onclick=ask; $('dlgNo').onclick=function(){ $('dlg').close(); };
+  $('logForm').onsubmit=async function(e){ e.preventDefault(); if(wait){ return; } wait=true; $('dlgMsg').textContent=''; try{
+      if($('stepCode').hidden){ await api('POST','code',{email:$('email').value}); $('stepMail').hidden=true; $('stepCode').hidden=false; $('dlgGo').textContent='Log in'; $('dlgText').textContent='We sent a code to '+$('email').value.trim()+'. It works for 10 minutes. Check spam too.'; $('code').focus(); }
+      else { var r=await api('POST','login',{email:$('email').value,code:$('code').value}); mem('cf_session',r.token); $('dlg').close(); track('login'); me=await api('GET','me'); nav(); if(last){ result(); } else { await mine(); } }
+    }catch(x){ $('dlgMsg').textContent=x.message; } wait=false; };
+
+  // Start.
+  if(demo){ $('demo').hidden=false; await new Promise(function(r){ var s=document.createElement('script'); s.src='/instant/demo.js?v=1'; s.onload=r; document.head.append(s); }); }
+  else if(!window.CF_API){ $('maker').hidden=true; $('top').innerHTML='Instant pictures aren’t open yet. <a href="/#make">Use the photo form</a> and your free preview arrives by email within 24 hours.'; $('navPics').hidden=$('navLog').hidden=true; return; }
+  var g=/^#get=([a-f0-9]{32})\.([a-f0-9]{40})$/.exec(window.CF_GET||''); if(g){ try{ var b=await api('GET','shared/'+g[1]+'/'+g[2]); $('big').src=URL.createObjectURL(b); $('tag').textContent='AI-made'; $('form').hidden=true; $('facts').hidden=true; var a=document.createElement('button'); a.className='btn btn-primary'; a.textContent='Download my picture'; a.onclick=function(){ save(b,'picture'); }; var w=document.createElement('div'); w.append(a); $('maker').append(w); document.querySelector('.top h1').textContent='Your finished picture'; document.querySelector('.top p').textContent='Full size, no watermark. Save it now, or open the link in your email again later.'; }catch(x){ $('top').textContent=x.message; } return; }
+  try{ me=await api('GET','me'); nav(); if(!me.open){ $('msg').textContent='Instant pictures are closed right now.'; $('go').disabled=true; } if(Q.get('paid')==='1'&&mem('cf_paying')){ var id=mem('cf_paying'); history.replaceState(null,'',location.pathname); await paid(id); } }catch(x){ $('top').textContent=x.message; }
+})();
