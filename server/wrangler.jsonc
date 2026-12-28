@@ -10,7 +10,7 @@
   "observability": { "enabled": true },
   "vars": {
     "SITE": "https://getcardflip.com",
-    "OPEN": "yes",
+    "OPEN": "no",
     "ENGINE": "google",
     "IMAGE_MODEL": "gemini-3.1-flash-image",
     "CHECK_MODEL": "gemini-3.1-flash-lite",

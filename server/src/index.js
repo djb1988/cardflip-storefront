@@ -160,13 +160,15 @@ async function login(req, env) {
 
 async function erase(env, ids) { await Promise.all(ids.flatMap((i) => [env.FILES.delete('full:' + i), env.FILES.delete('view:' + i)])); }
 async function keepLonger(env, id) { // paid pictures stay a year
-  const { value, metadata } = await env.FILES.getWithMetadata('full:' + id, 'arrayBuffer'); if (value) await env.FILES.put('full:' + id, value, { expirationTtl: 365 * 86400, metadata });
+  const { value, metadata } = await env.FILES.getWithMetadata('full:' + id, 'arrayBuffer'); if (!value) return false;
+  await env.FILES.put('full:' + id, value, { expirationTtl: 365 * 86400, metadata }); return true;
 }
 async function unlock(env, me, id) {
   const p = await myPic(env, me, id); if (p.paid) return { ok: true };
+  if (!(await keepLonger(env, id))) throw new Stop(404, 'gone', 'That picture isn’t stored any more. Your paid picture is still there to use.');
   const c = await env.DB.prepare('UPDATE credits SET n=n-1 WHERE owner=(SELECT owner FROM credits WHERE owner IN (?,?) AND n>0 LIMIT 1) RETURNING n').bind(me.owner, me.visitor || '-').first();
   if (!c) throw new Stop(402, 'pay', 'There’s no paid picture left to use.');
-  await env.DB.prepare('UPDATE pics SET paid=1,expires=? WHERE id=?').bind(now() + 365 * DAY, id).run(); await keepLonger(env, id); return { ok: true };
+  await env.DB.prepare('UPDATE pics SET paid=1,expires=? WHERE id=?').bind(now() + 365 * DAY, id).run(); return { ok: true };
 }
 const linkSig = async (env, id) => (await hmac(await secret(env), 'download:' + id)).slice(0, 40);
 
@@ -185,11 +187,19 @@ async function stripe(req, env, ctx) {
     if (!p.paid) jobs.push(env.DB.prepare('UPDATE pics SET paid=1,expires=? WHERE id=?').bind(now() + 365 * DAY, id));
     if (extra) jobs.push(env.DB.prepare('INSERT INTO credits(owner,n) SELECT owner,?2 FROM pics WHERE id=?1 ON CONFLICT(owner) DO UPDATE SET n=n+?2').bind(id, extra));
   }
-  try { await env.DB.batch(jobs); } catch (e) { if (/UNIQUE/i.test(e.message)) return { repeat: true }; throw e; } // all or nothing, and once per payment
-  if (p && !short) {
-    await keepLonger(env, id);
-    if (email) ctx.waitUntil(mail(env, email, 'Your Cardflip picture is ready', `Thank you! Here is your finished picture, without the watermark:\n${env.SITE}/instant/#get=${id}.${await linkSig(env, id)}\n\nThe link is private and works for a year. ${deal.n > 1 ? `You also have ${p.paid ? deal.n : deal.n - 1} more pictures to use on getcardflip.com, in the same browser or after you log in there.\n\n` : ''}Something off? Reply to this email. We remake it free, and refund you if we still can’t get it right.\n\nCardflip`));
-  } else if (email) ctx.waitUntil(mail(env, 'contact@getcardflip.com', 'PAID, NEEDS A PERSON: instant picture', `Stripe checkout ${s.id} was paid, but no picture matched it.\nReference: ${id.slice(0, 60)}\nLook it up in Stripe, then send the picture or refund it.`));
+  // The payment and the unlock are saved together, once. If the file or the email then fails, we answer with an error, Stripe
+  // calls again, and only the unfinished part runs.
+  let first = p; try { await env.DB.batch(jobs); } catch (e) {
+    if (!/UNIQUE/i.test(e.message)) throw e;
+    const old = await env.DB.prepare('SELECT result,sent FROM payments WHERE id=?').bind(s.id).first(); if (old?.sent) return { repeat: true };
+    first = { ...p, paid: old.result === 'credited' ? 1 : 0 };
+  }
+  let told = true;
+  if (p && !short && (await keepLonger(env, id))) {
+    if (email) told = await mail(env, email, 'Your Cardflip picture is ready', `Thank you! Here is your finished picture, without the watermark:\n${env.SITE}/instant/#get=${id}.${await linkSig(env, id)}\n\nThe link is private and works for a year. ${deal.n > 1 ? `You also have ${first.paid ? deal.n : deal.n - 1} more pictures to use on getcardflip.com, in the same browser or after you log in there.\n\n` : ''}Something off? Reply to this email. We remake it free, and refund you if we still can’t get it right.\n\nCardflip`);
+  } else told = await mail(env, 'contact@getcardflip.com', 'PAID, NEEDS A PERSON: instant picture', `Stripe checkout ${s.id} was paid, but the picture or the amount didn’t match.\nReference: ${id.slice(0, 60)}\nLook it up in Stripe, then send the picture or refund it.`);
+  if (!told) throw new Stop(502, 'mail', 'email not sent yet');
+  await env.DB.prepare('UPDATE payments SET sent=1 WHERE id=?').bind(s.id).run();
   return { ok: true };
 }
 
@@ -231,7 +241,7 @@ export default {
   async scheduled(_, env) {
     const old = (await env.DB.prepare('SELECT id FROM pics WHERE expires<? LIMIT 400').bind(now()).all()).results.map((x) => x.id);
     for (let i = 0; i < old.length; i += 20) await erase(env, old.slice(i, i + 20));
-    await env.DB.batch([env.DB.prepare('DELETE FROM pics WHERE expires<?').bind(now()), env.DB.prepare('DELETE FROM codes WHERE expires<?').bind(now()), env.DB.prepare('DELETE FROM sessions WHERE expires<?').bind(now()), env.DB.prepare('DELETE FROM counts WHERE day<?').bind(new Date(now() - 2 * DAY).toISOString().slice(0, 10))]);
+    await env.DB.batch([env.DB.prepare('DELETE FROM pics WHERE expires<?').bind(now()), env.DB.prepare('DELETE FROM codes WHERE expires<?').bind(now()), env.DB.prepare('DELETE FROM payments WHERE created<?').bind(now() - 365 * DAY), env.DB.prepare('DELETE FROM sessions WHERE expires<?').bind(now()), env.DB.prepare('DELETE FROM counts WHERE day<?').bind(new Date(now() - 2 * DAY).toISOString().slice(0, 10))]);
   },
 };
 const MARK = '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';
