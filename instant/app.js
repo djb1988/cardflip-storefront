@@ -88,9 +88,10 @@
     }catch(x){ $('dlgMsg').textContent=x.message; } wait=false; };
 
   // Start.
+  function closed(){ $('maker').hidden=true; $('top').innerHTML='Instant pictures aren’t open yet. <a href="/#make">Use the photo form</a> and your free preview arrives by email within 24 hours.'; $('navPics').hidden=$('navLog').hidden=$('facts').hidden=true; }
   if(demo||mem('cf_tester')){ $('sample').hidden=false; $('sample').onclick=async function(){ var n=/^(dach|bwdog|orange|olddog)$/.test(Q.get('pet')||'')?'test/'+Q.get('pet'):'sample', b=await (await fetch('/instant/'+n+'.jpg')).blob(), t=new DataTransfer(); t.items.add(new File([b],'sample.jpg',{type:'image/jpeg'})); $('photo').files=t.files; $('photo').onchange(); }; }
   if(demo){ $('demo').hidden=false; await new Promise(function(r){ var s=document.createElement('script'); s.src='/instant/demo.js?v=2'; s.onload=r; document.head.append(s); }); }
-  else if(!window.CF_API){ $('maker').hidden=true; $('top').innerHTML='Instant pictures aren’t open yet. <a href="/#make">Use the photo form</a> and your free preview arrives by email within 24 hours.'; $('navPics').hidden=$('navLog').hidden=$('facts').hidden=true; return; }
+  else if(!window.CF_API){ closed(); return; }
   var g=/^#get=([a-f0-9]{32})\.([a-f0-9]{40})$/.exec(window.CF_GET||''); if(g){ try{ var b=await api('GET','shared/'+g[1]+'/'+g[2]); $('big').src=URL.createObjectURL(b); $('tag').textContent='AI-made'; $('form').hidden=true; $('facts').hidden=true; var a=document.createElement('button'); a.className='btn btn-primary'; a.textContent='Download my picture'; a.onclick=function(){ save(b,'picture'); }; var w=document.createElement('div'); w.append(a); $('maker').append(w); document.querySelector('.top h1').textContent='Your finished picture'; document.querySelector('.top p').textContent='Full size, no watermark. Save it now, or open the link in your email again later.'; }catch(x){ $('top').textContent=x.message; } return; }
-  try{ me=await api('GET','me'); nav(); if(!me.open){ $('msg').textContent='Instant pictures are closed right now.'; $('go').disabled=true; } if(Q.get('paid')==='1'&&mem('cf_paying')){ var id=mem('cf_paying'); history.replaceState(null,'',location.pathname); await paid(id); } }catch(x){ $('top').textContent=x.message; }
+  try{ me=await api('GET','me'); nav(); if(!me.open){ closed(); return; } if(Q.get('paid')==='1'&&mem('cf_paying')){ var id=mem('cf_paying'); history.replaceState(null,'',location.pathname); await paid(id); } }catch(x){ $('top').textContent=x.message; }
 })();
