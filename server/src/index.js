@@ -1,4 +1,6 @@
 import { SCENES, promptFor } from './scenes.js';
+import { SETTINGS } from './settings.js';
+import { TABLES } from './tables.js';
 
 const DAY = 86400e3, enc = new TextEncoder();
 const now = () => Date.now(), today = () => new Date().toISOString().slice(0, 10);
@@ -229,16 +231,21 @@ async function route(req, env, ctx) {
   throw new Stop(404, 'none', 'Nothing here.');
 }
 
+// Makes the tables the first time this server runs, so setting it up needs no separate step.
+let ready; const tables = (env) => (ready ||= env.DB.batch(TABLES.map((t) => env.DB.prepare(t))).catch((e) => { ready = null; throw e; }));
+
 export default {
-  async fetch(req, env, ctx) {
+  async fetch(req, bound, ctx) {
+    const env = { ...SETTINGS, ...bound };
     const from = req.headers.get('origin') || '', okay = from === env.SITE, cors = okay ? { 'access-control-allow-origin': from, vary: 'origin', 'access-control-allow-headers': 'authorization,content-type,x-visitor', 'access-control-allow-methods': 'GET,POST,DELETE', 'access-control-max-age': '86400' } : { vary: 'origin' };
     if (req.method === 'OPTIONS') return new Response(null, { status: okay ? 204 : 403, headers: cors });
     let r;
-    try { const x = await route(req, env, ctx); r = x instanceof Response ? x : Response.json(x); }
+    try { await tables(env); const x = await route(req, env, ctx); r = x instanceof Response ? x : Response.json(x); }
     catch (e) { if (!(e instanceof Stop)) console.log('error', e.stack || e); r = Response.json({ code: e.code || 'error', message: e instanceof Stop ? e.message : 'Something went wrong on our side. ' + BY_HAND }, { status: e instanceof Stop ? e.status : 500 }); }
     r = new Response(r.body, r); for (const [k, v] of Object.entries(cors)) r.headers.set(k, v); return r;
   },
-  async scheduled(_, env) {
+  async scheduled(_, bound) {
+    const env = { ...SETTINGS, ...bound }; await tables(env);
     const old = (await env.DB.prepare('SELECT id FROM pics WHERE expires<? LIMIT 400').bind(now()).all()).results.map((x) => x.id);
     for (let i = 0; i < old.length; i += 20) await erase(env, old.slice(i, i + 20));
     await env.DB.batch([env.DB.prepare('DELETE FROM pics WHERE expires<?').bind(now()), env.DB.prepare('DELETE FROM codes WHERE expires<?').bind(now()), env.DB.prepare('DELETE FROM payments WHERE created<?').bind(now() - 365 * DAY), env.DB.prepare('DELETE FROM sessions WHERE expires<?').bind(now()), env.DB.prepare('DELETE FROM counts WHERE day<?').bind(new Date(now() - 2 * DAY).toISOString().slice(0, 10))]);

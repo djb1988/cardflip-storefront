@@ -1,4 +1,3 @@
 # Paste these on the Cloudflare set-up page. Never put real values in this file.
 GOOGLE_AI_KEY=
 RESEND_KEY=
-STRIPE_WEBHOOK_SECRET=

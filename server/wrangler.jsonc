@@ -2,24 +2,31 @@
   "name": "cardflip-instant",
   "main": "src/index.js",
   "compatibility_date": "2026-09-01",
-  "ai": { "binding": "AI" },
-  "images": { "binding": "IMAGES" },
-  "kv_namespaces": [{ "binding": "FILES", "id": "0000000000000000000000000000aaaa" }],
-  "d1_databases": [{ "binding": "DB", "database_name": "cardflip-instant", "database_id": "00000000-0000-0000-0000-00000000aaaa", "migrations_dir": "migrations" }],
-  "triggers": { "crons": ["17 8 * * *"] },
-  "observability": { "enabled": true },
-  "vars": {
-    "SITE": "https://getcardflip.com",
-    "OPEN": "no",
-    "ENGINE": "google",
-    "IMAGE_MODEL": "gemini-3.1-flash-image",
-    "CHECK_MODEL": "gemini-3.1-flash-lite",
-    "IMAGES_PER_DAY": "30",
-    "PER_VISITOR": "2",
-    "PER_MEMBER": "4",
-    "CODES_PER_DAY": "80",
-    "MAIL_FROM": "Cardflip <hello@getcardflip.com>",
-    "LINK_FIRST": "", "LINK_MORE": "", "LINK_THREE": "",
-    "LINK_IDS": "{}"
+  "ai": {
+    "binding": "AI"
+  },
+  "images": {
+    "binding": "IMAGES"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "FILES",
+      "id": "0000000000000000000000000000aaaa"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cardflip-instant",
+      "database_id": "00000000-0000-0000-0000-00000000aaaa"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "17 8 * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true
   }
 }
