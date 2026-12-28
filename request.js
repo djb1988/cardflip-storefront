@@ -39,7 +39,7 @@
     form.appendChild(field('w',c.ask,el('textarea',{name:'what_they_want',rows:'2',maxlength:'400',placeholder:c.eg,required:kind!=='home'}))); form.appendChild(row);
     var msg=el('p',{class:'rq-msg',role:'alert'}), send=el('button',{class:'btn btn-primary',type:'submit',text:c.btn});
     form.appendChild(msg); form.appendChild(send);
-    form.appendChild(el('p',{class:'rq-hint'},[document.createTextNode('Send only photos you may use. They reach us through a form service, FormSubmit. We delete our copies after delivery. '),el('a',{href:'/privacy.html',text:'Privacy'})]));
+    form.appendChild(el('p',{class:'rq-hint'},[document.createTextNode('Send only photos you may use. We use them only for your picture and delete our copies after delivery. The form service that passes them to us keeps entries for 30 days. '),el('a',{href:'/privacy.html',text:'Privacy'})]));
     var done=el('div',{class:'rq-done',tabindex:'-1',hidden:true}), fr=el('iframe',{name:frame,title:'Sending your photos',hidden:true});
     box.appendChild(form); box.appendChild(done); box.appendChild(fr);
     function back(t){ clearTimeout(timer); state='idle'; send.disabled=false; send.textContent=c.btn; msg.textContent=t; files.forEach(function(f){ f.disabled=false; }); }
