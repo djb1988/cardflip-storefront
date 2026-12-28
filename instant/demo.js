@@ -11,6 +11,6 @@
     if(p==='me'){ pics=[]; email=null; return {}; } if(p==='logout'){ email=null; return {}; }
     if(p==='code'){ if(!/@.+\./.test(body.email)){ no('That email address doesn’t look right.'); } return {}; }
     if(p==='login'){ if(!/^\d{6}$/.test(body.code)){ no('That code is wrong or too old. Check it, or ask for a new one. (In this test, any six digits work.)'); } email=body.email; return {token:'0'}; }
-    if(a[0]==='pic'){ if(m==='DELETE'){ pics=pics.filter(function(x){ return x.id!==a[1]; }); return {}; } var q=pics.find(function(x){ return x.id===a[1]; }); return pic(q.scene,!a[2]); }
+    if(a[0]==='pic'){ if(m==='DELETE'){ pics=pics.filter(function(x){ return x.id!==a[1]; }); return {}; } var q=pics.find(function(x){ return x.id===a[1]; }); if(a[2]==='unlock'){ q.paid=1; credits--; return {}; } return pic(q.scene,!a[2]); }
   };
 })();
