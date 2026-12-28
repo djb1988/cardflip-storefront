@@ -19,6 +19,7 @@
   body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:17px;-webkit-font-smoothing:antialiased;}
   img{max-width:100%;display:block;}
   a{color:var(--accent-dark);}
+  #result:focus,#result:focus-visible{outline:none;}
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
   .wrap{max-width:1040px;margin:0 auto;padding-left:20px;padding-right:20px;}
   h1,h2,h3{font-family:"Inter Tight","Inter",-apple-system,Arial,sans-serif;text-wrap:balance;letter-spacing:-.02em;}
@@ -45,11 +46,11 @@
   main{padding:34px 0 80px;} .top h1{font-size:clamp(30px,5.4vw,56px);} .top p{color:var(--muted);max-width:560px;margin-top:10px;}
   .btn{padding:14px 22px;font-size:16.5px;} .linky{background:none;border:0;color:var(--accent-dark);font:inherit;font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px;}
   nav{display:flex;align-items:center;gap:14px;} nav button{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;cursor:pointer;} nav button:hover{color:var(--ink);} nav .btn{padding:9px 16px;font-size:14px;color:var(--ink);}
-  .maker{display:grid;gap:26px;margin-top:28px;border:1px solid var(--line);background:var(--panel);border-radius:26px;padding:16px;} @media(min-width:900px){.maker{grid-template-columns:.8fr 1.2fr;padding:28px;gap:36px;}}
+  .maker>*{min-width:0;} .maker{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:28px;border:1px solid var(--line);background:var(--panel);border-radius:26px;padding:16px;} @media(min-width:900px){.maker{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);padding:28px!important;gap:36px;}}
   .stage{position:relative;border-radius:20px;overflow:hidden;background:#0b0b0e;aspect-ratio:3/4;max-height:78vh;width:100%;margin:auto;} .stage img{width:100%;height:100%;object-fit:cover;} .stage .tag{position:absolute;left:12px;top:12px;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;}
   .stage.busy img{filter:blur(14px) brightness(.55);} .wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;gap:14px;} .wait b{font-size:19px;} .bar{width:min(240px,60vw);height:6px;border-radius:9px;background:#2c2c35;overflow:hidden;margin:auto;} .bar i{display:block;height:100%;width:4%;background:var(--hot);transition:width 1s linear;}
   .step{margin-bottom:22px;} .step>b{display:flex;gap:10px;align-items:center;font-size:18px;margin-bottom:10px;} .step>b i{font-style:normal;background:var(--hot);color:#190a03;border-radius:7px;width:27px;height:27px;display:grid;place-content:center;font-size:14px;}
-  .strip{display:flex;gap:10px;overflow-x:auto;padding:3px 3px 10px;scrollbar-width:thin;} .th{flex:0 0 84px;background:none;border:0;color:var(--muted);font:600 12px/1.25 inherit;font-family:inherit;cursor:pointer;padding:0;} .th img{width:84px;height:106px;object-fit:cover;border-radius:12px;margin-bottom:6px;box-shadow:0 0 0 1px var(--line2);} .th[aria-pressed=true]{color:var(--ink);} .th[aria-pressed=true] img{box-shadow:0 0 0 3px var(--accent);}
+  .strip{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding:3px 3px 10px;scrollbar-width:thin;} .th{flex:0 0 84px;background:none;border:0;color:var(--muted);font:600 12px/1.25 inherit;font-family:inherit;cursor:pointer;padding:0;} .th img{width:84px;height:106px;object-fit:cover;border-radius:12px;margin-bottom:6px;box-shadow:0 0 0 1px var(--line2);} .th[aria-pressed=true]{color:var(--ink);} .th[aria-pressed=true] img{box-shadow:0 0 0 3px var(--accent);}
   .drop{position:relative;display:flex;gap:16px;align-items:center;border:1px dashed var(--line2);border-radius:16px;padding:16px;cursor:pointer;background:#0c0c10;} .drop:focus-within,.drop:hover{border-color:var(--accent);} .drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;} .drop img,.drop .ic{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--panel2);display:grid;place-content:center;font-size:28px;color:var(--accent);flex:none;} .drop span span{display:block;color:var(--muted);font-size:14.5px;}
   input[type=text],input[type=email]{width:100%;font:inherit;padding:12px 14px;} label.f{display:block;font-weight:600;margin-bottom:6px;}
   .hint{color:var(--faint);font-size:14px;margin-top:10px;} .msg{color:#ffb27a;font-weight:600;margin:10px 0;} .msg:empty{display:none;} .act{display:grid;gap:12px;} .act .btn{width:100%;}
@@ -83,12 +84,12 @@
       <p class="hint">Doesn’t look like your pet? Don’t buy it. <a href="/#make">Have a person make one instead</a>, free to look at, by email within 24 hours.</p></div>
   </section>
   <section id="mine" hidden><h2>My pictures</h2><p class="lead" id="mineText"></p><p class="msg" id="mineMsg" role="alert"></p><div class="grid" id="grid"></div>
-    <p style="margin-top:22px;"><button class="linky" id="back" type="button">Make another picture</button> &nbsp; <button class="linky" id="out" type="button" hidden>Log out</button> &nbsp; <button class="linky" id="wipe" type="button">Delete everything we have on me</button></p></section>
+    <p style="margin-top:22px;"><button class="linky" id="back" type="button">Make another picture</button> &nbsp; <button class="linky" id="out" type="button" hidden>Log out</button> &nbsp; <button class="linky" id="wipe" type="button">Delete my account and pictures</button></p></section>
   <div class="facts" id="facts"><div><b>You see it first</b><p>What you see is what you get. The watermark comes off after you pay, and nothing else changes.</p></div><div><b>Checked, then up to you</b><p>Software compares each picture with your photo before showing it. It can miss things, so look closely at the face and markings.</p></div><div><b>A person is still here</b><p>Something wrong after you’ve paid? Write to <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a>. We remake it free or refund you.</p></div></div>
 </main>
 <dialog id="dlg"><form id="logForm" method="dialog"><h2 id="dlgHead">Log in or sign up</h2><p class="hint" id="dlgText" style="margin:0 0 16px;">No password. We email you a 6-digit code.</p><div id="stepMail"><label class="f" for="email">Your email</label><input type="email" id="email" autocomplete="email" placeholder="you@example.com"></div><div id="stepCode" hidden><label class="f" for="code">The code we sent</label><input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div><p class="msg" id="dlgMsg" role="alert"></p><button class="btn btn-primary" id="dlgGo" style="width:100%;margin-top:14px;">Send my code</button><p style="text-align:center;margin-top:12px;"><button type="button" class="linky" id="dlgNo">Close</button></p></form></dialog>
 <footer><div class="wrap"><p><strong>Cardflip</strong> puts your pet anywhere. All pictures are made with AI.</p><p>Questions: <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a></p><p><a href="/terms.html">Terms</a> · <a href="/instant/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a></p></div></footer>
 <script>window.CF_API='';</script>
-<script src="/instant/app.js?v=1"></script>
+<script src="/instant/app.js?v=2"></script>
 </body>
 </html>

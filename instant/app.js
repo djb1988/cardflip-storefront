@@ -56,7 +56,7 @@
   function nav(){ $('navLog').hidden=!!(me&&me.email); }
   $('navPics').onclick=function(){ if(!busy){ mine().catch(function(e){ $('top').textContent=e.message; }); } }; $('back').onclick=function(){ if(last){ $('again').onclick(); } make(); };
   $('out').onclick=async function(){ await api('POST','logout').catch(function(){}); mem('cf_session',null); last=null; await mine(); };
-  $('wipe').onclick=async function(){ if(!$('wipe').dataset.sure){ $('wipe').dataset.sure=1; $('wipe').textContent='Tap again: this deletes every picture and your account'; return; } delete $('wipe').dataset.sure; await api('DELETE','me'); mem('cf_session',null); $('wipe').textContent='Deleted. We have nothing left on you here.'; $('mineText').textContent=''; $('grid').textContent=''; me=null; nav(); };
+  $('wipe').onclick=async function(){ if(!$('wipe').dataset.sure){ $('wipe').dataset.sure=1; $('wipe').textContent='Tap again to delete them all for good'; return; } delete $('wipe').dataset.sure; await api('DELETE','me'); mem('cf_session',null); $('wipe').textContent='Deleted. If you paid for something, we keep only the payment record.'; $('mineText').textContent=''; $('grid').textContent=''; me=null; nav(); };
 
   // Log in: email, then the code.
   var wait=false; function ask(){ $('stepMail').hidden=false; $('stepCode').hidden=true; $('dlgMsg').textContent=''; $('code').value=''; $('dlgGo').textContent='Send my code'; $('dlgText').textContent='No password. We email you a 6-digit code.'; $('dlg').showModal(); $('email').focus(); }
@@ -68,7 +68,7 @@
 
   // Start.
   if(demo){ $('demo').hidden=false; await new Promise(function(r){ var s=document.createElement('script'); s.src='/instant/demo.js?v=1'; s.onload=r; document.head.append(s); }); }
-  else if(!window.CF_API){ $('maker').hidden=true; $('top').innerHTML='Instant pictures aren’t open yet. <a href="/#make">Use the photo form</a> and your free preview arrives by email within 24 hours.'; $('navPics').hidden=$('navLog').hidden=true; return; }
+  else if(!window.CF_API){ $('maker').hidden=true; $('top').innerHTML='Instant pictures aren’t open yet. <a href="/#make">Use the photo form</a> and your free preview arrives by email within 24 hours.'; $('navPics').hidden=$('navLog').hidden=$('facts').hidden=true; return; }
   var g=/^#get=([a-f0-9]{32})\.([a-f0-9]{40})$/.exec(window.CF_GET||''); if(g){ try{ var b=await api('GET','shared/'+g[1]+'/'+g[2]); $('big').src=URL.createObjectURL(b); $('tag').textContent='AI-made'; $('form').hidden=true; $('facts').hidden=true; var a=document.createElement('button'); a.className='btn btn-primary'; a.textContent='Download my picture'; a.onclick=function(){ save(b,'picture'); }; var w=document.createElement('div'); w.append(a); $('maker').append(w); document.querySelector('.top h1').textContent='Your finished picture'; document.querySelector('.top p').textContent='Full size, no watermark. Save it now, or open the link in your email again later.'; }catch(x){ $('top').textContent=x.message; } return; }
   try{ me=await api('GET','me'); nav(); if(!me.open){ $('msg').textContent='Instant pictures are closed right now.'; $('go').disabled=true; } if(Q.get('paid')==='1'&&mem('cf_paying')){ var id=mem('cf_paying'); history.replaceState(null,'',location.pathname); await paid(id); } }catch(x){ $('top').textContent=x.message; }
 })();
