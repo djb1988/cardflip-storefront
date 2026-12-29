@@ -107,7 +107,7 @@
   $('navLog').onclick=$('save').onclick=ask; $('dlgNo').onclick=function(){ $('dlg').close(); }; $('codeNew').onclick=function(){ if(wait){ return; } $('code').value=''; $('stepMail').hidden=false; $('stepCode').hidden=true; $('logForm').requestSubmit(); };
   $('logForm').onsubmit=async function(e){ e.preventDefault(); if(wait){ return; } wait=true; $('dlgMsg').textContent=''; try{
       if($('stepCode').hidden){ await api('POST','code',{email:$('email').value}); $('stepMail').hidden=true; $('stepCode').hidden=false; $('dlgGo').textContent='Log in'; $('dlgText').textContent='We sent a code to '+$('email').value.trim()+'. It works for 10 minutes. Check spam too.'; $('code').focus(); }
-      else { var r=await api('POST','login',{email:$('email').value,code:$('code').value}); mem('cf_session',r.token); $('dlg').close(); track('login'); me=await api('GET','me'); nav(); if(last&&$('mine').hidden){ result(); } else { await mine(); } }
+      else { var r=await api('POST','login',{email:$('email').value,code:$('code').value}); mem('cf_session',r.token); $('dlg').close(); track('login'); me=await api('GET','me'); nav(); if(last&&$('mine').hidden){ result(); } else if($('mine').hidden&&$('photo').files[0]){ $('msg').textContent='You’re logged in. Press the button to go on.'; $('msg').scrollIntoView({block:'center'}); } else { await mine(); } }
     }catch(x){ $('dlgMsg').textContent=x.message; } wait=false; };
 
   // Start.
