@@ -46,7 +46,7 @@
   .hero h1 span{display:block;} .hero h1 .o{color:#f7f5f2;} .hero h1 .f{background:var(--hot);-webkit-background-clip:text;background-clip:text;color:transparent;}
   .hero .sub{font-size:18px;color:#cfcdd4;max-width:470px;margin-bottom:22px;}
   .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
-  .hero .fine{margin-top:16px;font-size:14.5px;color:var(--muted);}
+  .hero .fine{margin-top:16px;font-size:14.5px;color:var(--muted);} .hero .gets{color:#cfcdd4;max-width:470px;} .hero .gets b{color:#f7f5f2;font-weight:600;} .hero .gets+.fine{margin-top:8px;}
   .show{position:relative;width:min(100%,470px);margin:0 auto;aspect-ratio:3/4;}
   .pair{position:absolute;inset:0;opacity:0;transition:opacity .8s;} .pair.on{opacity:1;}
   .pair .big{width:100%;height:100%;object-fit:cover;border-radius:26px;box-shadow:0 0 0 1px #32323b,0 40px 90px -30px rgba(255,106,43,.5);}
@@ -130,7 +130,8 @@
     <h1><span class="o">Put your pet</span><span class="f">anywhere.</span></h1>
     <p class="sub">Pick a scene, add one photo, and see your dog or cat doing something ridiculous in about a minute. Free to look, $2.99 only if you love it.</p>
     <div class="row"><a class="btn btn-primary" href="/instant/" data-start="hero_button">Try it free</a><a class="btn btn-quiet" href="#scenes">See the scenes</a></div>
-    <p class="fine">No account needed. Free remake, or your money back.</p>
+    <p class="fine gets"><b>$2.99 buys a still picture, sent by email.</b> A short before-and-after clip comes with it. Nothing is shipped.<span id="heroMove" hidden> One scene can also move: <a href="#move">that video is $4.99</a>.</span></p>
+    <p class="fine">No account needed. Logging in only saves your pictures. Free remake, or your money back.</p>
   </div>
   <!-- Each pair: a real free-to-use photo (CC0, WordPress Photo Directory) and the picture AI made from it. -->
   <div class="sbs" id="sbs"><figure><img src="/scenes/real-earth.webp" width="400" height="500" alt="A real photo of a long-haired tabby cat"><b>Real photo</b></figure><figure class="ai"><img src="/scenes/earth.webp" width="660" height="880" alt="AI-made example: the same cat in space with one paw on planet Earth"><b>AI-made</b></figure><p>Pushed Earth off the shelf.</p></div>
@@ -256,7 +257,7 @@
 
 <section id="video"><div class="wrap vid">
   <video data-loop muted loop playsinline preload="none" poster="/ex-video.jpg" width="720" height="1280" aria-label="AI-made example video: an empty sofa, a photo of a calico cat, then the cat sitting on the sofa"><source src="/ex-video.mp4" type="video/mp4"></video>
-  <div><h2>Ready to post</h2><p class="lead" style="margin-bottom:12px;">Every finished pet picture comes with a before-and-after video, a few seconds long, in the right shape for TikTok, Reels and Stories. Nothing extra to pay.</p><p class="muted small">Make it on your own phone in a few seconds, right after your picture.</p></div>
+  <div><h2>Ready to post</h2><p class="lead" style="margin-bottom:12px;">Every finished pet picture comes with a before-and-after video, a few seconds long, in the right shape for TikTok, Reels and Stories. Nothing extra to pay.</p><p class="muted small">Picked one of our scenes? Make the video on your own phone in a few seconds, right after your picture. If a person makes your picture, we email you the video with it.</p></div>
 </div></section>
 
 <section id="prices"><div class="wrap">
@@ -296,7 +297,7 @@
   setInterval(function(){ if(document.hidden){return;} var f=F[n=(n+1)%F.length],a=new Image(),c=new Image(); a.src='/scenes/real-'+f[0]+'.webp'; c.src='/scenes/'+f[0]+'.webp'; Promise.all([a.decode(),c.decode()]).then(function(){ b.classList.add('off'); setTimeout(function(){ i[0].src=a.src; i[0].alt='A real photo of '+f[1]; i[1].src=c.src; i[1].alt='AI-made example: the same pet '+f[2]; t.textContent=f[3]; b.classList.remove('off'); },350); }).catch(function(){}); },4200);
 })();</script>
 <script>window.CF_SCENES={booked:['Booked','Booked: a guilty police lineup photo, feathers on the nose'],boss:['The boss','The boss: behind a huge desk at night, very disappointed'],getaway:['Getaway driver','Getaway driver: at the wheel with a back seat full of stolen biscuits'],spa:['Spa day','Spa day: bubble bath, towel turban, cucumber on one eye'],gym:['Leg day','Leg day: lifting a huge barbell in a gritty gym'],sushi:['Sushi chef','Sushi chef: behind the counter, one piece missing'],earth:['Earth, meet paw','Earth, meet paw: in space, about to push Earth off the shelf'],surf:['Big wave','Big wave: surfing a huge wave in sunglasses'],salon:['Salon day','Salon day: in curlers under the dryer, gossiping'],stadium:['If it fits','If it fits: gigantic, squeezed into a stadium'],long:['The long walk','The long walk: the longest pet on the street'],space:['Fetch, in orbit','Fetch, in orbit: in a space suit after a tennis ball']};</script>
-<script>/* Shows the moving video offer only while it can be bought. */fetch('https://getcardflip.pages.dev/api/health').then(function(r){return r.json();}).then(function(j){if(j.videos){document.getElementById('move').hidden=false;}}).catch(function(){});</script>
+<script>/* Shows the moving video offer only while it can be bought. */fetch('https://getcardflip.pages.dev/api/health').then(function(r){return r.json();}).then(function(j){if(j.videos){document.getElementById('move').hidden=false;document.getElementById('heroMove').hidden=false;}}).catch(function(){});</script>
 <script src="/make.js?v=6"></script>
 </body>
 </html>
