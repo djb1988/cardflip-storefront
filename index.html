@@ -32,7 +32,7 @@
   .header-in{display:flex;align-items:center;justify-content:space-between;gap:14px;}
   nav{display:flex;align-items:center;gap:22px;} nav a{text-decoration:none;font-size:14.5px;font-weight:500;}
   nav .btn{padding:9px 16px;font-size:14px;}
-  @media(max-width:640px){nav a:not(.btn){display:none;}}
+  @media(max-width:640px){nav a:not(.btn),header nav .btn-primary{display:none;}}
   .btn{display:inline-block;text-decoration:none;padding:16px 26px;font-size:16.5px;border:1px solid transparent;cursor:pointer;text-align:center;font-family:inherit;}
   section{padding:72px 0;} @media(max-width:640px){section{padding:52px 0;}}
   h2{font-size:clamp(25px,3.7vw,42px);margin-bottom:10px;}
@@ -60,6 +60,10 @@
   .flip .face b{position:absolute;left:16px;top:16px;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;background:#fff;color:#111;} .flip .face.ai b{background:var(--hot);color:#190a03;}
   .flip .face i{position:absolute;left:0;right:0;bottom:0;padding:90px 20px 20px;border-radius:0 0 26px 26px;background:linear-gradient(transparent,rgba(0,0,0,.8));font:700 19px/1.25 "Unbounded",sans-serif;color:#fff;}
   .show.live .pair,.show.live>.lab{visibility:hidden;}
+  /* phones: the real photo and the result side by side, on the first screen */
+  .sbs{display:none;grid-template-columns:1fr 1fr;gap:10px;} .sbs figure{position:relative;} .sbs img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;box-shadow:0 0 0 1px #32323b;transition:opacity .35s;} .sbs .ai img{box-shadow:0 0 0 1px #6b3a20,0 24px 60px -20px rgba(255,106,43,.6);} .sbs.off img{opacity:0;}
+  .sbs b{position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px;background:#fff;color:#111;} .sbs .ai b{background:var(--hot);color:#190a03;} .sbs p{grid-column:1/-1;text-align:center;font:700 16px/1.3 "Unbounded",sans-serif;margin-top:4px;}
+  @media(max-width:640px){.sbs{display:grid;} .show{display:none;} .hero .wrap{gap:24px;padding-top:24px;} .hero .sub{font-size:17px;margin-bottom:18px;} .hero .fine{margin-top:12px;}}
   @media(max-width:640px){.show{width:78%;} .show .l1{bottom:calc(32.8% - 22px);font-size:11px;padding:4px 9px;}}
   @media(min-width:900px){.hero .wrap{grid-template-columns:1.12fr .88fr;gap:50px;padding-top:44px;padding-bottom:64px;} .hero h1{font-size:clamp(48px,5vw,70px);}}
   /* scene cards */
@@ -116,19 +120,20 @@
   .last{text-align:center;border:1px solid var(--line);border-radius:30px;padding:60px 20px;background:radial-gradient(60% 120% at 50% 110%,rgba(255,106,43,.28),transparent),var(--panel);}
   footer{padding:34px 0 46px;color:var(--muted);font-size:14px;} footer p{margin-bottom:9px;} footer a{color:#c9c7cf;}
 </style>
-<link rel="stylesheet" href="/theme.css?v=2">
+<link rel="stylesheet" href="/theme.css?v=3">
 </head>
 <body>
-<header><div class="wrap header-in"><a class="logo" href="/">Cardflip<i>.</i></a><nav><a href="#scenes">Scenes</a><a href="#how">How it works</a><a href="#prices">Prices</a><a class="btn btn-primary" href="/instant/" data-start="header">Try it free</a></nav></div></header>
+<header><div class="wrap header-in"><a class="logo" href="/">Cardflip<i>.</i></a><nav><a href="#scenes">Scenes</a><a href="#how">How it works</a><a href="#prices">Prices</a><a class="btn btn-quiet" href="/instant/?login=1">Log in</a><a class="btn btn-primary" href="/instant/" data-start="header">Try it free</a></nav></div></header>
 <main>
 <div class="hero"><div class="wrap">
   <div>
     <h1><span class="o">Put your pet</span><span class="f">anywhere.</span></h1>
-    <p class="sub">Pick a scene. Add one photo. In about a minute, see your dog or cat doing something ridiculous.</p>
+    <p class="sub">Pick a scene, add one photo, and see your dog or cat doing something ridiculous in about a minute. Free to look, $2.99 only if you love it.</p>
     <div class="row"><a class="btn btn-primary" href="/instant/" data-start="hero_button">Try it free</a><a class="btn btn-quiet" href="#scenes">See the scenes</a></div>
-    <p class="fine">See it before you pay. $2.99 if you love it. No account needed.</p>
+    <p class="fine">No account needed. Free remake, or your money back.</p>
   </div>
   <!-- Each pair: a real free-to-use photo (CC0, WordPress Photo Directory) and the picture AI made from it. -->
+  <div class="sbs" id="sbs"><figure><img src="/scenes/real-earth.webp" width="400" height="500" alt="A real photo of a long-haired tabby cat"><b>Real photo</b></figure><figure class="ai"><img src="/scenes/earth.webp" width="660" height="880" alt="AI-made example: the same cat in space with one paw on planet Earth"><b>AI-made</b></figure><p>Pushed Earth off the shelf.</p></div>
   <div class="show" id="show">
     <span class="lab l2">AI-made example</span>
       <div class="pair on" data-pair="earth"><img class="big" src="/scenes/earth.webp" width="660" height="880" fetchpriority="high" alt="AI-made example: a long-haired tabby cat in space with one paw on planet Earth"><img class="real" src="/scenes/real-earth.webp" width="400" height="500" fetchpriority="high" alt="The real photo it was made from"></div>
@@ -280,6 +285,11 @@
   <p>Also from Cardflip: <a href="/add-pet-to-photo/">Free pet card maker</a> · <a href="/pet-new-years-resolutions/">42 pet New Year’s resolutions</a> · <a href="/for-rescues/">Free cards for rescues</a> · <a href="/family.html">Family photos</a> · <a href="/remove-a-person.html">Remove a person</a> · <a href="/ride/">Car and boat posters</a></p>
   <p><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a></p>
 </div></footer>
+<div class="tabs" role="navigation" aria-label="Main"><a href="/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/#scenes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg><span>Scenes</span></a><a href="/instant/" class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Make one</span></a><a href="/#prices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V4h8l8 8-8 8zM8.5 8.5h.01"/></svg><span>Prices</span></a><a href="/instant/?mine=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/></svg><span>My pictures</span></a></div>
+<script>(function(){var b=document.getElementById('sbs'),i=b.querySelectorAll('img'),t=b.querySelector('p'),n=0,F=[['earth','a long-haired tabby cat','in space with one paw on planet Earth','Pushed Earth off the shelf.'],['space','a ginger dog','in a space suit chasing a ball above Earth','Nobody saw who threw it.'],['stadium','an orange cat','curled up, giant, inside a stadium','Sold out by one cat.'],['long','a dachshund','stretching all the way down the street','The back half is on its way.']];
+  if(!matchMedia('(max-width:640px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches){return;}
+  setInterval(function(){ if(document.hidden){return;} var f=F[n=(n+1)%F.length],a=new Image(),c=new Image(); a.src='/scenes/real-'+f[0]+'.webp'; c.src='/scenes/'+f[0]+'.webp'; Promise.all([a.decode(),c.decode()]).then(function(){ b.classList.add('off'); setTimeout(function(){ i[0].src=a.src; i[0].alt='A real photo of '+f[1]; i[1].src=c.src; i[1].alt='AI-made example: the same pet '+f[2]; t.textContent=f[3]; b.classList.remove('off'); },350); }).catch(function(){}); },4200);
+})();</script>
 <script>window.CF_SCENES={booked:['Booked','Booked: a guilty police lineup photo, feathers on the nose'],boss:['The boss','The boss: behind a huge desk at night, very disappointed'],getaway:['Getaway driver','Getaway driver: at the wheel with a back seat full of stolen biscuits'],spa:['Spa day','Spa day: bubble bath, towel turban, cucumber on one eye'],gym:['Leg day','Leg day: lifting a huge barbell in a gritty gym'],sushi:['Sushi chef','Sushi chef: behind the counter, one piece missing'],earth:['Earth, meet paw','Earth, meet paw: in space, about to push Earth off the shelf'],surf:['Big wave','Big wave: surfing a huge wave in sunglasses'],salon:['Salon day','Salon day: in curlers under the dryer, gossiping'],stadium:['If it fits','If it fits: gigantic, squeezed into a stadium'],long:['The long walk','The long walk: the longest pet on the street'],space:['Fetch, in orbit','Fetch, in orbit: in a space suit after a tennis ball']};</script>
 <script src="/make.js?v=6"></script>
 </body>
