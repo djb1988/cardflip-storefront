@@ -60,7 +60,7 @@
   [hidden]{display:none!important;}
   .step .n{font:600 13.5px/1 "Inter",sans-serif;color:var(--muted);margin-left:auto;} .price{margin-top:12px;text-align:center;font-size:15.5px;}
   /* On a phone the example stays small until there is a picture, so the steps are on the first screen. */
-  @media(max-width:899px){.maker:has(#form:not([hidden])) .stage:not(.busy){aspect-ratio:auto;height:clamp(190px,30vh,300px);} .maker:has(#form:not([hidden])) .stage:not(.busy) img{object-position:50% 22%;} .maker{margin-top:20px;gap:18px;}}
+  @media(max-width:899px){.maker:has(#form:not([hidden])) .stage:not(.busy){aspect-ratio:auto;height:clamp(130px,21vh,300px);} .maker:has(#form:not([hidden])) .stage:not(.busy) img{object-position:50% 22%;} .maker{margin-top:14px;gap:14px;} main{padding-top:20px;} .top h1{font-size:clamp(22px,6.3vw,34px);} .top p{margin-top:6px;font-size:15.5px;line-height:1.45;}}
   @media(min-width:900px){.strip{flex-wrap:wrap;overflow:visible;} .th{flex:0 0 calc((100% - 50px)/6);} .th img{width:100%;height:auto;aspect-ratio:4/5;}}
 </style>
 </head>
@@ -68,15 +68,15 @@
 <p class="demo" id="demo" hidden>Test version. The pictures are ready-made examples. Your photo stays on your device here, and nothing is charged.</p>
 <header><div class="wrap header-in"><a class="logo" href="/">Cardflip<i>.</i></a><nav><button type="button" id="navPics">My pictures</button><button type="button" class="btn btn-quiet" id="navLog">Log in</button></nav></div></header>
 <main class="wrap">
-  <div class="top"><h1>Your pet. In about a minute.</h1><p>Pick a scene, add one photo and see the picture right here. Pay only if you love it.</p></div>
+  <div class="top"><h1>Your pet. In about a minute.</h1><p>Pick a scene, add one photo and see the picture right here. Pay only if you love it.</p><p id="threeNote" hidden>For three at $8.97: make your first one free, then tap “Get this one and two more”. The other two are yours to make whenever you like.</p></div>
   <p class="msg" id="top" role="status"></p>
   <section class="maker" id="maker" style="padding-top:16px;">
     <div class="stage" id="stage"><img id="big" src="/scenes/booked.webp" alt=""><span class="tag" id="tag">AI-made example</span><div class="wait" id="wait" hidden><b id="waitText">Making your picture</b><div class="bar"><i id="bar"></i></div><span class="hint">Usually under a minute. Keep this page open.</span></div></div>
     <form id="form">
       <div class="step"><b><i>1</i>The scene <small class="n">12 to pick from</small></b><div class="strip" id="strip"></div><p class="hint" id="moveNote" hidden>New: this one can move. <button type="button" class="linky" id="noteSee" style="font-size:14px;">Watch our cat do it</button> You get your free picture first, and the video is $4.99 if you want it.</p></div>
-      <div class="step"><b><i>2</i>Your pet</b><label class="drop" id="drop"><input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/heic" aria-label="A photo of your pet"><span class="ic" aria-hidden="true">+</span><span><b id="dropHead">Add a photo</b><span id="dropText">Pets only, no people in the photo. Face toward the camera, JPG or PNG.</span></span></label>
+      <div class="step"><b><i>2</i>Your pet</b><label class="drop" id="drop"><input type="file" id="photo" accept="image/jpeg,image/png,image/webp" aria-label="A photo of your pet"><span class="ic" aria-hidden="true">+</span><span><b id="dropHead">Add a photo</b><span id="dropText">Pets only, no people in the photo. Face toward the camera, JPG or PNG.</span></span></label>
         <button type="button" class="linky" id="sample" hidden style="margin-top:10px;">No photo handy? Use our sample cat</button>
-        <div style="margin-top:14px;"><label class="f" for="pet">Pet’s name for the file (optional)</label><input type="text" id="pet" maxlength="40" autocomplete="off"></div></div>
+        <div style="margin-top:14px;"><label class="f" for="pet">Pet’s name (optional)</label><input type="text" id="pet" maxlength="40" autocomplete="off"></div></div>
       <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;">
       <p class="msg" id="msg" role="alert"></p>
       <button class="btn btn-primary" id="go" style="width:100%;">Make my picture, free</button>
@@ -87,7 +87,7 @@
       <div class="act"><button class="btn btn-primary" id="buy"></button><button class="btn btn-quiet" id="move" hidden>Make it move, $4.99</button><p class="hint" id="moveText" hidden style="margin:-4px 0 4px;">Your pet pushes Earth off the shelf: about 6 seconds, vertical, with sound. Only this scene moves for now. Includes this picture without the watermark. AI makes the video after you pay, usually in about two minutes. One free remake, then your money back. <button type="button" class="linky" id="moveSee" style="font-size:14px;">Watch our example</button></p><button class="btn btn-quiet" id="buy3" hidden>Get this one and two more, $8.97</button><button class="btn btn-quiet" id="film">Get the before-and-after video, free</button><button class="btn btn-quiet" id="again">Try another scene or photo</button><button class="btn btn-quiet" id="save">Log in to keep it on all your devices</button></div>
       <p class="msg" id="vmsg" role="alert"></p>
       <p class="hint">You get this same picture, full size, without the watermark, and the video without it too. Pay once, no subscription. <a href="/instant/terms.html">Terms and refunds</a></p>
-      <p class="hint">Doesn’t look like your pet? Don’t buy it. <a href="/#make">Have a person make one instead</a>, free to look at, by email within 24 hours.</p></div>
+      <p class="hint">Doesn’t look like your pet? Don’t buy it. <a id="byHand" href="/#make">Have a person make one instead</a>, free to look at, by email within 24 hours.</p></div>
   </section>
   <section id="mine" hidden><h2>My pictures</h2><p class="lead" id="mineText"></p><p class="msg" id="mineMsg" role="alert"></p><div class="grid" id="grid"></div>
     <p style="margin-top:22px;"><button class="linky" id="back" type="button">Make another picture</button> &nbsp; <button class="linky" id="out" type="button" hidden>Log out</button> &nbsp; <button class="linky" id="wipe" type="button">Delete my account and pictures</button></p></section>
@@ -98,6 +98,6 @@
 <footer><div class="wrap"><p><strong>Cardflip</strong> puts your pet anywhere. All pictures are made with AI.</p><p>Questions: <a href="mailto:contact@getcardflip.com">contact@getcardflip.com</a></p><p><a href="/instant/terms.html">Terms</a> · <a href="/instant/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a></p></div></footer>
 <div class="tabs" role="navigation" aria-label="Main"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/#scenes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg><span>Scenes</span></a><a href="/instant/" class="mk" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Make one</span></a><a href="/#prices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V4h8l8 8-8 8zM8.5 8.5h.01"/></svg><span>Prices</span></a><a href="/instant/?mine=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/></svg><span>My pictures</span></a></div>
 <script>window.CF_API=/(^|\.)getcardflip\.com$/.test(location.hostname)?'https://getcardflip.pages.dev':location.origin;</script>
-<script src="/instant/app.js?v=23"></script>
+<script src="/instant/app.js?v=24"></script>
 </body>
 </html>

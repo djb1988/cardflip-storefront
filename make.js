@@ -7,13 +7,14 @@
   var form=$('previewForm'), photo=$('photo'), second=$('scene'), where=$('where'), msg=$('formMsg'), send=$('send'), busy=null, scene='', ages=false, state='idle', timer=0;
   function track(n,p){ if(window.gtag){ gtag('event',n,p||{}); } }
   function paying(){ return [0,1,2].filter(function(i){ return form.order_type[i].checked; })[0]||0; } // 0 free preview, 1 one picture, 2 three pictures
-  function label(){ var p=paying(); send.textContent=p?'Continue to payment, '+PRICE[p]:'Get my free preview'; $('moreScenes').hidden=p!==2; $('s2').disabled=$('s3').disabled=p!==2; }
+  function label(){ var p=paying(); send.textContent=p?'Continue to payment, '+PRICE[p]:'Get my free preview'; $('moreScenes').hidden=p!==2; $('s2').disabled=$('s3').disabled=p!==2; quick(); }
+  function quick(){ var on=!!S[scene]&&paying()!==2; $('quick').hidden=!on; if(on){ $('quickGo').href='/instant/?scene='+scene; } }
   ['s2','s3'].forEach(function(id){ var o=['Surprise me']; Object.keys(S).forEach(function(k){ o.push(S[k][0]); }); o.forEach(function(t){ $(id).add(new Option(t,t)); }); });
 
   function pick(k,quiet){
     if(k!=='own'&&!S[k]){ return; } scene=k; var own=k==='own';
     all('.th').forEach(function(b){ var on=b.dataset.pick===k; b.setAttribute('aria-pressed',String(on)); if(on&&b.parentNode.scrollTo){ b.parentNode.scrollTo({left:b.offsetLeft-b.parentNode.offsetLeft-90,behavior:'smooth'}); } });
-    $('ownBox').hidden=!own; where.required=own;
+    $('ownBox').hidden=!own; where.required=own; quick();
     if(!own){ where.value=''; ages=false; seconds(); $('bg').src='/scenes/'+k+'.webp'; }
     $('bgTag').hidden=false; $('what').textContent=own?'Your idea, your pet':S[k][0];
     if(!quiet){ track('scene_pick',{scene:k}); }
