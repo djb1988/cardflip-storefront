@@ -60,8 +60,10 @@
   [hidden]{display:none!important;}
   .step .n{font:600 13.5px/1 "Inter",sans-serif;color:var(--muted);margin-left:auto;} .price{margin-top:12px;text-align:center;font-size:15.5px;}
   /* On a phone the example stays small until there is a picture, so the steps are on the first screen. */
-  @media(max-width:899px){.maker:has(#form:not([hidden])) .stage:not(.busy){aspect-ratio:auto;height:clamp(130px,21vh,300px);} .maker:has(#form:not([hidden])) .stage:not(.busy) img{object-position:50% 22%;} .maker{margin-top:14px;gap:14px;} main{padding-top:20px;} .top h1{font-size:clamp(22px,6.3vw,34px);} .top p{margin-top:6px;font-size:15.5px;line-height:1.45;}}
+  @media(max-width:899px){.maker:has(#form:not([hidden])) .stage:not(.busy){aspect-ratio:auto;height:clamp(130px,21vh,300px);} .maker:has(#form:not([hidden])) .stage:not(.busy) img{object-position:50% 22%;} .maker{margin-top:14px;gap:14px;} main{padding-top:20px;} .top h1{font-size:clamp(18px,4.85vw,40px);} .top p{margin-top:6px;font-size:15.5px;line-height:1.45;}}
   @media(min-width:900px){.strip{flex-wrap:wrap;overflow:visible;} .th{flex:0 0 calc((100% - 50px)/6);} .th img{width:100%;height:auto;aspect-ratio:4/5;}}
+  /* On a phone the scene buttons already show the pictures, so the big example waits until there is a picture to make. */
+  @media(max-width:640px){.maker:has(#form:not([hidden])) .stage:not(.busy){display:none;}}
 </style>
 </head>
 <body>
