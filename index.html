@@ -249,6 +249,11 @@
   <p class="note"><a href="/missed-the-photo/">Add a pet who missed the family photo</a> · <a href="/dog-in-wedding-photo/">Add your dog to a wedding photo</a> · <a href="/pet-memorial-photo/">A picture of a pet who has died</a></p>
 </div></section>
 
+<section id="move" hidden><div class="wrap vid">
+  <video data-loop muted loop playsinline preload="none" poster="/scenes/earth-moves.jpg" width="720" height="1280" aria-label="AI-made example video: a grumpy long-haired cat pushes planet Earth off a wooden shelf in space, looks down after it and blinks"><source src="/scenes/earth-moves.mp4" type="video/mp4"></video>
+  <div><h2>New: make it move</h2><p class="lead" style="margin-bottom:12px;">One real photo of a cat, and now it pushes Earth off the shelf. Your dog or cat can do it too, for $4.99.</p><p class="muted small" style="margin-bottom:18px;">You see your free picture first. AI makes the video after you pay: about 6 seconds, with sound. One scene for now. One free remake, then your money back.</p><a class="btn btn-primary" href="/instant/?scene=earth" data-start="move">Try the scene free</a></div>
+</div></section>
+
 <section id="video"><div class="wrap vid">
   <video data-loop muted loop playsinline preload="none" poster="/ex-video.jpg" width="720" height="1280" aria-label="AI-made example video: an empty sofa, a photo of a calico cat, then the cat sitting on the sofa"><source src="/ex-video.mp4" type="video/mp4"></video>
   <div><h2>Ready to post</h2><p class="lead" style="margin-bottom:12px;">Every finished pet picture comes with a before-and-after video, a few seconds long, in the right shape for TikTok, Reels and Stories. Nothing extra to pay.</p><p class="muted small">Make it on your own phone in a few seconds, right after your picture.</p></div>
@@ -291,6 +296,7 @@
   setInterval(function(){ if(document.hidden){return;} var f=F[n=(n+1)%F.length],a=new Image(),c=new Image(); a.src='/scenes/real-'+f[0]+'.webp'; c.src='/scenes/'+f[0]+'.webp'; Promise.all([a.decode(),c.decode()]).then(function(){ b.classList.add('off'); setTimeout(function(){ i[0].src=a.src; i[0].alt='A real photo of '+f[1]; i[1].src=c.src; i[1].alt='AI-made example: the same pet '+f[2]; t.textContent=f[3]; b.classList.remove('off'); },350); }).catch(function(){}); },4200);
 })();</script>
 <script>window.CF_SCENES={booked:['Booked','Booked: a guilty police lineup photo, feathers on the nose'],boss:['The boss','The boss: behind a huge desk at night, very disappointed'],getaway:['Getaway driver','Getaway driver: at the wheel with a back seat full of stolen biscuits'],spa:['Spa day','Spa day: bubble bath, towel turban, cucumber on one eye'],gym:['Leg day','Leg day: lifting a huge barbell in a gritty gym'],sushi:['Sushi chef','Sushi chef: behind the counter, one piece missing'],earth:['Earth, meet paw','Earth, meet paw: in space, about to push Earth off the shelf'],surf:['Big wave','Big wave: surfing a huge wave in sunglasses'],salon:['Salon day','Salon day: in curlers under the dryer, gossiping'],stadium:['If it fits','If it fits: gigantic, squeezed into a stadium'],long:['The long walk','The long walk: the longest pet on the street'],space:['Fetch, in orbit','Fetch, in orbit: in a space suit after a tennis ball']};</script>
+<script>/* Shows the moving video offer only while it can be bought. */fetch('https://getcardflip.pages.dev/api/health').then(function(r){return r.json();}).then(function(j){if(j.videos){document.getElementById('move').hidden=false;}}).catch(function(){});</script>
 <script src="/make.js?v=6"></script>
 </body>
 </html>
